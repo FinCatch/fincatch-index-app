@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import csv
+import re
 
 from .. import DATA, HOME, OUTPUT, PORTFOLIO, SEED
 from ..books import memos_path, validate
@@ -67,25 +68,44 @@ class Job:
         if cls.proc and not running:
             cls.code = cls.proc.returncode
         text = JOB_LOG.read_text() if JOB_LOG.exists() else ""
-        session = step = None
+        names = {b["id"]: b.get("name") or b["id"] for b in _books_spec()["books"]}
+        label = lambda t: re.sub(r"^(Reviewing|Building) ([\w-]+):",                     # noqa: E731
+                                 lambda m: f"{m.group(1)} {names.get(m.group(2), m.group(2))}:", t)
+        session, steps, sessions_done = None, [], 0
         for line in text.splitlines():                  # see fcsl/progress.py
-            if line.startswith("@@progress "):
-                try:
-                    pr = json.loads(line[11:])
-                except ValueError:
-                    continue
-                if pr.get("level") == "session":
-                    session, step = pr, None
+            if not line.startswith("@@progress "):
+                continue
+            try:
+                pr = json.loads(line[11:])
+            except ValueError:
+                continue
+            pr["label"] = label(pr.get("label") or "")
+            if pr.get("level") == "session":
+                session, steps = pr, []
+            else:                                       # one row per stage; counters update that row
+                key = re.sub(r"\s+\d+/\d+$", "", pr["label"])
+                if steps and steps[-1]["key"] == key:
+                    steps[-1].update(pr)
                 else:
-                    step = pr
+                    steps.append({**pr, "key": key})
+        failed = not running and cls.code not in (None, 0)
+        for k, st in enumerate(steps):
+            st["state"] = "done" if (k < len(steps) - 1 or not running) and not (failed and k == len(steps) - 1) else \
+                ("failed" if failed else "active")
         frac = None
         if session and session.get("n"):
-            within = step["i"] / step["n"] if step and step.get("n") else 0.0
-            frac = min(1.0, ((session["i"] or 1) - 1 + within) / session["n"]) if running else 1.0
+            last = steps[-1] if steps else None
+            within = (last["i"] / last["n"]) if last and last.get("n") else (0.5 if steps else 0.0)
+            frac = min(1.0, ((session["i"] or 1) - 1 + within * .95) / session["n"]) if running else 1.0
+        error = None
+        if failed:
+            err = [l for l in text.splitlines() if re.match(r"^[A-Za-z_.]*(Error|Exception|Exit)\b.*:", l)]
+            error = _plain(err[-1].split(":", 1)[1].strip() if err else "the run stopped unexpectedly", "FinCatch")
         log = "\n".join(l for l in text.splitlines() if not l.startswith("@@progress ")
                         and "possibly delisted" not in l and not l.startswith("$"))[-6000:]
         return {"running": running, "action": cls.action, "started": cls.started, "exit_code": cls.code, "log": log,
-                "progress": {"session": session, "step": step, "fraction": frac}}
+                "progress": {"session": session, "steps": [{k: v for k, v in st.items() if k != "key"} for st in steps],
+                             "fraction": frac}, "error": error}
 
 
 # ------------------------------------------------------------------ data for the page

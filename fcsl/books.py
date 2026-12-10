@@ -16,8 +16,14 @@ _ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 
 def validate(books: list[dict]) -> None:
     """Raise ValueError on anything the engine would reject or silently misread."""
-    seen = set()
+    seen, names = set(), set()
     for b in books:
+        nm = " ".join(str(b.get("name") or "").split()).casefold()
+        if not nm:
+            raise ValueError("every index needs a name")
+        if nm in names:
+            raise ValueError(f"two indices are named \"{b.get('name')}\"; names must be unique")
+        names.add(nm)
         bid = str(b.get("id", ""))
         if not _ID.match(bid):
             raise ValueError(f"index id {bid!r}: use 1-32 lowercase letters, digits, - or _")
