@@ -7,9 +7,10 @@ company's FinCatch evidence, writes a memo, and ranks the candidates as a commit
 ## Install
 ```bash
 brew install fincatch/tap/fincatch-index
-fci ui
+fci install-app        # adds FinCatch Index.app to ~/Applications
 ```
-`fci ui` opens the app in your browser. The first screen asks for your FinCatch key.
+Then open **FinCatch Index** from Launchpad, Spotlight or the Dock. The first screen asks for your FinCatch key.
+`fci app` opens the same window from the terminal, and `fci ui` opens it in a browser tab instead (also on Linux).
 
 ## What it does
 Each index you build:
@@ -54,7 +55,9 @@ A monthly rebalance writes one memo per candidate, which is about 40 LLM calls p
 ## Commands
 | Command | What it does |
 |---|---|
-| `fci ui [--port 8765]` | The app |
+| `fci install-app` | Add FinCatch Index.app to ~/Applications |
+| `fci app` | The app in its own window (macOS) |
+| `fci ui [--port 8765]` | The app in a browser tab |
 | `fci setup` | Set keys in the terminal |
 | `fci daily` | Bring every index up to date now |
 | `fci status` | Where your data lives, which keys are set |
@@ -66,4 +69,4 @@ Your keys go in an owner-only `.env` file. Your index history stays on your comp
 - Linux: `~/.local/share/fincatch-index`
 - set `FCI_HOME` to use another folder
 
-Upgrading or uninstalling the app leaves this folder in place. The app's local server only accepts requests from your own browser, at `127.0.0.1`.
+Upgrading or uninstalling the app leaves this folder in place. The app runs a small server on `127.0.0.1`. It only answers this computer, and only requests from its own page.

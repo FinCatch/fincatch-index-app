@@ -1,7 +1,9 @@
 """`fci`: the FinCatch Index app.
 
   fci setup              keys: FinCatch (required), an LLM provider (optional)
-  fci ui [--port 8765]   the local app in your browser: build indices, run them, see holdings and reasoning
+  fci app                the app in its own window (macOS): build indices, run them, see holdings and reasoning
+  fci install-app        add FinCatch Index.app to ~/Applications (Launchpad, Spotlight, Dock)
+  fci ui [--port 8765]   the same app in your browser
   fci daily [--date D]   bring your indices up to date: every completed US session since the last run
                          (what the scheduled service runs; safe at any hour)
   fci status             where your data lives, which keys are set, your indices
@@ -143,16 +145,30 @@ def cmd_ui(a):
     serve(a.port, open_browser=not a.no_open)
 
 
+def cmd_app(a):
+    ensure_home()
+    from .desktop import run
+    run(a.port)
+
+
+def cmd_install_app(_):
+    from .desktop import install_app
+    print(f"installed {install_app()}  (open it from Launchpad or Spotlight: FinCatch Index)")
+
+
 def main():
     p = argparse.ArgumentParser(prog="fci", description="FinCatch Index app")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("setup")
     sub.add_parser("status")
+    ap = sub.add_parser("app"); ap.add_argument("--port", type=int, default=8765)
+    sub.add_parser("install-app")
     u = sub.add_parser("ui"); u.add_argument("--port", type=int, default=8765); u.add_argument("--no-open", action="store_true")
     d = sub.add_parser("daily"); d.add_argument("--date")
     f = sub.add_parser("fcsl"); f.add_argument("args", nargs=argparse.REMAINDER)
     a = p.parse_args()
-    {"setup": cmd_setup, "status": cmd_status, "ui": cmd_ui, "daily": cmd_daily, "fcsl": cmd_fcsl}[a.cmd](a)
+    {"setup": cmd_setup, "status": cmd_status, "ui": cmd_ui, "app": cmd_app, "install-app": cmd_install_app,
+     "daily": cmd_daily, "fcsl": cmd_fcsl}[a.cmd](a)
 
 
 if __name__ == "__main__":

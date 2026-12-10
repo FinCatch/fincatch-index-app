@@ -291,25 +291,28 @@ def _running_home(port: int) -> str | None:
         return None
 
 
-def serve(port: int = 8765, open_browser: bool = True) -> None:
+def bind(port: int = 8765) -> tuple[ThreadingHTTPServer | None, str]:
+    """A server on the first free port from `port`, or (None, url) when this app folder is already open
+    on one of them (then show that one instead of starting a second)."""
     import errno
     for p in range(port, port + 20):
         try:
-            srv = ThreadingHTTPServer(("127.0.0.1", p), Handler)
-            break
+            return ThreadingHTTPServer(("127.0.0.1", p), Handler), f"http://127.0.0.1:{p}/"
         except OSError as e:
             if e.errno != errno.EADDRINUSE:
                 raise
-            if _running_home(p) == str(HOME):      # this app is already open: just show it
-                url = f"http://127.0.0.1:{p}/"
-                print(f"FinCatch Index app is already running on {url}", flush=True)
-                if open_browser:
-                    webbrowser.open(url)
-                return
-    else:
-        raise SystemExit(f"ports {port}-{port + 19} are all in use; pass --port")
-    port = p
-    url = f"http://127.0.0.1:{port}/"
+            if _running_home(p) == str(HOME):
+                return None, f"http://127.0.0.1:{p}/"
+    raise SystemExit(f"ports {port}-{port + 19} are all in use; pass --port")
+
+
+def serve(port: int = 8765, open_browser: bool = True) -> None:
+    srv, url = bind(port)
+    if srv is None:
+        print(f"FinCatch Index app is already running on {url}", flush=True)
+        if open_browser:
+            webbrowser.open(url)
+        return
     print(f"FinCatch Index app on {url}  (data: {HOME})  Ctrl+C to stop", flush=True)
     if open_browser:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
