@@ -166,6 +166,14 @@
   .hold.open .why { grid-template-rows: 1fr; } .hold.open .why > div { padding-bottom: 12px; }
   .why p { margin: 4px 0 6px; color: var(--text-1); } .why ul { margin: 4px 0 8px; padding-left: 16px; }
   .why b { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .gstory { margin: 0 0 10px; font-size: 13px; color: var(--text-2); max-width: 760px; } .gstory b { color: var(--text-1); font-weight: 600; }
+  .graph svg text, .graph svg rect, .graph svg .ax { pointer-events: none; }
+  .graph .nd { cursor: default; transition: opacity .25s ease; } .graph .nd.held { cursor: pointer; } .graph line.e { transition: opacity .25s ease; }
+  .graph .pop { animation: pop .5s var(--ease) both; transform-box: fill-box; transform-origin: center; }
+  @keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+  .graph .tip { min-width: 180px; } .tip .r { display: flex; justify-content: space-between; gap: 14px; } .tip .r span:first-child { color: var(--text-2); }
+  .legend .ring { width: 9px; height: 9px; border-radius: 50%; border: 1.4px dashed var(--text-2); background: none; }
+  .legend .disc { width: 9px; height: 9px; border-radius: 50%; }
   .tl { list-style: none; margin: 0; padding: 0; }
   .act-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .act-h h4 { margin: 0; }
   .mini-seg button { padding: 3px 11px; font-size: 12px; }
@@ -502,6 +510,7 @@ async function renderBody(first) {
 }
 
 /* ---------- overview ---------- */
+const plural = (n, w, many) => `${n} ${n === 1 ? w : many || w + "s"}`;
 function overviewHtml(b, d) {
   const s = d.summary || {}, day1 = d.nav.length < 2, start = b.start_nav || d.nav[0]?.nav;
   const vs = (k, v) => v == null ? "" : ` · ${k} <b>${pct(v)}</b>`;
@@ -512,6 +521,9 @@ function overviewHtml(b, d) {
           <div class="stat"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div><div class="stat"><span>Updated</span><b>${fmtDate(d.as_of)}</b></div></div></div>
       ${day1 ? `<div class="note" style="margin-top:18px">Performance tracking begins after the next market close.</div>` : `<div class="chart" id="chart"></div>`}
     </div>
+    ${d.positions.length ? `<div class="section"><div class="act-h"><h4>How the holdings fit together</h4>
+      <div class="seg mini-seg" id="gseg"><button data-g="net" aria-selected="true">Supply chain</button><button data-g="quad" aria-selected="false">Conviction</button></div></div>
+      <div id="gbody"></div></div>` : ""}
     <div class="section"><div class="cols">
       <div><h4>Holdings<span class="count">${d.positions.length}</span></h4><div id="sectors"></div><div id="rows"></div></div>
       <div class="rule"></div>
@@ -521,6 +533,13 @@ function overviewHtml(b, d) {
 function wireOverview(b, d) {
   if (d.nav.length >= 2) drawChart($("#chart"), d.nav, b.name);
   holdings(d);
+  if ($("#gseg")) {
+    const show = (g, first) => { const draw = () => g === "net" ? drawNetwork($("#gbody"), d) : drawQuad($("#gbody"), d);
+      first ? draw() : swap($("#gbody"), "", draw); };
+    let g = "net"; show(g, true); requestAnimationFrame(() => seg($("#gseg")));
+    $$("#gseg button").forEach(x => x.onclick = () => { if (x.dataset.g === g) return; g = x.dataset.g;
+      $$("#gseg button").forEach(y => y.setAttribute("aria-selected", y === x)); seg($("#gseg")); show(g); });
+  }
   // one row per day: a headline for the day's most important event, counts, and the details on expand
   const days = [];
   d.journal.forEach(j => { let g = days[days.length - 1]; if (!g || g.date !== j.date) days.push(g = { date: j.date, items: [] }); g.items.push(j); });
@@ -530,7 +549,6 @@ function wireOverview(b, d) {
     g.adj = g.reb.length + g.ex.length > 0;
   });
   const STANCE = { overweight: "pos", neutral: "", avoid: "neg" };
-  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const dayHtml = (g, open) => {
     const mix = Object.entries(g.rev.reduce((m, x) => (m[x.stance || "reviewed"] = (m[x.stance || "reviewed"] || 0) + 1, m), {}))
       .sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`).join(" · ");
@@ -611,10 +629,143 @@ function drawChart(el, rows, name) {
   });
   $("#hit", el).addEventListener("pointerleave", () => { tip.style.display = "none"; ["#xh", "#dot"].forEach(s => $(s, el).setAttribute("visibility", "hidden")); });
 }
-function holdings(d) {
+function sectorCols(d) {                         // largest three sectors in colour, the rest in greys
   const sec = {}; d.positions.forEach(p => sec[p.sector] = (sec[p.sector] || 0) + p.weight);
   const keys = Object.keys(sec).sort((a, b) => sec[b] - sec[a]);
-  const col = k => { const i = keys.indexOf(k); return i < 3 ? `var(--s${i + 1})` : `var(--g${Math.min(3, i - 2)})`; };
+  return { sec, keys, col: k => { const i = keys.indexOf(k); return i < 0 ? "var(--g2)" : i < 3 ? `var(--s${i + 1})` : `var(--g${Math.min(3, i - 2)})`; } };
+}
+function openHolding(t) {                         // from a graph: open that holding's reasoning below
+  const h = $$("#rows .hold").find(x => $(".t", x).textContent === t); if (!h) return;
+  h.classList.add("open"); $("button", h).setAttribute("aria-expanded", true);
+  h.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+}
+function graphTip(host, W, x, y, html) {
+  const tip = $(".tip", host), r = host.getBoundingClientRect(), k = r.width / W;
+  tip.innerHTML = html; tip.style.display = "block";
+  const left = x * k + 16; tip.style.left = `${left + tip.offsetWidth > r.width ? x * k - tip.offsetWidth - 16 : left}px`; tip.style.top = `${Math.max(0, y * k - 24)}px`;
+}
+function drawNetwork(host, d) {
+  const net = d.network, { col } = sectorCols(d);
+  if (!net?.edges?.length) { host.innerHTML = `<div class="note">No customer or supplier links between these holdings on record yet. FinCatch's relationship graph fills in as the daily review runs.</div>`; return; }
+  const W = 1000, H = 430, M = 30;
+  const nodes = net.nodes.map(n => ({ ...n })), at = Object.fromEntries(nodes.map((n, i) => [n.id, i]));
+  const edges = net.edges.filter(e => e.source in at && e.target in at).map(e => ({ ...e, s: at[e.source], t: at[e.target] }));
+  const deg = nodes.map((_, i) => edges.filter(e => e.s === i || e.t === i).length);
+  const maxHub = Math.max(.01, ...nodes.filter(n => !n.held && !n.satellite).map(n => n.indirect));
+  nodes.forEach(n => n.r = n.held ? 6 + Math.sqrt(n.weight / .1) * 9 : n.satellite ? 3.5 : 5 + Math.sqrt(n.indirect / maxHub) * 8);
+  const ring = nodes.filter((n, i) => n.held && deg[i]), rim = nodes.filter((n, i) => n.held && !deg[i]), hubs = nodes.filter(n => !n.held && !n.satellite);
+  ring.forEach((n, i) => { const a = i / ring.length * 2 * Math.PI; n.x = W / 2 + Math.cos(a) * 300; n.y = H / 2 - 20 + Math.sin(a) * 140; });
+  hubs.forEach((n, i) => { const a = i / Math.max(1, hubs.length) * 2 * Math.PI + .4; n.x = W / 2 + Math.cos(a) * 110; n.y = H / 2 - 20 + Math.sin(a) * 55; });
+  rim.forEach((n, i) => { n.x = M + 30 + i * ((W - 2 * M - 60) / Math.max(1, rim.length - 1)); n.y = H - M + 4; n.pinned = true; });
+  nodes.filter(n => n.satellite).forEach((n, i) => { const o = nodes[at[n.linked[0]]] || { x: W / 2, y: H / 2 }, a = (i % 2 ? .6 : -.6) - Math.PI / 2;
+    n.x = o.x + Math.cos(a) * 40; n.y = o.y + Math.sin(a) * 40; });
+  for (let it = 0; it < 420; it++) {                // small force layout: repel all, pull along links, drift to centre
+    const cool = 1 - it / 420, f = nodes.map(() => [0, 0]);
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, d2 = Math.max(dx * dx + dy * dy, 64), dd = Math.sqrt(d2);
+      const rep = (nodes[i].satellite || nodes[j].satellite ? 1400 : 5200) / d2 + (dd < nodes[i].r + nodes[j].r + 22 ? 4 : 0);
+      f[i][0] += dx / dd * rep * 1.4; f[i][1] += dy / dd * rep * .8; f[j][0] -= dx / dd * rep * 1.4; f[j][1] -= dy / dd * rep * .8;
+    }
+    edges.forEach(e => { const a = nodes[e.s], b = nodes[e.t], dx = b.x - a.x, dy = b.y - a.y, dd = Math.max(1, Math.hypot(dx, dy));
+      const sat = a.satellite || b.satellite, k = (dd - (sat ? 46 : 150)) * (sat ? .05 : .01) * (.6 + Math.min(1, e.dependence * 4));
+      f[e.s][0] += dx / dd * k; f[e.s][1] += dy / dd * k; f[e.t][0] -= dx / dd * k; f[e.t][1] -= dy / dd * k; });
+    nodes.forEach((n, i) => { if (n.pinned) return;
+      f[i][0] += (W / 2 - n.x) * .002; f[i][1] += (H / 2 - 24 - n.y) * .005;
+      const st = 9 * cool + .5; n.x = Math.max(M, Math.min(W - M - 40, n.x + Math.max(-st, Math.min(st, f[i][0]))));
+      n.y = Math.max(M, Math.min(H - M - 40, n.y + Math.max(-st, Math.min(st, f[i][1])))); });
+  }
+  const st = net.story, held = d.positions.length;
+  const story = st ? `<b>${pct(st.indirect, 0, false)}</b> of the index is tied to <b>${esc(st.name || st.id)}</b>, which it doesn't own, through the
+      ${[st.buy_from.length ? `${plural(st.buy_from.length, "holding")} that buy from it` : "", st.sell_to.length ? `${plural(st.sell_to.length, "holding")} that sell to it` : ""].filter(Boolean).join(" and ")}.
+      Shared customers and suppliers mean these names can move together even across sectors.`
+    : `Lines join holdings that FinCatch records as customers or suppliers of each other.`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Customer and supplier links between the holdings"><g>`;
+  edges.forEach((e, k) => { const a = nodes[e.s], b = nodes[e.t];
+    svg += `<line class="e" data-e="${k}" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--text-2)" stroke-opacity="${(.16 + Math.min(1, e.dependence * 3) * .38).toFixed(2)}" stroke-width="${(.8 + Math.min(1, e.dependence * 3) * 2.6).toFixed(2)}" stroke-linecap="round"/>`; });
+  svg += `</g><g>`;
+  nodes.forEach((n, i) => {
+    const fill = n.held ? col(n.sector) : n.satellite ? "var(--muted)" : "var(--bg-solid, var(--glass-strong))";
+    svg += `<g class="nd ${n.held ? "held" : ""}" data-n="${i}"><circle class="pop" style="animation-delay:${(i * 18) % 500}ms" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="${fill}"
+        stroke="${n.held ? "var(--glass-strong)" : "var(--text-2)"}" stroke-width="${n.held ? 1.5 : n.satellite ? 0 : 1.3}"${n.held || n.satellite ? "" : ' stroke-dasharray="2 2"'}/>
+      <text x="${(n.x + n.r + 4).toFixed(1)}" y="${(n.y + 4).toFixed(1)}" style="font:${n.held ? 600 : 500} ${n.satellite ? 10.5 : 11.5}px var(--num);fill:${n.held ? "var(--text-1)" : n.satellite ? "var(--muted)" : "var(--text-2)"}">${esc(n.label || n.id)}</text></g>`; });
+  svg += `</g></svg>`;
+  host.innerHTML = `<p class="gstory">${story}</p><div class="chart graph" style="margin-top:4px">${svg}<div class="tip"></div></div>
+    <div class="legend"><span><i class="disc" style="background:var(--s1)"></i>holding · size = weight · colour = sector</span><span><i class="ring"></i>company it doesn't hold · size = exposure</span>
+      <span><i style="background:var(--text-2)"></i>customer or supplier link · thicker = more dependent</span></div>`;
+  const g = $(".graph", host), lines = $$("line.e", g), groups = $$(".nd", g);
+  const focus = i => { const mine = new Set(edges.map((e, k) => e.s === i || e.t === i ? k : -1).filter(k => k >= 0));
+    const near = new Set([i, ...[...mine].flatMap(k => [edges[k].s, edges[k].t])]);
+    lines.forEach((l, k) => l.style.opacity = i == null || mine.has(k) ? 1 : .08); groups.forEach((x, k) => x.style.opacity = i == null || near.has(k) ? 1 : .22); };
+  const role = e => e.role === "customer" ? `${e.target} buys from ${e.source}` : `${e.target} supplies ${e.source}`;
+  groups.forEach(x => { const i = +x.dataset.n, n = nodes[i];
+    x.addEventListener("pointerenter", () => { focus(i);
+      const mine = edges.filter(e => e.s === i || e.t === i).sort((a, b) => b.count - a.count).slice(0, 5);
+      graphTip(g, W, n.x, n.y, `<b>${esc(n.held ? n.id : n.name || n.id)}</b>${n.held && n.sector ? `<span class="muted"> · ${esc(n.sector)}</span>` : ""}
+        ${n.held ? `<div class="r"><span>Weight</span><span>${pct(n.weight, 1, false)}</span></div>` : ""}
+        ${n.indirect ? `<div class="r"><span>Tied through holdings</span><span>${pct(n.indirect, 1, false)}</span></div>` : ""}
+        ${mine.map(e => `<div class="r"><span>${esc(role(e))}</span><span>${e.count}×</span></div>`).join("")}`); });
+    x.addEventListener("pointerleave", () => { focus(null); $(".tip", g).style.display = "none"; });
+    if (n.held) x.addEventListener("click", () => openHolding(n.id)); });
+}
+function drawQuad(host, d) {
+  const ps = d.positions.filter(p => p.tone != null && p.conviction != null), noTone = d.positions.filter(p => p.tone == null).map(p => p.ticker);
+  const noAgent = d.positions.every(p => /^No LLM/.test(p.thesis || "") || p.conviction == null);
+  if (!ps.length || noAgent) { host.innerHTML = `<div class="note">${noAgent ? "Conviction comes from the agent analyst. Add an LLM key in Settings and this map fills in at the next rebalance."
+    : "News tone appears after the next update reads FinCatch evidence for these holdings."}</div>`; return; }
+  const W = 1000, H = 360, L = 46, R = 24, T = 26, B = 40;
+  const t0 = Math.min(...ps.map(p => p.tone)), t1 = Math.max(...ps.map(p => p.tone)), padX = Math.max(.05, (t1 - t0) * .08);
+  const lo0 = t0 - padX, hi0 = t1 + padX;            // zoomed to the holdings: tone differences matter, not the sign
+  const X = v => L + (v - lo0) / (hi0 - lo0) * (W - L - R), Y = c => T + (5.5 - c) / 5 * (H - T - B);
+  const pts = ps.map(p => ({ p, x: X(p.tone), y: Y(p.conviction), r: 4 + Math.sqrt(p.weight / .1) * 9 })).sort((a, b) => b.r - a.r);
+  pts.forEach((a, i) => {                       // dots sharing a conviction level: nearest free spot above or below
+    const y0 = a.y, free = y => pts.slice(0, i).every(b => Math.hypot(a.x - b.x, y - b.y) >= a.r + b.r + 2);
+    for (let k = 0; k < 60; k++) { const y = y0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 2; if (free(y)) { a.y = y; break; } } });
+  const COL = { overweight: "var(--pos)", neutral: "var(--g1)", avoid: "var(--neg)" };
+  // most company news is positive, so the split is the holdings' median tone, not zero
+  const tones = ps.map(p => p.tone).sort((a, b) => a - b), med = tones[Math.floor((tones.length - 1) / 2)];
+  const hi = ps.filter(p => p.conviction > 3 && p.tone >= med), lo = ps.filter(p => p.conviction > 3 && p.tone < med), weak = ps.filter(p => p.conviction <= 3);
+  const wsum = xs => xs.reduce((a, p) => a + p.weight, 0), names = xs => esc(xs.map(p => p.ticker).join(", "));
+  const story = `<b>${plural(hi.length, "holding")}</b> (${pct(wsum(hi), 0, false)} of the index) pair high agent conviction with the stronger half of the news.
+    ${lo.length ? `${plural(lo.length, "is", "are")} held on conviction despite weaker news${lo.length <= 4 ? ` (<b>${names(lo)}</b>)` : ""}.` : ""}
+    ${weak.length ? `The agent is lukewarm on ${weak.length <= 4 ? `<b>${names(weak)}</b>` : plural(weak.length, "holding")}.` : ""}`;
+  const cx = X(med), cy = Y(3.5);
+  const corner = (x, y, a, t) => `<text x="${x}" y="${y}" text-anchor="${a}" style="font:600 11px var(--num);fill:var(--muted)">${t}</text>`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Holdings by news tone and agent conviction">
+    <rect x="${cx}" y="${T}" width="${W - R - cx}" height="${cy - T}" fill="var(--pos)" fill-opacity=".05" rx="10"/>
+    <rect x="${L}" y="${cy}" width="${cx - L}" height="${H - B - cy}" fill="var(--text-2)" fill-opacity=".035" rx="10"/>`;
+  svg = svg.replace(/<rect/g, '<rect class="ax"');
+  [1, 2, 3, 4, 5].forEach(c => svg += `<line x1="${L}" x2="${W - R}" y1="${Y(c)}" y2="${Y(c)}" stroke="var(--hair)"/><text x="${L - 12}" y="${Y(c) + 4}" text-anchor="end" style="font:11px var(--num);fill:var(--muted)">${c}</text>`);
+  svg += `<line x1="${cx}" x2="${cx}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 4"/>
+    ${corner(W - R - 10, T + 16, "end", "Conviction and strong news")}${corner(L + 10, T + 16, "start", "Conviction, weaker news")}
+    ${corner(W - R - 10, H - B - 10, "end", "Strong news, agent cautious")}${corner(L + 10, H - B - 10, "start", "Weaker on both")}
+    <text x="${cx}" y="${T - 8}" text-anchor="middle" style="font:11px var(--num);fill:var(--muted)">median ${med > 0 ? "+" : ""}${med.toFixed(2)}</text>
+    <text x="${L}" y="${H - 12}" style="font:11px var(--num);fill:var(--muted)">← weaker ${lo0 > 0 ? "+" : ""}${lo0.toFixed(2)}</text>
+    <text x="${(L + W - R) / 2}" y="${H - 12}" text-anchor="middle" style="font:11px var(--num);fill:var(--muted)">News tone · average sentiment of confirmed company events, −1 to +1</text>
+    <text x="${W - R}" y="${H - 12}" text-anchor="end" style="font:11px var(--num);fill:var(--muted)">+${hi0.toFixed(2)} stronger →</text>
+    <text transform="translate(12 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" style="font:11px var(--num);fill:var(--muted)">Agent conviction</text>`;
+  const boxes = pts.map(a => [a.x - a.r, a.y - a.r, a.x + a.r, a.y + a.r]), clash = q => boxes.some(b => q[0] < b[2] && q[2] > b[0] && q[1] < b[3] && q[3] > b[1]);
+  pts.forEach(a => {                            // label right, else left, else leave it to the tooltip
+    const w = a.p.ticker.length * 7 + 2, rgt = [a.x + a.r + 3, a.y - 7, a.x + a.r + 3 + w, a.y + 7], lft = [a.x - a.r - 3 - w, a.y - 7, a.x - a.r - 3, a.y + 7];
+    a.lab = !clash(rgt) && rgt[2] < W - R ? "r" : !clash(lft) ? "l" : ""; if (a.lab) boxes.push(a.lab === "r" ? rgt : lft); });
+  pts.slice().reverse().forEach((a, i) => svg += `<g class="nd held" data-t="${esc(a.p.ticker)}"><circle class="pop" style="animation-delay:${i * 25}ms" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="${a.r.toFixed(1)}"
+      fill="${COL[a.p.stance] || "var(--g1)"}" fill-opacity=".85" stroke="var(--glass-strong)" stroke-width="1.5"/>
+    ${a.lab ? `<text x="${(a.lab === "r" ? a.x + a.r + 4 : a.x - a.r - 4).toFixed(1)}" y="${(a.y + 4).toFixed(1)}" text-anchor="${a.lab === "r" ? "start" : "end"}" style="font:600 11px var(--num);fill:var(--text-1)">${esc(a.p.ticker)}</text>` : ""}</g>`);
+  svg += `</svg>`;
+  host.innerHTML = `<p class="gstory">${story}</p><div class="chart graph" style="margin-top:4px">${svg}<div class="tip"></div></div>
+    <div class="legend"><span><i class="disc" style="background:var(--pos)"></i>overweight</span><span><i class="disc" style="background:var(--g1)"></i>neutral</span>
+      <span><i class="disc" style="background:var(--neg)"></i>avoid</span><span class="muted">size = weight · click a dot for the agent's reasoning</span>
+      ${noTone.length ? `<span class="muted">No recent evidence: ${esc(noTone.join(", "))}</span>` : ""}</div>`;
+  const g = $(".graph", host);
+  $$(".nd", g).forEach(x => { const a = pts.find(q => q.p.ticker === x.dataset.t), p = a.p;
+    x.addEventListener("pointerenter", () => graphTip(g, W, a.x, a.y, `<b>${esc(p.ticker)}</b>${p.name ? `<span class="muted"> · ${esc(p.name)}</span>` : ""}
+      <div class="r"><span>Weight</span><span>${pct(p.weight, 1, false)}</span></div><div class="r"><span>Agent</span><span>${esc(p.stance || "–")} · ${p.conviction}/5</span></div>
+      <div class="r"><span>News tone</span><span>${p.tone > 0 ? "+" : ""}${p.tone.toFixed(2)}</span></div>
+      <div class="r"><span>Evidence</span><span>${p.tone_n ?? "–"} events · ${esc(fmtDate(p.tone_date))}</span></div>`));
+    x.addEventListener("pointerleave", () => $(".tip", g).style.display = "none");
+    x.addEventListener("click", () => openHolding(p.ticker)); });
+}
+function holdings(d) {
+  const { sec, keys, col } = sectorCols(d);
   $("#sectors").innerHTML = `<div class="sectors">${keys.map(k => `<span title="${esc(k)}" style="flex:${sec[k]};background:${col(k)}"></span>`).join("")}</div>
     <div class="mix">${keys.map(k => `<span><i style="background:${col(k)}"></i>${esc(k)}<b>${pct(sec[k], 0, false)}</b></span>`).join("")}</div>`;
   const max = Math.max(...d.positions.map(p => p.weight), .01);

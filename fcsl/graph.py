@@ -18,31 +18,11 @@ to the fetch date, so the relative strength of a link uses some later mentions.
 """
 from __future__ import annotations
 
-import re
-
 import pandas as pd
 
 from . import chain
 from .fincatch import Client
-
-MIN_LINKS = 3        # same centrality threshold as the daily supply-chain watch
-TOP_LINKS = 10       # per role (customers, suppliers)
-MASS_FLOOR = 50      # ~median link mentions per candidate (Big-Cap 86, News Lenses 46, Feb-Oct 2026)
-# ETFs and funds appear as "customers"/"partners" because they hold the stock: not a business relationship
-FUND = re.compile(r"\bETF\b|\bFund\b|SPDR|iShares|Trust Series|\bETN\b")
-
-
-def is_fund(name: str | None) -> bool:
-    return bool(FUND.search(name or ""))
-
-
-def central(rows: list[dict], ticker: str, day: str) -> list[dict]:
-    """Links that count: public companies (not funds), >= MIN_LINKS stored mentions, first seen by `day`,
-    strongest TOP_LINKS first."""
-    rows = [r for r in rows if r.get("kind") == "public" and r.get("ticker") and r["ticker"] != ticker
-            and not is_fund(r.get("name")) and (r.get("relationship_count") or 0) >= MIN_LINKS
-            and (r.get("first_seen") or "9999") <= day]
-    return sorted(rows, key=lambda r: -(r["relationship_count"] or 0))[:TOP_LINKS]
+from .links import FUND, MASS_FLOOR, MIN_LINKS, TOP_LINKS, central, is_fund  # noqa: F401
 
 
 def neighbours(c: Client, ticker: str, asof: pd.Timestamp) -> dict[str, int]:
