@@ -19,6 +19,7 @@ import json
 import os
 import shutil
 import sys
+from pathlib import Path
 
 from .. import HOME, SEED
 
@@ -123,6 +124,10 @@ def cmd_status(_):
 def _child_env() -> dict:
     """The app's settings for a child process; LLM_PROVIDER=none means no LLM (FinCatch data only)."""
     env = {**os.environ, "FCI_HOME": str(HOME)}
+    # the folder holding fcsl and its dependencies: the Mac app runs an interpreter copy inside its bundle
+    # that only finds them through this (fcsl/app/desktop.py), and children must find them too
+    site = str(Path(__file__).resolve().parents[2])
+    env["PYTHONPATH"] = os.pathsep.join([site, *filter(None, [os.environ.get("PYTHONPATH")])])
     if read_env().get("LLM_PROVIDER", "none") == "none":
         env["LLM_PROVIDER"] = "none"
     return env
