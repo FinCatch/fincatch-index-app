@@ -94,6 +94,7 @@ def install_app(dest: Path | None = None) -> Path:
                        "CFBundleExecutable": NAME, "CFBundleIconFile": "AppIcon", "CFBundlePackageType": "APPL",
                        "CFBundleShortVersionString": _version(), "LSMinimumSystemVersion": "11.0",
                        "NSHighResolutionCapable": True, "LSApplicationCategoryType": "public.app-category.finance"}, f)
+    _warm(launcher)
     lsregister = ("/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework"
                   "/Support/lsregister")
     if Path(lsregister).exists():                          # refresh Launchpad / Spotlight / icon cache
@@ -126,6 +127,18 @@ if [ -x "$py" ] && [ -d "{site}" ]; then
 fi
 exec "{fci}" app "$@"
 """
+
+
+def _warm(launcher: Path) -> None:
+    """Place the interpreter copy and run it once now, so macOS's first-run scan of the new binary and the
+    cold module loads happen during install, not on the first launch (~10 s otherwise)."""
+    m = re.search(r'^py="(.+)"$', launcher.read_text(), re.M)
+    rt = launcher.parent / f"{NAME} Runtime"
+    if m and Path(m.group(1)).exists():
+        shutil.copy2(m.group(1), rt)
+        site = _stable(sysconfig.get_paths()["purelib"])
+        subprocess.run([str(rt), "-s", "-c", f"import site; site.addsitedir({site!r}); import webview, AppKit, fcsl.app.server"],
+                       capture_output=True, timeout=120)
 
 
 def _version() -> str:
