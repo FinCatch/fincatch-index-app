@@ -5,120 +5,184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinCatch Index</title>
 <link rel="icon" href="/logo.png">
+<script>if (new URLSearchParams(location.search).has("native")) document.documentElement.classList.add("native");</script>
 <style>
+  /* Liquid glass. In the Mac app the window itself is translucent (macOS vibrancy) and the page is
+     transparent; in a browser a soft colour field stands in behind the same glass panels. */
   :root {
-    --bg: #fcfcfb; --surface: #f3f3f2; --line: #e2e2e0; --text-1: #0b0b0c; --text-2: #55555c; --muted: #8a8a90;
-    --accent: #2a78d6; --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --g1: #9a9aa0; --g2: #b9b9be; --g3: #d2d2d6;
-    --bench: #8a8a90; --bench-2: #b4b4ba; --neg: #c8413f; --pos: #1d8a5f; --on-grey: #0b0b0c;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --text-1: #0b0c10; --text-2: rgba(20, 22, 30, .62); --muted: rgba(20, 22, 30, .45);
+    --glass: rgba(255, 255, 255, .52); --glass-strong: rgba(255, 255, 255, .72); --glass-hover: rgba(255, 255, 255, .66);
+    --edge: rgba(255, 255, 255, .7); --hair: rgba(15, 20, 30, .08); --track: rgba(15, 20, 30, .08);
+    --shadow: 0 10px 40px rgba(20, 30, 60, .10), 0 1px 2px rgba(20, 30, 60, .06);
+    --accent: #2a78d6; --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --g1: #8e9098; --g2: #b0b2b9; --g3: #cdced3;
+    --bench: #7d808a; --bench-2: #a9acb4; --neg: #c8413f; --pos: #1d8a5f; --on-grey: #0b0c10;
+    --field: radial-gradient(1200px 700px at 10% -10%, #dbe8ff 0%, transparent 60%),
+             radial-gradient(900px 600px at 100% 0%, #e3f6ef 0%, transparent 55%),
+             radial-gradient(900px 700px at 60% 110%, #f3e6ff 0%, transparent 60%), #f4f5f8;
+    --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #070b14; --surface: #0f1420; --line: #1f2633; --text-1: #f4f5f7; --text-2: #a3a8b3; --muted: #7c828e;
-      --accent: #3987e5; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --g1: #6c717c; --g2: #4f545e; --g3: #3a3e47;
-      --bench: #8b909b; --bench-2: #5d626c; --neg: #ef7672; --pos: #45c08a; --on-grey: #f4f5f7;
+      --text-1: #f5f6f8; --text-2: rgba(235, 238, 245, .66); --muted: rgba(235, 238, 245, .45);
+      --glass: rgba(40, 44, 56, .42); --glass-strong: rgba(48, 52, 66, .62); --glass-hover: rgba(58, 62, 78, .55);
+      --edge: rgba(255, 255, 255, .09); --hair: rgba(255, 255, 255, .07); --track: rgba(255, 255, 255, .09);
+      --shadow: 0 10px 40px rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .3);
+      --accent: #4a95f0; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --g1: #6c717c; --g2: #555a64; --g3: #41454e;
+      --bench: #9a9faa; --bench-2: #666b75; --neg: #ef7672; --pos: #45c08a; --on-grey: #f5f6f8;
+      --field: radial-gradient(1200px 700px at 10% -10%, #15284a 0%, transparent 60%),
+               radial-gradient(900px 600px at 100% 0%, #0f3a33 0%, transparent 55%),
+               radial-gradient(900px 700px at 60% 110%, #2a1a44 0%, transparent 60%), #0a0c12;
       color-scheme: dark;
     }
   }
   * { box-sizing: border-box; } [hidden] { display: none !important; }
-  body { margin: 0; background: var(--bg); color: var(--text-1);
-    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", ui-sans-serif, system-ui, sans-serif; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
-  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand img { width: 32px; height: 32px; }
-  .brand b { font-size: 17px; letter-spacing: -.01em; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip { font: 500 12px var(--mono); color: var(--text-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
-  .chip.ok::before { content: "● "; color: var(--pos); } .chip.no::before { content: "○ "; color: var(--muted); }
-  nav { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin: 20px 0 24px; overflow-x: auto; }
-  nav button, .tabs button { background: none; border: 0; color: var(--text-2); font: inherit; padding: 10px 0; cursor: pointer;
-    border-bottom: 2px solid transparent; white-space: nowrap; }
-  nav button[aria-selected="true"], .tabs button[aria-selected="true"] { color: var(--text-1); border-color: var(--text-1); font-weight: 600; }
-  .tabs { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
-  h2 { font-size: 15px; margin: 32px 0 10px; } h2:first-child { margin-top: 0; }
-  .hint { color: var(--muted); font-size: 12.5px; }
-  .kpis { display: flex; gap: 32px; flex-wrap: wrap; margin: 4px 0 16px; }
-  .kpi span { display: block; color: var(--muted); font-size: 12px; } .kpi b { font: 600 20px var(--mono); }
-  .neg { color: var(--neg); } .pos { color: var(--pos); }
-  .chart { position: relative; } .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
-    padding: 6px 9px; font: 12px var(--mono); white-space: nowrap; display: none; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
-  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-2); margin: 8px 0 0; }
-  .legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; }
-  .legend i.sw { width: 10px; height: 10px; border-radius: 2px; }
-  .bar { display: flex; height: 24px; gap: 2px; margin: 6px 0 4px; }
-  .bar span { display: flex; align-items: center; padding: 0 6px; font: 600 11px var(--mono); color: #fff; border-radius: 3px; overflow: hidden; white-space: nowrap; }
-  .bar span.g { color: var(--on-grey); }
-  .rows { border-top: 1px solid var(--line); }
-  .row { border-bottom: 1px solid var(--line); }
-  .row > button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 64px 1fr 120px 64px; gap: 12px;
-    align-items: center; padding: 9px 0; cursor: pointer; }
-  .row > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .row .t { font: 600 13px var(--mono); } .row .n { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .row .w { font: 13px var(--mono); text-align: right; }
-  .wbar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; } .wbar span { display: block; height: 100%; border-radius: 3px; }
-  .why { padding: 0 0 14px 76px; color: var(--text-2); font-size: 13.5px; max-width: 900px; }
-  .why ul { margin: 6px 0; padding-left: 18px; } .why b { color: var(--text-1); font-weight: 600; }
-  .log-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  .log-list li { padding: 9px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
-  .log-list time { font: 12.5px var(--mono); color: var(--muted); }
-  details summary { cursor: pointer; color: var(--text-2); font-size: 13px; }
-  details .tr { font-size: 12.5px; color: var(--text-2); margin: 4px 0 0 0; }
-  .btn { font: 600 13px inherit; font-family: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--text-1); cursor: pointer; }
-  .btn.primary { background: var(--text-1); color: var(--bg); border-color: var(--text-1); }
-  .btn:disabled { opacity: .5; cursor: default; }
-  .bar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }
-  pre.log { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font: 12px/1.45 var(--mono);
-    max-height: 320px; overflow: auto; white-space: pre-wrap; color: var(--text-2); }
-  form.grid, .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 20px; }
-  label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-2); }
-  input, select, textarea { font: 14px inherit; font-family: inherit; color: var(--text-1); background: var(--bg);
-    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
-  textarea { min-height: 72px; resize: vertical; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-  .card { border-top: 1px solid var(--line); padding: 18px 0; }
-  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: var(--field); background-attachment: fixed; color: var(--text-1);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  html.native, html.native body { background: transparent; }
+
+  .glass { background: var(--glass); border: 1px solid var(--edge); border-radius: 20px; box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%); }
+
+  /* top bar: brand, segmented nav, status. In the app it is the window's drag region. */
+  .topbar { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    gap: 12px; padding: 14px 20px; }
+  html.native .topbar { padding: 10px 16px 10px 84px; min-height: 52px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -.01em; }
+  .brand img { width: 22px; height: 22px; }
+  .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; }
+  .seg button { all: unset; cursor: pointer; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-2);
+    transition: background .2s, color .2s; }
+  .seg button:hover { color: var(--text-1); }
+  .seg button[aria-selected="true"] { background: var(--glass-strong); color: var(--text-1); box-shadow: 0 1px 3px rgba(0,0,0,.10); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .status { justify-self: end; display: flex; gap: 6px; }
+  .dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); padding: 4px 10px; border-radius: 999px; }
+  .dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .dot.ok::before { background: var(--pos); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pos) 20%, transparent); }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 8px 20px 48px; display: grid; gap: 16px; }
+  .card { padding: 20px 22px; }
+  .card h3 { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--text-2); letter-spacing: .01em; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .muted { color: var(--muted); font-size: 12.5px; } .neg { color: var(--neg); } .pos { color: var(--pos); }
+
+  .btn { all: unset; cursor: pointer; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px;
+    background: var(--glass-strong); border: 1px solid var(--edge); color: var(--text-1); transition: transform .1s, background .2s; }
+  .btn:hover { background: var(--glass-hover); } .btn:active { transform: scale(.98); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .btn[disabled] { opacity: .45; pointer-events: none; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* hero */
+  .hero { display: grid; gap: 4px; }
+  .big { font: 600 38px/1.1 -apple-system, "SF Pro Display", system-ui; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 10px; }
+  .stat span { display: block; font-size: 11.5px; color: var(--muted); } .stat b { font: 600 15px var(--mono); font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 600 13px var(--mono); }
+  .pill.pos { background: color-mix(in srgb, var(--pos) 14%, transparent); } .pill.neg { background: color-mix(in srgb, var(--neg) 14%, transparent); }
+
+  /* progress bars */
+  .bar { display: block; height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .5s ease; }
+  .bar.lg { height: 8px; }
+  .bar.indet > span { width: 35% !important; animation: slide 1.3s ease-in-out infinite; }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(290%); } }
+  .run { display: grid; gap: 8px; padding: 14px 18px; }
+  .run .lbl { display: flex; justify-content: space-between; font-size: 13px; } .run .lbl b { font-weight: 600; }
+  details.log summary { cursor: pointer; font-size: 12px; color: var(--muted); list-style: none; }
+  details.log summary::-webkit-details-marker { display: none; }
+  pre.log { margin: 0; padding: 12px; border-radius: 12px; background: var(--track); font: 11.5px/1.5 var(--mono);
+    max-height: 260px; overflow: auto; white-space: pre-wrap; color: var(--text-2); }
+
+  .chart { position: relative; margin-top: 18px; } .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; display: none; padding: 7px 10px; border-radius: 10px; font: 12px var(--mono);
+    white-space: nowrap; background: var(--glass-strong); border: 1px solid var(--edge); box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin-top: 8px; }
+  .legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
+  .legend i.sw { width: 9px; height: 9px; border-radius: 3px; }
+
+  .grid2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+  .sectors { display: flex; height: 10px; gap: 3px; margin: 2px 0 10px; }
+  .sectors span { border-radius: 999px; }
+  .hold > button { all: unset; box-sizing: border-box; width: calc(100% + 16px); cursor: pointer; display: grid; grid-template-columns: 58px minmax(0, 1fr) 96px 46px;
+    gap: 12px; align-items: center; padding: 9px 8px; margin: 0 -8px; border-radius: 12px; transition: background .15s; }
+  .hold > button:hover { background: var(--glass-hover); } .hold > button:focus-visible { outline: 2px solid var(--accent); }
+  .hold .t { font: 600 12.5px var(--mono); } .hold .n { color: var(--text-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hold .w { font: 12.5px var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+  .why { padding: 2px 8px 14px 70px; font-size: 13px; color: var(--text-2); }
+  .why p { margin: 0 0 6px; color: var(--text-1); } .why ul { margin: 4px 0 8px; padding-left: 16px; }
+  .why b { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
+  .tl li:last-child { border-bottom: 0; }
+  .tl time { font: 11.5px var(--mono); color: var(--muted); padding-top: 2px; }
+  .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .clamp.open { -webkit-line-clamp: unset; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 1px 7px;
+    border-radius: 999px; margin-right: 6px; background: var(--track); color: var(--text-2); vertical-align: 1px; }
+  .tag.exit { background: color-mix(in srgb, var(--neg) 16%, transparent); color: var(--neg); }
+  .tag.rebalance { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+
+  /* forms */
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 28px; }
+  label { display: grid; gap: 6px; font-size: 12.5px; color: var(--text-2); }
+  .lab { display: flex; justify-content: space-between; } .lab b { font: 600 12.5px var(--mono); color: var(--text-1); }
+  input[type=text], input[type=password], input[type=number], select, textarea { font: 14px -apple-system, system-ui, sans-serif; color: var(--text-1);
+    background: var(--glass-strong); border: 1px solid var(--edge); border-radius: 12px; padding: 9px 12px; width: 100%; }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 0; }
+  input.title { font-weight: 600; font-size: 17px; background: transparent; border-color: transparent; padding: 4px 8px; margin-left: -8px; max-width: 460px; }
+  input.title:hover { background: var(--glass); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; margin: 8px 0;
+    background: linear-gradient(to right, var(--accent) var(--p, 50%), var(--track) var(--p, 50%)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+    border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.25), 0 0 0 .5px rgba(0,0,0,.08); cursor: pointer; }
+  input[type=range]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-1); font-size: 13.5px; }
+  .switch input { appearance: none; -webkit-appearance: none; width: 38px; height: 22px; border-radius: 999px; background: var(--track); position: relative;
+    cursor: pointer; transition: background .2s; flex: none; margin: 0; }
+  .switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+  .switch input:checked { background: var(--pos); } .switch input:checked::after { transform: translateX(16px); }
+  .switch input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .wide { grid-column: 1 / -1; }
-  .toggle { display: flex; align-items: center; gap: 8px; color: var(--text-1); font-size: 13.5px; }
-  .toggle input { width: auto; }
   .msg { font-size: 13px; } .msg.err { color: var(--neg); } .msg.ok { color: var(--pos); }
-  .empty { color: var(--text-2); padding: 24px 0; }
-  .notice { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 13.5px; }
-  .notice a, .empty a { color: var(--accent); }
-  code { font: 12.5px var(--mono); background: var(--surface); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
-  .log-list li > div > .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
-  .log-list li > div > .clamp.open { -webkit-line-clamp: unset; }
-  @media (max-width: 640px) {
-    .row > button { grid-template-columns: 56px 1fr 56px; } .row .wbar { display: none; } .why { padding-left: 0; }
-    .log-list li { grid-template-columns: 1fr; gap: 2px; }
+  .notice { padding: 14px 18px; font-size: 13.5px; } .notice a, a.link { color: var(--accent); text-decoration: none; font-weight: 500; }
+  code { font: 12px var(--mono); padding: 1px 6px; border-radius: 6px; background: var(--track); overflow-wrap: anywhere; }
+  .empty { padding: 40px 24px; text-align: center; color: var(--text-2); line-height: 1.8; }
+
+  @media (max-width: 820px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .topbar { grid-template-columns: 1fr auto; } .status { display: none; }
+    .hold > button { grid-template-columns: 52px minmax(0, 1fr) 46px; } .hold .bar { display: none; } .why { padding-left: 8px; }
   }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><img src="/logo.png" alt=""><b>FinCatch Index</b></div>
-    <div class="chips" id="chips"></div>
-  </header>
-  <nav role="tablist">
+<header class="topbar pywebview-drag-region">
+  <div class="brand pywebview-drag-region"><img src="/logo.png" alt="">FinCatch Index</div>
+  <nav class="seg glass" role="tablist">
     <button role="tab" data-view="indices" aria-selected="true">Indices</button>
     <button role="tab" data-view="build" aria-selected="false">Build</button>
     <button role="tab" data-view="settings" aria-selected="false">Settings</button>
   </nav>
-  <main id="view"></main>
-</div>
+  <div class="status" id="status"></div>
+</header>
+<main id="view"></main>
 <script>
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const pct = (v, d = 1, sign = true) => { if (v == null || isNaN(v)) return "–"; if (Math.abs(v) < 0.5 * 10 ** -(d + 2)) v = 0; return `${sign && v > 0 ? "+" : ""}${(v * 100).toFixed(d)}%`; };
 const money = v => v == null ? "–" : "$" + Math.round(v).toLocaleString("en-US");
-const UNIVERSES = { bigcap: "Big-Cap: the 40 largest US companies", lenses: "News lenses: tone leaders, improvers, most covered",
-                    screen: "News screen: top FinCatch event sentiment" };
-const PROVIDERS = { none: "None: FinCatch data only", gemini: "Google Gemini", anthropic: "Anthropic Claude", openai: "OpenAI-compatible (OpenAI, OpenRouter, DeepSeek, Ollama…)" };
+const UNIVERSES = { bigcap: "Big-Cap · the 40 largest US companies", lenses: "News lenses · tone leaders, improvers, most covered",
+                    screen: "News screen · top FinCatch event sentiment" };
+const PROVIDERS = { none: "None (FinCatch data only)", gemini: "Google Gemini", anthropic: "Anthropic Claude", openai: "OpenAI-compatible" };
 const MODEL_KEY = { gemini: "GEMINI_MODEL", anthropic: "ANTHROPIC_MODEL", openai: "OPENAI_MODEL" };
 const API_KEY = { gemini: "GOOGLE_API_KEY", anthropic: "ANTHROPIC_API_KEY", openai: "OPENAI_API_KEY" };
 const DEFAULT_MODEL = { gemini: "gemini-3.1-flash-lite", anthropic: "claude-opus-5-5", openai: "gpt-5-mini" };
@@ -130,94 +194,105 @@ async function api(path, body) {
   if (!r.ok) throw new Error(j.error || r.statusText);
   return j;
 }
+function go(v) { view = v; history.replaceState(null, "", location.search + `#${v}`); render(); }
+function wireGo(el) { el.querySelectorAll("[data-go]").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.go); }); }
+const needKey = () => S.keys.FINCATCH_API_KEY ? "" :
+  `<div class="glass notice">Add your FinCatch API key in <a href="#settings" data-go="settings">Settings</a> to build and run indices.</div>`;
 
-function chips() {
+function statusBar() {
   const p = S.settings.LLM_PROVIDER || "none";
-  $("#chips").innerHTML = `<span class="chip ${S.keys.FINCATCH_API_KEY ? "ok" : "no"}">FinCatch</span>
-    <span class="chip ${p !== "none" && S.keys[API_KEY[p]] ? "ok" : "no"}">${p === "none" ? "No LLM" : esc(PROVIDERS[p].split(" (")[0])}</span>`;
+  $("#status").innerHTML = `<span class="dot ${S.keys.FINCATCH_API_KEY ? "ok" : ""}">FinCatch</span>
+    <span class="dot ${p !== "none" && S.keys[API_KEY[p]] ? "ok" : ""}">${p === "none" ? "No LLM" : esc(PROVIDERS[p])}</span>`;
 }
-
 async function load() {
-  S = await api("/api/state"); chips();
-  if (!S.keys.FINCATCH_API_KEY && !location.hash) view = "settings";   // first run: start where the key goes
+  S = await api("/api/state"); statusBar();
+  if (!S.keys.FINCATCH_API_KEY && !location.hash) view = "settings";
   render(); if (S.job.running) watchJob();
 }
-const needKey = () => S.keys.FINCATCH_API_KEY ? "" : `<div class="notice">Add your FinCatch API key in <a href="#settings" data-go="settings">Settings</a> to build and run indices.</div>`;
-function wireGo(el) { el.querySelectorAll("[data-go]").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.go); }); }
-function go(v) { view = v; history.replaceState(null, "", `#${v}`); render(); }
-
 function render() {
-  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+  document.querySelectorAll(".seg button[data-view]").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
   ({ indices: renderIndices, build: renderBuild, settings: renderSettings })[view]();
 }
 
 /* ------------------------------------------------------------ indices */
 async function renderIndices() {
-  const books = S.books.filter(b => b.enabled !== false);
-  const v = $("#view");
+  const v = $("#view"), books = S.books.filter(b => b.enabled !== false);
   if (!S.keys.FINCATCH_API_KEY) { v.innerHTML = needKey(); wireGo(v); return; }
-  if (!books.length) { v.innerHTML = `<p class="empty">No indices yet. Create one under <a href="#build" data-go="build">Build</a>.</p>`; wireGo(v); return; }
+  if (!books.length) { v.innerHTML = `<div class="glass empty">No indices yet. <a class="link" href="#build" data-go="build">Build one</a>.</div>`; wireGo(v); return; }
   if (!books.some(b => b.id === cur)) cur = books[0].id;
-  v.innerHTML = `<div class="tabs" role="tablist">${books.map(b => `<button role="tab" data-id="${esc(b.id)}" aria-selected="${b.id === cur}">${esc(b.name || b.id)}</button>`).join("")}</div>
-    <div class="bar-actions"><button class="btn primary" id="run">Update now</button>
-      <span class="hint" id="runhint">Marks to market, reviews new FinCatch events, rebalances at the start of each month.</span></div>
-    <div id="job"></div><div id="book"><p class="hint">Loading…</p></div>`;
-  v.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { cur = b.dataset.id; renderIndices(); });
+  v.innerHTML = `<div class="row-between">
+      ${books.length > 1 ? `<div class="seg glass">${books.map(b => `<button data-id="${esc(b.id)}" aria-selected="${b.id === cur}">${esc(b.name || b.id)}</button>`).join("")}</div>` : `<div></div>`}
+      <button class="btn primary" id="run">Update now</button></div>
+    <div id="job"></div><div id="book" style="display:grid;gap:16px"></div>`;
+  v.querySelectorAll(".seg button[data-id]").forEach(b => b.onclick = () => { cur = b.dataset.id; renderIndices(); });
   $("#run").onclick = runDaily;
   jobBox();
   let d;
   try { d = await api(`/api/book/${encodeURIComponent(cur)}`); }
-  catch { $("#book").innerHTML = `<p class="empty">This index hasn't run yet. Press <b>Update now</b>: the first run builds it from today's FinCatch data${(S.settings.LLM_PROVIDER || "none") === "none" ? "" : " and the agent's reasoning"}.</p>`; return; }
+  catch { $("#book").innerHTML = `<div class="glass empty">This index hasn't run yet.<br><span class="muted">Press <b>Update now</b> to build it from today's FinCatch data.</span></div>`; return; }
   const spec = books.find(b => b.id === cur), s = d.summary || {};
   $("#book").innerHTML = `
-    <div class="hint">${esc(UNIVERSES[spec.universe] || spec.universe)} · up to ${spec.target_n} holdings · as of ${esc(d.as_of)}</div>
-    <div class="kpis">
-      <div class="kpi"><span>Value</span><b>${money(s.nav)}</b></div>
-      <div class="kpi"><span>Since ${esc(s.since)}</span><b class="${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</b></div>
-      <div class="kpi"><span>SPY</span><b>${pct(s.SPY)}</b></div>
-      <div class="kpi"><span>QQQ</span><b>${pct(s.QQQ)}</b></div>
-      <div class="kpi"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div>
-    </div>
-    <div class="chart" id="chart"></div>
-    <h2>Holdings</h2><div id="sectors"></div><div class="rows" id="rows"></div>
-    <h2>Adjustments</h2><ul class="log-list" id="journal"></ul>`;
+    <section class="glass card">
+      <div class="row-between" style="align-items:flex-start"><div class="hero"><span class="muted">${esc(spec.name || spec.id)} · ${esc(UNIVERSES[spec.universe] || spec.universe)}</span>
+        <div class="big">${money(s.nav)}</div></div>
+        <span class="pill ${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</span></div>
+      <div class="stats">
+        <div class="stat"><span>Since</span><b>${esc(s.since || "–")}</b></div>
+        <div class="stat"><span>SPY</span><b>${pct(s.SPY)}</b></div>
+        <div class="stat"><span>QQQ</span><b>${pct(s.QQQ)}</b></div>
+        <div class="stat"><span>Holdings</span><b>${d.positions.length}</b></div>
+        <div class="stat"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div>
+        <div class="stat"><span>As of</span><b>${esc(d.as_of)}</b></div>
+      </div>
+      <div class="chart" id="chart"></div>
+    </section>
+    <div class="grid2">
+      <section class="glass card"><h3>Holdings</h3><div id="sectors"></div><div id="rows"></div></section>
+      <section class="glass card"><h3>Adjustments</h3><ul class="tl" id="journal"></ul></section>
+    </div>`;
   drawChart($("#chart"), d.nav, spec.name || spec.id);
   holdings(d);
-  $("#journal").innerHTML = d.journal.length ? d.journal.map(j => `<li><time>${esc(j.date)}</time><div><div class="clamp" title="Click to expand">${esc(j.text)}</div>
-      ${j.trades.length ? `<details><summary>${j.trades.length} trades</summary>${j.trades.map(t => `<div class="tr"><b>${esc(t.ticker)}</b> ${esc(t.action || "")} · ${esc(t.reason || "")}</div>`).join("")}</details>` : ""}</div></li>`).join("")
-    : `<li class="hint">No adjustments yet.</li>`;
-  document.querySelectorAll(".clamp").forEach(c => c.onclick = () => c.classList.toggle("open"));
+  const item = j => `<li><time>${esc(j.date.slice(5))}</time>
+      <div><div class="clamp"><span class="tag ${esc(j.kind)}">${esc(j.kind === "chain_watch" ? "watch" : j.kind)}</span>${esc(j.text)}</div>
+      ${j.trades.length ? `<details class="log"><summary>${j.trades.length} trades</summary>${j.trades.map(t => `<div class="muted" style="margin-top:4px"><b>${esc(t.ticker)}</b> ${esc(t.action || "")} · ${esc(t.reason || "")}</div>`).join("")}</details>` : ""}</div></li>`;
+  const showJournal = all => {
+    const list = all ? d.journal : d.journal.slice(0, 12);
+    $("#journal").innerHTML = (list.map(item).join("") || `<li class="muted">No adjustments yet.</li>`) +
+      (!all && d.journal.length > 12 ? `<li style="border:0"><span></span><button class="btn" id="more">Show all ${d.journal.length}</button></li>` : "");
+    document.querySelectorAll(".clamp").forEach(c => c.onclick = () => c.classList.toggle("open"));
+    $("#more") && ($("#more").onclick = () => showJournal(true));
+  };
+  showJournal(false);
 }
 
 function drawChart(el, rows, name) {
-  if (rows.length < 2) { el.innerHTML = `<p class="hint">The chart starts after the second daily run.</p>`; return; }
-  const W = 1000, H = 280, L = 64, R = 16, T = 12, B = 28;
-  const series = [{ k: "nav", label: name, color: "var(--accent)", w: 2.25 }, { k: "SPY", label: "SPY", color: "var(--bench)", w: 1.5, dash: "5 4" },
+  if (rows.length < 2) { el.innerHTML = `<p class="muted" style="margin:0">The chart starts after the second trading day.</p>`; return; }
+  const W = 1000, H = 260, L = 8, R = 8, T = 10, B = 24;
+  const series = [{ k: "nav", label: name, color: "var(--accent)", w: 2.5 }, { k: "SPY", label: "SPY", color: "var(--bench)", w: 1.5, dash: "5 4" },
                   { k: "QQQ", label: "QQQ", color: "var(--bench-2)", w: 1.5, dash: "2 3" }].filter(s => rows[0][s.k] != null);
-  const vals = rows.flatMap(r => series.map(s => r[s.k]));
-  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.08 || hi * 0.01; lo -= pad; hi += pad;
+  const vals = rows.flatMap(r => series.map(s => r[s.k]).filter(x => x != null));
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.1 || hi * 0.01; lo -= pad; hi += pad;
   const X = i => L + i * (W - L - R) / (rows.length - 1), Y = v => T + (hi - v) * (H - T - B) / (hi - lo);
-  const ticks = Array.from({ length: 4 }, (_, i) => lo + (hi - lo) * (i + .5) / 4);
   const every = Math.max(1, Math.ceil(rows.length / 6));
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of ${esc(name)} against SPY and QQQ">`;
-  ticks.forEach(t => svg += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>
-    <text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end" style="font:11px var(--mono);fill:var(--muted)">${money(t)}</text>`);
-  rows.forEach((r, i) => { if (i % every === 0) svg += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" style="font:11px var(--mono);fill:var(--muted)">${esc(r.date.slice(5))}</text>`; });
-  series.slice().reverse().forEach(s => svg += `<path d="${rows.map((r, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(r[s.k]).toFixed(1)}`).join("")}"
-    fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`);
+  const path = k => rows.map((r, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(r[k]).toFixed(1)}`).join("");
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of ${esc(name)} against SPY and QQQ">
+    <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+    <path d="${path("nav")}L${X(rows.length - 1)},${H - B}L${X(0)},${H - B}Z" fill="url(#fill)"/>`;
+  rows.forEach((r, i) => { if (i % every === 0) svg += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" style="font:11px var(--mono);fill:var(--muted)">${esc(r.date.slice(5))}</text>`; });
+  series.slice().reverse().forEach(s => svg += `<path d="${path(s.k)}" fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`);
   svg += `<line id="xh" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>
-    <circle id="dot" r="4.5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2" visibility="hidden"/>
-    <rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/></svg>`;
-  el.innerHTML = svg + `<div class="tip" id="tip"></div><div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}<span class="hint">SPY and QQQ scaled to the same starting value</span></div>`;
+    <circle id="dot" r="5" fill="var(--accent)" stroke="#fff" stroke-width="2" visibility="hidden"/>
+    <rect x="0" y="0" width="${W}" height="${H}" fill="transparent" id="hit"/></svg>`;
+  el.innerHTML = svg + `<div class="tip" id="tip"></div><div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}<span class="muted">same starting value</span></div>`;
   const sv = $("svg", el), tip = $("#tip", el);
   $("#hit", el).addEventListener("pointermove", e => {
     const p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse());
     const i = Math.max(0, Math.min(rows.length - 1, Math.round((q.x - L) / ((W - L - R) / (rows.length - 1))))), r = rows[i];
-    $("#xh", el).setAttribute("x1", X(i)); $("#xh", el).setAttribute("x2", X(i)); $("#xh", el).setAttribute("visibility", "visible");
+    ["x1", "x2"].forEach(a => $("#xh", el).setAttribute(a, X(i))); $("#xh", el).setAttribute("visibility", "visible");
     const dot = $("#dot", el); dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(r.nav)); dot.setAttribute("visibility", "visible");
-    tip.innerHTML = `<div style="color:var(--muted)">${esc(r.date)}</div>${series.map(s => `<div>${esc(s.k === "nav" ? "Index" : s.label)} ${money(r[s.k])}</div>`).join("")}`;
+    tip.innerHTML = `<div class="muted">${esc(r.date)}</div>${series.map(s => `<div>${esc(s.k === "nav" ? "Index" : s.label)} ${money(r[s.k])}</div>`).join("")}`;
     const box = el.getBoundingClientRect(), x = e.clientX - box.left;
-    tip.style.display = "block"; tip.style.top = "8px"; tip.style.left = `${x > box.width - 180 ? x - tip.offsetWidth - 12 : x + 12}px`;
+    tip.style.display = "block"; tip.style.top = "0px"; tip.style.left = `${x > box.width - 180 ? x - tip.offsetWidth - 14 : x + 14}px`;
   });
   $("#hit", el).addEventListener("pointerleave", () => { tip.style.display = "none"; ["#xh", "#dot"].forEach(s => $(s, el).setAttribute("visibility", "hidden")); });
 }
@@ -226,80 +301,106 @@ function holdings(d) {
   const sec = {}; d.positions.forEach(p => sec[p.sector] = (sec[p.sector] || 0) + p.weight);
   const keys = Object.keys(sec).sort((a, b) => sec[b] - sec[a]);
   const col = k => { const i = keys.indexOf(k); return i < 3 ? `var(--s${i + 1})` : `var(--g${Math.min(3, i - 2)})`; };
-  $("#sectors").innerHTML = `<div class="bar">${keys.map(k => `<span title="${esc(k)} ${pct(sec[k], 0, false)}" class="${keys.indexOf(k) < 3 ? "" : "g"}" style="flex:${sec[k]};background:${col(k)}">${sec[k] >= .07 ? pct(sec[k], 0, false) : ""}</span>`).join("")}</div>
-    <div class="legend" style="margin-bottom:14px">${keys.map(k => `<span><i class="sw" style="background:${col(k)}"></i>${esc(k)}</span>`).join("")}</div>`;
+  $("#sectors").innerHTML = `<div class="sectors">${keys.map(k => `<span title="${esc(k)} ${pct(sec[k], 0, false)}" style="flex:${sec[k]};background:${col(k)}"></span>`).join("")}</div>
+    <div class="legend" style="margin:0 0 12px">${keys.map(k => `<span><i class="sw" style="background:${col(k)}"></i>${esc(k)} ${pct(sec[k], 0, false)}</span>`).join("")}</div>`;
   const max = Math.max(...d.positions.map(p => p.weight), .01);
-  $("#rows").innerHTML = d.positions.map((p, i) => `<div class="row"><button aria-expanded="false" data-i="${i}">
-      <span class="t">${esc(p.ticker)}</span><span class="n">${esc(p.name || "")}${p.stance && !/^No LLM/.test(p.thesis || "") ? ` · <span class="hint">${esc(p.stance)}${p.conviction ? ` ${p.conviction}/5` : ""}</span>` : ""}</span>
-      <span class="wbar"><span style="width:${p.weight / max * 100}%;background:${col(p.sector)}"></span></span><span class="w">${pct(p.weight, 1, false)}</span></button>
-      <div class="why" hidden>${p.thesis ? `<p>${esc(p.thesis)}</p>` : `<p class="hint">No reasoning recorded.</p>`}
+  $("#rows").innerHTML = d.positions.map(p => `<div class="hold"><button aria-expanded="false">
+      <span class="t">${esc(p.ticker)}</span><span class="n">${esc(p.name || "")}</span>
+      <span class="bar"><span style="width:${p.weight / max * 100}%;background:${col(p.sector)}"></span></span><span class="w">${pct(p.weight, 1, false)}</span></button>
+      <div class="why" hidden>${p.thesis ? `<p>${esc(p.thesis)}</p>` : `<p class="muted">No reasoning recorded.</p>`}
+        ${p.stance && !/^No LLM/.test(p.thesis || "") ? `<div class="muted" style="margin-bottom:6px">${esc(p.stance)}${p.conviction ? ` · conviction ${p.conviction}/5` : ""}</div>` : ""}
         ${p.drivers.length ? `<b>Drivers</b><ul>${p.drivers.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${p.risks.length ? `<b>Risks</b><ul>${p.risks.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${p.red_flags.length ? `<b>Red flags</b><ul>${p.red_flags.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></div>`).join("")
-    || `<p class="hint">No holdings.</p>`;
-  document.querySelectorAll(".row > button").forEach(b => b.onclick = () => {
+    || `<p class="muted">No holdings.</p>`;
+  document.querySelectorAll(".hold > button").forEach(b => b.onclick = () => {
     const w = b.nextElementSibling, open = w.hidden; w.hidden = !open; b.setAttribute("aria-expanded", open);
   });
 }
 
-/* ------------------------------------------------------------ runs */
+/* ------------------------------------------------------------ runs + progress */
 function jobBox() {
   const j = S.job, el = $("#job"); if (!el) return;
-  $("#run").disabled = j.running;
-  if (!j.action) { el.innerHTML = ""; return; }
-  const status = j.running ? "Running…" : j.exit_code === 0 ? "Finished" : `Stopped with an error (exit ${j.exit_code})`;
-  el.innerHTML = `<details ${j.running || j.exit_code ? "open" : ""}><summary>${esc(j.action)} · ${status}</summary><pre class="log">${esc(j.log || "")}</pre></details>`;
-  const pre = $("pre", el); if (pre) pre.scrollTop = pre.scrollHeight;
+  const run = $("#run"); if (run) { run.disabled = j.running; run.textContent = j.running ? "Updating…" : "Update now"; }
+  const stale = !j.running && !j.exit_code && Date.now() / 1000 - (j.started || 0) > 600;
+  if (!j.action || stale) { el.innerHTML = ""; return; }
+  const p = j.progress || {}, sess = p.session, step = p.step, failed = !j.running && !!j.exit_code;
+  const frac = j.running ? p.fraction : 1;
+  const title = j.running ? (sess ? sess.label : "Starting…") : failed ? "Stopped with an error" : (sess && /up to date/i.test(sess.label) ? sess.label : "Done");
+  const right = j.running && sess && sess.n ? `${sess.i} of ${sess.n}` : "";
+  const sub = j.running && step ? `${step.label}${step.n ? ` · ${step.i}/${step.n}` : ""}` : "";
+  el.innerHTML = `<section class="glass run">
+      <div class="lbl"><b class="${failed ? "neg" : ""}">${esc(title)}</b><span class="muted">${esc(right)}</span></div>
+      <div class="bar lg ${j.running && frac == null ? "indet" : ""}"><span style="width:${Math.round((frac ?? 0) * 100)}%;${failed ? "background:var(--neg)" : ""}"></span></div>
+      <div class="row-between"><span class="muted">${esc(sub)}</span>
+        <details class="log" ${failed ? "open" : ""}><summary>Details</summary></details></div>
+      <pre class="log" hidden>${esc(j.log || "")}</pre></section>`;
+  const det = $("details", el), pre = $("pre", el);
+  const sync = () => { pre.hidden = !det.open; pre.scrollTop = pre.scrollHeight; };
+  det.addEventListener("toggle", sync); sync();
 }
 async function runDaily() {
   try { S.job = await api("/api/run", { action: "daily" }); jobBox(); watchJob(); }
-  catch (e) { $("#runhint").innerHTML = `<span class="msg err">${esc(e.message)}</span>`; }
+  catch (e) { alert(e.message); }
 }
 function watchJob() {
   clearInterval(poll);
   poll = setInterval(async () => {
+    const open = $("#job details")?.open;
     S.job = await api("/api/job"); jobBox();
+    if (open && $("#job details")) { $("#job details").open = true; }
     if (!S.job.running) { clearInterval(poll); S = await api("/api/state"); if (view === "indices") renderIndices(); }
-  }, 2000);
+  }, 1500);
 }
 
 /* ------------------------------------------------------------ build */
+const SLIDERS = [
+  { k: "target_n", label: "Holdings", min: 1, max: 60, step: 1, fmt: v => v },
+  { k: "max_weight", label: "Max per name", min: 1, max: 30, step: 0.5, scale: 100, fmt: v => `${v}%` },
+  { k: "max_sector_weight", label: "Max per sector", min: 5, max: 100, step: 1, scale: 100, fmt: v => `${v}%` },
+  { k: "hold_buffer", label: "Keep holdings ranked within top N +", min: 0, max: 40, step: 1, fmt: v => v },
+];
+const DEFAULTS = { target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10 };
 function renderBuild() {
   const books = S.books.map(b => ({ ...b }));
   const draw = () => {
-    $("#view").innerHTML = `${needKey()}<p class="hint" style="margin-top:0">Each index picks its candidates from FinCatch, ${(S.settings.LLM_PROVIDER || "none") === "none" ? "ranks them by the universe's own order: size for Big-Cap, FinCatch's signal for the news universes (add an LLM key in Settings for agent reasoning)" : "has the agent analyst read the evidence and rank them"}, then sizes the top names within your limits.</p>
-      ${books.map((b, i) => `<div class="card" data-i="${i}">
-        <div class="card-head"><b>${esc(b.name || b.id)}</b><button class="btn" data-del="${i}">Remove</button></div>
-        <div class="grid">
-          <label>Name<input data-k="name" value="${esc(b.name || "")}" maxlength="60"></label>
-          <label>ID (folder name; fixed once it has run)<input data-k="id" value="${esc(b.id)}" pattern="[a-z0-9_-]+" maxlength="32" ${S.summaries[b.id] ? "readonly" : ""}></label>
+    $("#view").innerHTML = `${needKey()}
+      ${books.map((b, i) => `<section class="glass card" data-i="${i}">
+        <div class="row-between" style="margin-bottom:14px"><input type="text" class="title" data-k="name" value="${esc(b.name || "")}" maxlength="60" aria-label="Index name">
+          <button class="btn" data-del="${i}">Remove</button></div>
+        <div class="fields">
           <label>Universe<select data-k="universe">${Object.entries(UNIVERSES).map(([k, v]) => `<option value="${k}" ${b.universe === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
-          <label>Holdings<input data-k="target_n" type="number" min="1" max="60" value="${b.target_n ?? 15}"></label>
-          <label>Max per name (%)<input data-k="max_weight" type="number" min="1" max="100" step="0.5" value="${((b.max_weight ?? .1) * 100).toFixed(1)}"></label>
-          <label>Max per sector (%)<input data-k="max_sector_weight" type="number" min="5" max="100" step="1" value="${((b.max_sector_weight ?? .35) * 100).toFixed(0)}"></label>
-          <label>Keep holdings ranked within top N + this buffer<input data-k="hold_buffer" type="number" min="0" max="40" value="${b.hold_buffer ?? 10}"></label>
-          <label>Starting capital (USD, before the first run)<input data-k="start_nav" type="number" min="1000" step="1000" value="${b.start_nav ?? 1000000}" ${S.summaries[b.id] ? "readonly" : ""}></label>
-          <label class="toggle wide"><input type="checkbox" data-k="risk_controlled" ${b.risk_controlled !== false ? "checked" : ""}> Risk limits: beta to S&amp;P 500 between 0.9 and 1.1, semiconductor beta at most 0.3</label>
-          <label class="toggle wide"><input type="checkbox" data-k="enabled" ${b.enabled !== false ? "checked" : ""}> Run this index</label>
-          <label class="wide">Agent instructions (optional; added to the analyst's brief, the fixed rules still apply)
-            <textarea data-k="instructions" maxlength="2000" placeholder="e.g. Favour companies with net cash and rising free cash flow; be sceptical of guidance that depends on one customer.">${esc(b.instructions || "")}</textarea></label>
-        </div></div>`).join("")}
-      <div class="bar-actions" style="margin-top:16px"><button class="btn" id="add">Add index</button><button class="btn primary" id="save">Save</button><span class="msg" id="msg"></span></div>`;
+          <label>Starting capital (USD)<input type="number" data-k="start_nav" min="1000" step="1000" value="${b.start_nav ?? 1000000}" ${S.summaries[b.id] ? "readonly title='Fixed once the index has run'" : ""}></label>
+          ${SLIDERS.map(s => { const v = (b[s.k] ?? DEFAULTS[s.k]) * (s.scale || 1);
+            return `<label><span class="lab">${s.label}<b data-out>${s.fmt(+v.toFixed(1))}</b></span>
+              <input type="range" data-k="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" style="--p:${(v - s.min) / (s.max - s.min) * 100}%"></label>`; }).join("")}
+          <label class="switch wide">Risk limits: beta to the S&amp;P 500 between 0.9 and 1.1, semiconductor beta at most 0.3<input type="checkbox" data-k="risk_controlled" ${b.risk_controlled !== false ? "checked" : ""}></label>
+          <label class="switch wide">Run this index<input type="checkbox" data-k="enabled" ${b.enabled !== false ? "checked" : ""}></label>
+          <label class="wide">Agent instructions <span class="muted">optional · added to the analyst's brief; the fixed rules still apply</span>
+            <textarea data-k="instructions" maxlength="2000" placeholder="e.g. Favour companies with net cash and rising free cash flow.">${esc(b.instructions || "")}</textarea></label>
+          <input type="hidden" data-k="id" value="${esc(b.id)}">
+        </div></section>`).join("")}
+      <div class="row-between"><button class="btn" id="add">Add index</button>
+        <div style="display:flex;gap:12px;align-items:center"><span class="msg" id="msg"></span><button class="btn primary" id="save">Save</button></div></div>`;
     wireGo($("#view"));
+    document.querySelectorAll("input[type=range]").forEach(r => r.oninput = () => {
+      const s = SLIDERS.find(x => x.k === r.dataset.k);
+      r.style.setProperty("--p", `${(r.value - s.min) / (s.max - s.min) * 100}%`);
+      r.closest("label").querySelector("[data-out]").textContent = s.fmt(+(+r.value).toFixed(1));
+    });
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { collect(); books.splice(+b.dataset.del, 1); draw(); });
-    $("#add").onclick = () => { collect(); books.push({ id: `index${books.length + 1}`, name: `Index ${books.length + 1}`, universe: "bigcap", target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10, start_nav: 1000000, risk_controlled: true, enabled: true, instructions: "" }); draw(); };
+    $("#add").onclick = () => { collect(); books.push({ id: `index${Date.now() % 100000}`, name: `Index ${books.length + 1}`, universe: "bigcap", ...DEFAULTS, start_nav: 1000000, risk_controlled: true, enabled: true, instructions: "" }); draw(); };
     $("#save").onclick = async () => {
       collect();
-      try { S = await api("/api/books", { books }); chips(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved. Changes apply from the next run."; }
+      try { S = await api("/api/books", { books }); statusBar(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved · applies from the next update"; }
       catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; }
     };
   };
-  const collect = () => document.querySelectorAll(".card").forEach(c => {
+  const collect = () => document.querySelectorAll("section[data-i]").forEach(c => {
     const b = books[+c.dataset.i];
     c.querySelectorAll("[data-k]").forEach(el => {
-      const k = el.dataset.k;
-      b[k] = el.type === "checkbox" ? el.checked : ["max_weight", "max_sector_weight"].includes(k) ? +el.value / 100
-        : ["target_n", "hold_buffer", "start_nav"].includes(k) ? +el.value : el.value;
+      const k = el.dataset.k, s = SLIDERS.find(x => x.k === k);
+      b[k] = el.type === "checkbox" ? el.checked : s ? +el.value / (s.scale || 1) : k === "start_nav" ? +el.value : el.value;
     });
   });
   draw();
@@ -309,28 +410,27 @@ function renderBuild() {
 function renderSettings() {
   const st = S.settings, p0 = st.LLM_PROVIDER || "none";
   $("#view").innerHTML = `
-    ${S.keys.FINCATCH_API_KEY ? "" : `<p style="margin-top:0">Welcome. Add your FinCatch API key to start; an LLM key is optional.</p>`}
-    <h2>FinCatch</h2>
-    <div class="grid"><label>API key ${S.keys.FINCATCH_API_KEY ? "(set; leave blank to keep)" : ""}<input id="fc" type="password" autocomplete="off" placeholder="${S.keys.FINCATCH_API_KEY ? "••••••••" : "fc_…"}"></label></div>
-    <h2>Agent analyst (optional)</h2>
-    <p class="hint">Without an LLM, indices rank candidates by the universe's own order (size for Big-Cap, FinCatch's signal for the news universes) and sell a holding after repeated confirmed, strongly negative company events. With one, an agent reads each company's FinCatch evidence, writes a memo, and ranks them as a committee.</p>
-    <div class="grid">
-      <label>Provider<select id="prov">${Object.entries(PROVIDERS).map(([k, v]) => `<option value="${k}" ${p0 === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
-      <label id="lkey">API key<input id="key" type="password" autocomplete="off"></label>
-      <label id="lmodel">Model<input id="model"></label>
-      <label id="lurl" class="wide">Base URL<input id="url" placeholder="https://api.openai.com/v1"></label>
-    </div>
-    <div class="bar-actions" style="margin-top:16px"><button class="btn primary" id="save">Save</button><button class="btn" id="check">Test keys</button><span class="msg" id="msg"></span></div>
-    <h2>Run automatically</h2>
-    <p class="hint">Installed with Homebrew, <code>brew services start fincatch-index</code> checks every two hours and runs any US trading day that has closed since the last run, even when this page is closed. A computer that was asleep catches up when it wakes. <code>brew services stop fincatch-index</code> turns it off.</p>
-    <p class="hint">Your data and keys stay on this computer, in <code>${esc(S.home)}</code>.</p>`;
+    <section class="glass card"><h3>FinCatch</h3>
+      <div class="fields"><label>API key ${S.keys.FINCATCH_API_KEY ? `<span class="muted">saved · leave blank to keep</span>` : ""}
+        <input id="fc" type="password" autocomplete="off" placeholder="${S.keys.FINCATCH_API_KEY ? "••••••••••" : "Paste your FinCatch API key"}"></label></div></section>
+    <section class="glass card"><h3>Agent analyst <span class="muted" style="font-weight:400">· optional</span></h3>
+      <p class="muted" style="margin:-6px 0 16px">Without an LLM, candidates are ordered by size (Big-Cap) or FinCatch's signal, and a holding is sold after repeated confirmed, strongly negative company events. With one, an agent reads each company's FinCatch evidence, writes a memo, and ranks them as a committee.</p>
+      <div class="fields">
+        <label>Provider<select id="prov">${Object.entries(PROVIDERS).map(([k, v]) => `<option value="${k}" ${p0 === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
+        <label id="lkey">API key<input id="key" type="password" autocomplete="off"></label>
+        <label id="lmodel">Model<input id="model" type="text"></label>
+        <label id="lurl">Base URL<input id="url" type="text" placeholder="https://api.openai.com/v1"></label>
+      </div></section>
+    <div class="row-between"><span class="msg" id="msg"></span>
+      <div style="display:flex;gap:10px"><button class="btn" id="check">Test keys</button><button class="btn primary" id="save">Save</button></div></div>
+    <section class="glass card"><h3>Runs by itself</h3>
+      <p class="muted" style="margin:0">Run <code>brew services start fincatch-index</code> once. It checks every two hours and brings every index up to date, even when this window is closed. Your keys and history stay on this Mac in <code>${esc(S.home)}</code>.</p></section>`;
   const sync = () => {
     const p = $("#prov").value, none = p === "none";
     ["#lkey", "#lmodel"].forEach(s => $(s).hidden = none); $("#lurl").hidden = p !== "openai";
     if (!none) {
-      $("#key").placeholder = S.keys[API_KEY[p]] ? "•••••••• (set; leave blank to keep)" : p === "openai" ? "optional for a local server" : "";
-      $("#model").value = st[MODEL_KEY[p]] || DEFAULT_MODEL[p];
-      $("#url").value = st.OPENAI_BASE_URL || "";
+      $("#key").placeholder = S.keys[API_KEY[p]] ? "•••••••••• saved · leave blank to keep" : p === "openai" ? "optional for a local server" : "";
+      $("#model").value = st[MODEL_KEY[p]] || DEFAULT_MODEL[p]; $("#url").value = st.OPENAI_BASE_URL || "";
     }
   };
   $("#prov").onchange = sync; sync();
@@ -342,21 +442,21 @@ function renderSettings() {
       body[MODEL_KEY[p]] = $("#model").value.trim();
       if (p === "openai") body.OPENAI_BASE_URL = $("#url").value.trim() || "https://api.openai.com/v1";
     }
-    try { S = await api("/api/settings", body); chips(); renderSettings(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved."; }
+    try { S = await api("/api/settings", body); statusBar(); renderSettings(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved"; }
     catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; }
   };
   $("#check").onclick = async () => {
-    $("#msg").className = "msg"; $("#msg").textContent = "Checking…";
+    $("#msg").className = "msg muted"; $("#msg").textContent = "Checking…";
     try {
       const r = await api("/api/check", {});
-      $("#msg").innerHTML = [["FinCatch", r.fincatch], ["LLM", r.llm]].map(([n, x]) => `<span class="${x.ok ? "ok" : "err"} msg">${n}: ${esc(x.detail)}</span>`).join("<br>");
+      $("#msg").innerHTML = [["FinCatch", r.fincatch], ["LLM", r.llm]].map(([n, x]) => `<span class="msg ${x.ok ? "ok" : "err"}">${n}: ${esc(x.ok ? "OK" : x.detail)}</span>`).join(" &nbsp; ");
     } catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; }
   };
 }
 
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.view));
+document.querySelectorAll(".seg button[data-view]").forEach(b => b.onclick = () => go(b.dataset.view));
 if (["indices", "build", "settings"].includes(location.hash.slice(1))) view = location.hash.slice(1);
-load().catch(e => $("#view").innerHTML = `<p class="msg err">${esc(e.message)}</p>`);
+load().catch(e => $("#view").innerHTML = `<div class="glass notice msg err">${esc(e.message)}</div>`);
 </script>
 </body>
 </html>

@@ -113,9 +113,14 @@ def cmd_daily(a, cfg):
         return print(run(cfg, pd.Timestamp(a.date) if a.date else None, a.book))
     days = pending_sessions(a.book)
     if not days:
+        from .progress import report
+        report("Already up to date", 1, 1, level="session")
         return print("up to date: no completed US session since the last run")
-    for d in days:                      # every missed session in order, so exits and rebalances land on their day
+    from .progress import report
+    for k, d in enumerate(days, 1):     # every missed session in order, so exits and rebalances land on their day
+        report(f"Trading day {d.date()}", k, len(days), level="session")
         print(run(cfg, d, a.book), flush=True)
+    report("Up to date", len(days), len(days), level="session")
 
 
 def cmd_export(a, cfg):

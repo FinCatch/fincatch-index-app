@@ -218,12 +218,18 @@ class LLM:
         raise LLMError("; ".join(errors))
 
     def map_json(self, prompts: list[str], schema: type[T], system: str | None = None,
-                 workers: int = 8) -> list[tuple[T, str] | LLMError]:
+                 workers: int = 8, progress: str | None = None) -> list[tuple[T, str] | LLMError]:
+        from .progress import Counter
+        bar = Counter(progress, len(prompts)) if progress and prompts else None
+
         def one(p):
             try:
                 return self.generate_json(p, schema, system)
             except LLMError as e:
                 return e
+            finally:
+                if bar:
+                    bar.tick()
         with ThreadPoolExecutor(max_workers=workers) as ex:
             return list(ex.map(one, prompts))
 

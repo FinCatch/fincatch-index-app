@@ -189,7 +189,9 @@ class Reviewer:
 
 
 def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = None) -> str:
+    from .progress import report
     fc = Client()
+    report("Checking FinCatch")
     health = fc._req("GET", "/health")
     lines = [f"FinCatch events fresh as of {health.get('events_fresh_as_of')}"]
     books = books or DEFAULT_BOOKS
@@ -197,6 +199,7 @@ def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = No
         raise SystemExit(f"unknown book(s) {', '.join(unknown)}; available: {', '.join(BOOKS)}")
     states = {b: _load(PORTFOLIO / b) for b in books}
     held_all = sorted({t for s in states.values() for t in s["positions"]})
+    report("Updating prices")
     px = _prices(held_all + list(cfg["benchmarks"]) + ["SPY"], day or pd.Timestamp.today(), refresh=True)
     day = day or px.index[-1]
     prices = px.loc[:day].iloc[-1]
@@ -213,6 +216,7 @@ def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = No
         book, state, s = PORTFOLIO / b, states[b], BOOKS[b]
         lines.append(f"**{b}** ({s.version})")
         if state.get("signal_month") != signal_month:
+            report(f"Building {b}: monthly rebalance")
             lines += _rebalance(book, state, s, signal_month, day, cfg, fc)
         else:
             lines += _review_book(book, state, reviewer, day, cfg)
@@ -327,8 +331,11 @@ def _append_nav(book: Path, row: dict) -> None:
 
 
 def _review_book(book: Path, state: dict, reviewer: Reviewer, day, cfg) -> list[str]:
+    from .progress import report
     lines, exits = [], {}
-    for t in list(state["positions"]):
+    held = list(state["positions"])
+    for k, t in enumerate(held, 1):
+        report(f"Reviewing {book.name}: new events", k, len(held))
         r = reviewer.review(t)
         if r is None:
             continue

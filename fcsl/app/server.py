@@ -66,8 +66,26 @@ class Job:
         running = bool(cls.proc and cls.proc.poll() is None)
         if cls.proc and not running:
             cls.code = cls.proc.returncode
-        tail = JOB_LOG.read_text()[-6000:] if JOB_LOG.exists() else ""
-        return {"running": running, "action": cls.action, "started": cls.started, "exit_code": cls.code, "log": tail}
+        text = JOB_LOG.read_text() if JOB_LOG.exists() else ""
+        session = step = None
+        for line in text.splitlines():                  # see fcsl/progress.py
+            if line.startswith("@@progress "):
+                try:
+                    pr = json.loads(line[11:])
+                except ValueError:
+                    continue
+                if pr.get("level") == "session":
+                    session, step = pr, None
+                else:
+                    step = pr
+        frac = None
+        if session and session.get("n"):
+            within = step["i"] / step["n"] if step and step.get("n") else 0.0
+            frac = min(1.0, ((session["i"] or 1) - 1 + within) / session["n"]) if running else 1.0
+        log = "\n".join(l for l in text.splitlines() if not l.startswith("@@progress ")
+                        and "possibly delisted" not in l and not l.startswith("$"))[-6000:]
+        return {"running": running, "action": cls.action, "started": cls.started, "exit_code": cls.code, "log": log,
+                "progress": {"session": session, "step": step, "fraction": frac}}
 
 
 # ------------------------------------------------------------------ data for the page

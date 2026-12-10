@@ -57,19 +57,50 @@ def run(port: int = 8765) -> None:
             threading.Event().wait()   # keep serving until Ctrl+C
         return
     _brand_process()
-    win = webview.create_window(NAME, url, width=1240, height=880, min_size=(860, 600),
-                                background_color="#070b14" if _dark() else "#fcfcfb")
+    win = webview.create_window(NAME, url + "?native=1", width=1240, height=880, min_size=(900, 620),
+                                transparent=True, vibrancy=True, background_color="#000000")
+    win.events.shown += lambda: _glass(win)
     if srv is not None:
         win.events.closed += srv.shutdown
     webview.start(_set_icon)
 
 
-def _dark() -> bool:
+def _glass(win) -> None:
+    """Liquid-glass window: the page sits on the macOS translucent material, under a transparent title bar
+    (traffic lights float over the content; the page leaves room for them and makes its top bar a drag
+    region). pywebview's own vibrancy view gets the adaptive sidebar material."""
     try:
-        out = subprocess.run(["defaults", "read", "-g", "AppleInterfaceStyle"], capture_output=True, text=True)
-        return out.stdout.strip() == "Dark"
-    except OSError:
-        return False
+        import AppKit
+        from PyObjCTools import AppHelper
+    except ImportError:
+        return
+
+    def views(v):
+        yield v
+        for sub in v.subviews() or []:
+            yield from views(sub)
+
+    def apply():
+        w = win.native
+        if w is None:
+            return
+        w.setStyleMask_(w.styleMask() | AppKit.NSWindowStyleMaskFullSizeContentView)
+        w.setTitlebarAppearsTransparent_(True)
+        w.setTitleVisibility_(AppKit.NSWindowTitleHidden)
+        w.setMovableByWindowBackground_(False)
+        w.setHasShadow_(True)
+        frame = w.contentView().superview()
+        for v in views(frame):
+            if isinstance(v, AppKit.NSVisualEffectView):
+                v.setMaterial_(AppKit.NSVisualEffectMaterialSidebar)
+                v.setState_(AppKit.NSVisualEffectStateActive)
+        try:                                          # pywebview paints the title bar opaque; clear it
+            frame.subviews().lastObject().setBackgroundColor_(AppKit.NSColor.clearColor())
+        except Exception:  # noqa: BLE001
+            pass
+        w.invalidateShadow()
+
+    AppHelper.callAfter(apply)
 
 
 def install_app(dest: Path | None = None) -> Path:

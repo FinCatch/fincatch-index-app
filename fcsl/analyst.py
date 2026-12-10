@@ -338,7 +338,15 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
     except LLMError as e:                 # no LLM configured: FinCatch data only (fci app without an LLM key)
         return _run_quant(month, s, asof, out, table, shortlist, px, sector_of, prev_weights, fc, str(e))
     with ThreadPoolExecutor(max_workers=6) as ex:     # I/O bound; the client paces itself under the rate limit
-        packs = list(ex.map(lambda t: gather(t, asof, px, fc, extended=s.extended_evidence), shortlist))
+        from .progress import Counter
+        bar = Counter("Reading FinCatch evidence", len(shortlist))
+
+        def pack(t):
+            try:
+                return gather(t, asof, px, fc, extended=s.extended_evidence)
+            finally:
+                bar.tick()
+        packs = list(ex.map(pack, shortlist))
     mixed = s.universe != "screen"
     # resume: memos already written for this month are reused (same evidence, same prompt)
     saved = json.loads((out / "memos.json").read_text()) if (out / "memos.json").exists() else {}
@@ -346,7 +354,7 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
     todo = [p for p in packs if p["ticker"] not in memos]
     results = llm.map_json([_memo_prompt(p, table.loc[p["ticker"]], mixed) for p in todo],
                            StockMemo, _with_instructions(ANALYST_SYSTEM_MIXED if mixed else ANALYST_SYSTEM, s),
-                           workers=s.workers)
+                           workers=s.workers, progress="Agent analyst memos")
     failed = []
     for p, r in zip(todo, results):
         if isinstance(r, LLMError):
