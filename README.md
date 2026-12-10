@@ -71,3 +71,6 @@ Your keys go in an owner-only `.env` file. Your index history stays on your comp
 - set `FCI_HOME` to use another folder
 
 Upgrading or uninstalling the app leaves this folder in place. The app runs a small server on `127.0.0.1`. It only answers this computer, and only requests from its own page.
+
+## License
+MIT. See [LICENSE](LICENSE).
