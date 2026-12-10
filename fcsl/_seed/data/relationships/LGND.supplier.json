@@ -1,0 +1,93 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "TVTX",
+   "name": "Travere Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "PVLA",
+   "name": "Palvella Therapeutics",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "RHHBY",
+   "name": "RHHBY",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "XOMA",
+   "name": "XOMA Royalty Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "IPSEY",
+   "name": "Ipsen",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "MRK",
+   "name": "Merck & Co., Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "MRC",
+   "name": "Merck KGaA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "MIRM",
+   "name": "Mirum Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "OBIO",
+   "name": "Orchestra BioMed Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "PTHS",
+   "name": "Pelthos Therapeutics Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "SNY",
+   "name": "Sanofi",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  }
+ ]
+}

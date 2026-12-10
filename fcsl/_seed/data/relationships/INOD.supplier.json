@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "WFC",
+   "name": "Wells Fargo & Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  }
+ ]
+}

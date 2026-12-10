@@ -1,0 +1,157 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 244,
+   "first_seen": "2026-01-03",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy Corporation",
+   "kind": "public",
+   "relationship_count": 95,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "AIB",
+   "name": "BlockchAIn Digital Infrastructure Inc",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-09-30",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "C",
+   "name": "Citigroup Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-13",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "SMCI",
+   "name": "Super Micro Computer, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "VNTG",
+   "name": "Vantage Corp",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "ALAB",
+   "name": "Astera Labs, Inc. Common Stock",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "BX",
+   "name": "Blackstone Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "BN",
+   "name": "Brookfield Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "CBRS",
+   "name": "Cerebrus",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "8049.TW",
+   "name": "Compal Electronics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "2356",
+   "name": "Inventec Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-18",
+   "last_seen": "2026-07-18"
+  },
+  {
+   "ticker": "SNDK",
+   "name": "Sandisk Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-13",
+   "last_seen": "2026-06-13"
+  },
+  {
+   "ticker": "WDC",
+   "name": "Western Digital Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-01"
+  }
+ ]
+}

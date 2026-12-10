@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin Corporation",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "HII",
+   "name": "Huntington Ingalls Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "PPA",
+   "name": "Invesco Aerospace & Defense ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  }
+ ]
+}

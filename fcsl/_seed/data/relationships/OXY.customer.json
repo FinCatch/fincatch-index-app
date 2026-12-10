@@ -1,0 +1,109 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "EPD",
+   "name": "Enterprise Products Partners L.P.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "AAL",
+   "name": "American Airlines Group Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "BRK-B",
+   "name": "BNSF Railway Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "BRKA",
+   "name": "BRKA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "BRK.B",
+   "name": "Berkshire Hathaway",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "CF",
+   "name": "CF Industries Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "ENB",
+   "name": "Enbridge Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "ET",
+   "name": "Energy Transfer LP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "FRU",
+   "name": "Freehold Royalties Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "PXE",
+   "name": "Invesco Energy Exploration & Production ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "RSPG",
+   "name": "Invesco S&P 500 Equal Weight Energy ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "NOG",
+   "name": "Northern Oil and Gas, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-19",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "WES",
+   "name": "Western Midstream Partners, LP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  }
+ ]
+}

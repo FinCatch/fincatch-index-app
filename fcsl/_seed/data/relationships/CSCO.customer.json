@@ -1,0 +1,277 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "SNX",
+   "name": "TD SYNNEX Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-18",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-10-09"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-10-09"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-10-09"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "BABA",
+   "name": "Alibaba Group Holding Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-12",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "NTNX",
+   "name": "Nutanix, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "PLUS",
+   "name": "ePlus inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "BCE",
+   "name": "BCE Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "CCOI",
+   "name": "Cogent Communications Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "CMCSA",
+   "name": "Comcast Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-03-09",
+   "last_seen": "2026-03-09"
+  },
+  {
+   "ticker": "EQIX",
+   "name": "Equinix, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "SCSC",
+   "name": "ScanSource, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "DXC",
+   "name": "DXC Technology Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-19",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-09",
+   "last_seen": "2026-05-09"
+  },
+  {
+   "ticker": "DLR",
+   "name": "Digital Realty Trust, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "DT",
+   "name": "Dynatrace, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-05-24"
+  },
+  {
+   "ticker": "CIBR",
+   "name": "First Trust Nasdaq Cybersecurity ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "INGM",
+   "name": "Ingram Micro Holding Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "KD",
+   "name": "Kyndryl Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": null,
+   "name": "Lcm",
+   "kind": "private",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "CNXN",
+   "name": "PC Connection, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "SHAZ",
+   "name": "SharonAI Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "VYM",
+   "name": "Vanguard High Dividend Yield ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "VGT",
+   "name": "Vanguard Information Technology ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  },
+  {
+   "ticker": "VIGI",
+   "name": "Vanguard International Dividend Appreciation ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  },
+  {
+   "ticker": "VIRD",
+   "name": "Viridien",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  }
+ ]
+}

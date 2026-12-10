@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "CPRI",
+   "name": "Capri Holdings Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "FOUR",
+   "name": "Shift4 Payments, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-01-28"
+  }
+ ]
+}

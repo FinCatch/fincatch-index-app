@@ -1,0 +1,33 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "GOOG",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "SHOP",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "TEAM",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-07",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "FSLY",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  }
+ ]
+}

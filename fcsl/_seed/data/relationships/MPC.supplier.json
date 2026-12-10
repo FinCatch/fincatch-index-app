@@ -1,0 +1,77 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MPLX",
+   "name": "MPLX LP",
+   "kind": "public",
+   "relationship_count": 31,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "BKR",
+   "name": "Baker Hughes Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-04-23"
+  },
+  {
+   "ticker": "1919",
+   "name": "COSCO Shipping Corporation Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "SOC",
+   "name": "Sable Offshore Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "CVX",
+   "name": "Chevron Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-01-06"
+  },
+  {
+   "ticker": "DC",
+   "name": "Dakota Gold Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "MA",
+   "name": "Mastercard Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-03",
+   "last_seen": "2026-07-03"
+  },
+  {
+   "ticker": "ANDE",
+   "name": "The Andersons, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  }
+ ]
+}

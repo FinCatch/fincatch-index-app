@@ -1,0 +1,213 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "HALO",
+   "name": "Halozyme Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-09-02",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "GMAB",
+   "name": "Genmab A/S",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-24",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "LEGN",
+   "name": "Legend Biotech Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "ANIK",
+   "name": "Anika Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "BB",
+   "name": "BlackBerry Limited",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "AMGN",
+   "name": "Amgen Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "PTGX",
+   "name": "Protagonist Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "TEVA",
+   "name": "Teva Pharmaceutical Industries Ltd.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "ABMD",
+   "name": "Abiomed",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "BAYRY",
+   "name": "Bayer Aktiengesellschaft",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "ITCI",
+   "name": "Intra-Cellular Therapies, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "LASE",
+   "name": "Laser Photonics Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "NBTX",
+   "name": "Nanobiotix S.A.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "PRLB",
+   "name": "Protolabs",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "RPRX",
+   "name": "Royalty Pharma plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "SDZ",
+   "name": "Sandoz",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "STXS",
+   "name": "Stereotaxis",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "FLY",
+   "name": "Firefly Aerospace Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "IPO.PA",
+   "name": "Ipsos",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-01",
+   "last_seen": "2026-10-01"
+  },
+  {
+   "ticker": "JBL",
+   "name": "Jabil Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "MGTX",
+   "name": "MeiraGTx Holdings plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-25",
+   "last_seen": "2026-04-25"
+  },
+  {
+   "ticker": "207940",
+   "name": "Samsung Bioepis",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "SWAV",
+   "name": "Shockwave Medical",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-17",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "STT",
+   "name": "State Street Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  }
+ ]
+}

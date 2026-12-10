@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinCatch Index</title>
+<link rel="icon" href="/logo.png">
+<style>
+  :root {
+    --bg: #fcfcfb; --surface: #f3f3f2; --line: #e2e2e0; --text-1: #0b0b0c; --text-2: #55555c; --muted: #8a8a90;
+    --accent: #2a78d6; --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --g1: #9a9aa0; --g2: #b9b9be; --g3: #d2d2d6;
+    --bench: #8a8a90; --bench-2: #b4b4ba; --neg: #c8413f; --pos: #1d8a5f; --on-grey: #0b0b0c;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #070b14; --surface: #0f1420; --line: #1f2633; --text-1: #f4f5f7; --text-2: #a3a8b3; --muted: #7c828e;
+      --accent: #3987e5; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --g1: #6c717c; --g2: #4f545e; --g3: #3a3e47;
+      --bench: #8b909b; --bench-2: #5d626c; --neg: #ef7672; --pos: #45c08a; --on-grey: #f4f5f7;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text-1);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", ui-sans-serif, system-ui, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand b { font-size: 17px; letter-spacing: -.01em; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font: 500 12px var(--mono); color: var(--text-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+  .chip.ok::before { content: "● "; color: var(--pos); } .chip.no::before { content: "○ "; color: var(--muted); }
+  nav { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin: 20px 0 24px; overflow-x: auto; }
+  nav button, .tabs button { background: none; border: 0; color: var(--text-2); font: inherit; padding: 10px 0; cursor: pointer;
+    border-bottom: 2px solid transparent; white-space: nowrap; }
+  nav button[aria-selected="true"], .tabs button[aria-selected="true"] { color: var(--text-1); border-color: var(--text-1); font-weight: 600; }
+  .tabs { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+  h2 { font-size: 15px; margin: 32px 0 10px; } h2:first-child { margin-top: 0; }
+  .hint { color: var(--muted); font-size: 12.5px; }
+  .kpis { display: flex; gap: 32px; flex-wrap: wrap; margin: 4px 0 16px; }
+  .kpi span { display: block; color: var(--muted); font-size: 12px; } .kpi b { font: 600 20px var(--mono); }
+  .neg { color: var(--neg); } .pos { color: var(--pos); }
+  .chart { position: relative; } .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+    padding: 6px 9px; font: 12px var(--mono); white-space: nowrap; display: none; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-2); margin: 8px 0 0; }
+  .legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; }
+  .legend i.sw { width: 10px; height: 10px; border-radius: 2px; }
+  .bar { display: flex; height: 24px; gap: 2px; margin: 6px 0 4px; }
+  .bar span { display: flex; align-items: center; padding: 0 6px; font: 600 11px var(--mono); color: #fff; border-radius: 3px; overflow: hidden; white-space: nowrap; }
+  .bar span.g { color: var(--on-grey); }
+  .rows { border-top: 1px solid var(--line); }
+  .row { border-bottom: 1px solid var(--line); }
+  .row > button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 64px 1fr 120px 64px; gap: 12px;
+    align-items: center; padding: 9px 0; cursor: pointer; }
+  .row > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row .t { font: 600 13px var(--mono); } .row .n { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .w { font: 13px var(--mono); text-align: right; }
+  .wbar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; } .wbar span { display: block; height: 100%; border-radius: 3px; }
+  .why { padding: 0 0 14px 76px; color: var(--text-2); font-size: 13.5px; max-width: 900px; }
+  .why ul { margin: 6px 0; padding-left: 18px; } .why b { color: var(--text-1); font-weight: 600; }
+  .log-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .log-list li { padding: 9px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+  .log-list time { font: 12.5px var(--mono); color: var(--muted); }
+  details summary { cursor: pointer; color: var(--text-2); font-size: 13px; }
+  details .tr { font-size: 12.5px; color: var(--text-2); margin: 4px 0 0 0; }
+  .btn { font: 600 13px inherit; font-family: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text-1); cursor: pointer; }
+  .btn.primary { background: var(--text-1); color: var(--bg); border-color: var(--text-1); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .bar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }
+  pre.log { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font: 12px/1.45 var(--mono);
+    max-height: 320px; overflow: auto; white-space: pre-wrap; color: var(--text-2); }
+  form.grid, .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 20px; }
+  label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-2); }
+  input, select, textarea { font: 14px inherit; font-family: inherit; color: var(--text-1); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+  textarea { min-height: 72px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .card { border-top: 1px solid var(--line); padding: 18px 0; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .wide { grid-column: 1 / -1; }
+  .toggle { display: flex; align-items: center; gap: 8px; color: var(--text-1); font-size: 13.5px; }
+  .toggle input { width: auto; }
+  .msg { font-size: 13px; } .msg.err { color: var(--neg); } .msg.ok { color: var(--pos); }
+  .empty { color: var(--text-2); padding: 24px 0; }
+  code { font: 12.5px var(--mono); background: var(--surface); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .log-list li > div > .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .log-list li > div > .clamp.open { -webkit-line-clamp: unset; }
+  @media (max-width: 640px) {
+    .row > button { grid-template-columns: 56px 1fr 56px; } .row .wbar { display: none; } .why { padding-left: 0; }
+    .log-list li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="/logo.png" alt=""><b>FinCatch Index</b></div>
+    <div class="chips" id="chips"></div>
+  </header>
+  <nav role="tablist">
+    <button role="tab" data-view="indices" aria-selected="true">Indices</button>
+    <button role="tab" data-view="build" aria-selected="false">Build</button>
+    <button role="tab" data-view="settings" aria-selected="false">Settings</button>
+  </nav>
+  <main id="view"></main>
+</div>
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const pct = (v, d = 1, sign = true) => { if (v == null || isNaN(v)) return "–"; if (Math.abs(v) < 0.5 * 10 ** -(d + 2)) v = 0; return `${sign && v > 0 ? "+" : ""}${(v * 100).toFixed(d)}%`; };
+const money = v => v == null ? "–" : "$" + Math.round(v).toLocaleString("en-US");
+const UNIVERSES = { bigcap: "Big-Cap: the 40 largest US companies", lenses: "News lenses: tone leaders, improvers, most covered",
+                    screen: "News screen: top FinCatch event sentiment" };
+const PROVIDERS = { none: "None: FinCatch data only", gemini: "Google Gemini", anthropic: "Anthropic Claude", openai: "OpenAI-compatible (OpenAI, OpenRouter, DeepSeek, Ollama…)" };
+const MODEL_KEY = { gemini: "GEMINI_MODEL", anthropic: "ANTHROPIC_MODEL", openai: "OPENAI_MODEL" };
+const API_KEY = { gemini: "GOOGLE_API_KEY", anthropic: "ANTHROPIC_API_KEY", openai: "OPENAI_API_KEY" };
+const DEFAULT_MODEL = { gemini: "gemini-3.1-flash-lite", anthropic: "claude-opus-5-5", openai: "gpt-5-mini" };
+let S = null, view = "indices", cur = null, poll = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+function chips() {
+  const p = S.settings.LLM_PROVIDER || "none";
+  $("#chips").innerHTML = `<span class="chip ${S.keys.FINCATCH_API_KEY ? "ok" : "no"}">FinCatch</span>
+    <span class="chip ${p !== "none" && S.keys[API_KEY[p]] ? "ok" : "no"}">${p === "none" ? "No LLM" : esc(PROVIDERS[p].split(" (")[0])}</span>`;
+}
+
+async function load() { S = await api("/api/state"); chips(); render(); if (S.job.running) watchJob(); }
+
+function render() {
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+  if (!S.keys.FINCATCH_API_KEY && view !== "settings") view = "settings";
+  ({ indices: renderIndices, build: renderBuild, settings: renderSettings })[view]();
+}
+
+/* ------------------------------------------------------------ indices */
+async function renderIndices() {
+  const books = S.books.filter(b => b.enabled !== false);
+  const v = $("#view");
+  if (!books.length) { v.innerHTML = `<p class="empty">No indices yet. Create one under <b>Build</b>.</p>`; return; }
+  if (!books.some(b => b.id === cur)) cur = books[0].id;
+  v.innerHTML = `<div class="tabs" role="tablist">${books.map(b => `<button role="tab" data-id="${esc(b.id)}" aria-selected="${b.id === cur}">${esc(b.name || b.id)}</button>`).join("")}</div>
+    <div class="bar-actions"><button class="btn primary" id="run">Update now</button>
+      <span class="hint" id="runhint">Marks to market, reviews new FinCatch events, rebalances at the start of each month.</span></div>
+    <div id="job"></div><div id="book"><p class="hint">Loading…</p></div>`;
+  v.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { cur = b.dataset.id; renderIndices(); });
+  $("#run").onclick = runDaily;
+  jobBox();
+  let d;
+  try { d = await api(`/api/book/${encodeURIComponent(cur)}`); }
+  catch { $("#book").innerHTML = `<p class="empty">This index hasn't run yet. Press <b>Update now</b>: the first run builds it from today's FinCatch data${(S.settings.LLM_PROVIDER || "none") === "none" ? "" : " and the agent's reasoning"}.</p>`; return; }
+  const spec = books.find(b => b.id === cur), s = d.summary || {};
+  $("#book").innerHTML = `
+    <div class="hint">${esc(UNIVERSES[spec.universe] || spec.universe)} · up to ${spec.target_n} holdings · as of ${esc(d.as_of)}</div>
+    <div class="kpis">
+      <div class="kpi"><span>Value</span><b>${money(s.nav)}</b></div>
+      <div class="kpi"><span>Since ${esc(s.since)}</span><b class="${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</b></div>
+      <div class="kpi"><span>SPY</span><b>${pct(s.SPY)}</b></div>
+      <div class="kpi"><span>QQQ</span><b>${pct(s.QQQ)}</b></div>
+      <div class="kpi"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div>
+    </div>
+    <div class="chart" id="chart"></div>
+    <h2>Holdings</h2><div id="sectors"></div><div class="rows" id="rows"></div>
+    <h2>Adjustments</h2><ul class="log-list" id="journal"></ul>`;
+  drawChart($("#chart"), d.nav, spec.name || spec.id);
+  holdings(d);
+  $("#journal").innerHTML = d.journal.length ? d.journal.map(j => `<li><time>${esc(j.date)}</time><div><div class="clamp" title="Click to expand">${esc(j.text)}</div>
+      ${j.trades.length ? `<details><summary>${j.trades.length} trades</summary>${j.trades.map(t => `<div class="tr"><b>${esc(t.ticker)}</b> ${esc(t.action || "")} · ${esc(t.reason || "")}</div>`).join("")}</details>` : ""}</div></li>`).join("")
+    : `<li class="hint">No adjustments yet.</li>`;
+  document.querySelectorAll(".clamp").forEach(c => c.onclick = () => c.classList.toggle("open"));
+}
+
+function drawChart(el, rows, name) {
+  if (rows.length < 2) { el.innerHTML = `<p class="hint">The chart starts after the second daily run.</p>`; return; }
+  const W = 1000, H = 280, L = 64, R = 16, T = 12, B = 28;
+  const series = [{ k: "nav", label: name, color: "var(--accent)", w: 2.25 }, { k: "SPY", label: "SPY", color: "var(--bench)", w: 1.5, dash: "5 4" },
+                  { k: "QQQ", label: "QQQ", color: "var(--bench-2)", w: 1.5, dash: "2 3" }].filter(s => rows[0][s.k] != null);
+  const vals = rows.flatMap(r => series.map(s => r[s.k]));
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.08 || hi * 0.01; lo -= pad; hi += pad;
+  const X = i => L + i * (W - L - R) / (rows.length - 1), Y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const ticks = Array.from({ length: 4 }, (_, i) => lo + (hi - lo) * (i + .5) / 4);
+  const every = Math.max(1, Math.ceil(rows.length / 6));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of ${esc(name)} against SPY and QQQ">`;
+  ticks.forEach(t => svg += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>
+    <text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end" style="font:11px var(--mono);fill:var(--muted)">${money(t)}</text>`);
+  rows.forEach((r, i) => { if (i % every === 0) svg += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" style="font:11px var(--mono);fill:var(--muted)">${esc(r.date.slice(5))}</text>`; });
+  series.slice().reverse().forEach(s => svg += `<path d="${rows.map((r, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(r[s.k]).toFixed(1)}`).join("")}"
+    fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`);
+  svg += `<line id="xh" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>
+    <circle id="dot" r="4.5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2" visibility="hidden"/>
+    <rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/></svg>`;
+  el.innerHTML = svg + `<div class="tip" id="tip"></div><div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}<span class="hint">SPY and QQQ scaled to the same starting value</span></div>`;
+  const sv = $("svg", el), tip = $("#tip", el);
+  $("#hit", el).addEventListener("pointermove", e => {
+    const p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse());
+    const i = Math.max(0, Math.min(rows.length - 1, Math.round((q.x - L) / ((W - L - R) / (rows.length - 1))))), r = rows[i];
+    $("#xh", el).setAttribute("x1", X(i)); $("#xh", el).setAttribute("x2", X(i)); $("#xh", el).setAttribute("visibility", "visible");
+    const dot = $("#dot", el); dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(r.nav)); dot.setAttribute("visibility", "visible");
+    tip.innerHTML = `<div style="color:var(--muted)">${esc(r.date)}</div>${series.map(s => `<div>${esc(s.k === "nav" ? "Index" : s.label)} ${money(r[s.k])}</div>`).join("")}`;
+    const box = el.getBoundingClientRect(), x = e.clientX - box.left;
+    tip.style.display = "block"; tip.style.top = "8px"; tip.style.left = `${x > box.width - 180 ? x - tip.offsetWidth - 12 : x + 12}px`;
+  });
+  $("#hit", el).addEventListener("pointerleave", () => { tip.style.display = "none"; ["#xh", "#dot"].forEach(s => $(s, el).setAttribute("visibility", "hidden")); });
+}
+
+function holdings(d) {
+  const sec = {}; d.positions.forEach(p => sec[p.sector] = (sec[p.sector] || 0) + p.weight);
+  const keys = Object.keys(sec).sort((a, b) => sec[b] - sec[a]);
+  const col = k => { const i = keys.indexOf(k); return i < 3 ? `var(--s${i + 1})` : `var(--g${Math.min(3, i - 2)})`; };
+  $("#sectors").innerHTML = `<div class="bar">${keys.map(k => `<span title="${esc(k)} ${pct(sec[k], 0, false)}" class="${keys.indexOf(k) < 3 ? "" : "g"}" style="flex:${sec[k]};background:${col(k)}">${sec[k] >= .07 ? pct(sec[k], 0, false) : ""}</span>`).join("")}</div>
+    <div class="legend" style="margin-bottom:14px">${keys.map(k => `<span><i class="sw" style="background:${col(k)}"></i>${esc(k)}</span>`).join("")}</div>`;
+  const max = Math.max(...d.positions.map(p => p.weight), .01);
+  $("#rows").innerHTML = d.positions.map((p, i) => `<div class="row"><button aria-expanded="false" data-i="${i}">
+      <span class="t">${esc(p.ticker)}</span><span class="n">${esc(p.name || "")}${p.stance && !/^No LLM/.test(p.thesis || "") ? ` · <span class="hint">${esc(p.stance)}${p.conviction ? ` ${p.conviction}/5` : ""}</span>` : ""}</span>
+      <span class="wbar"><span style="width:${p.weight / max * 100}%;background:${col(p.sector)}"></span></span><span class="w">${pct(p.weight, 1, false)}</span></button>
+      <div class="why" hidden>${p.thesis ? `<p>${esc(p.thesis)}</p>` : `<p class="hint">No reasoning recorded.</p>`}
+        ${p.drivers.length ? `<b>Drivers</b><ul>${p.drivers.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${p.risks.length ? `<b>Risks</b><ul>${p.risks.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${p.red_flags.length ? `<b>Red flags</b><ul>${p.red_flags.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></div>`).join("")
+    || `<p class="hint">No holdings.</p>`;
+  document.querySelectorAll(".row > button").forEach(b => b.onclick = () => {
+    const w = b.nextElementSibling, open = w.hidden; w.hidden = !open; b.setAttribute("aria-expanded", open);
+  });
+}
+
+/* ------------------------------------------------------------ runs */
+function jobBox() {
+  const j = S.job, el = $("#job"); if (!el) return;
+  $("#run").disabled = j.running;
+  if (!j.action) { el.innerHTML = ""; return; }
+  const status = j.running ? "Running…" : j.exit_code === 0 ? "Finished" : `Stopped with an error (exit ${j.exit_code})`;
+  el.innerHTML = `<details ${j.running || j.exit_code ? "open" : ""}><summary>${esc(j.action)} · ${status}</summary><pre class="log">${esc(j.log || "")}</pre></details>`;
+  const pre = $("pre", el); if (pre) pre.scrollTop = pre.scrollHeight;
+}
+async function runDaily() {
+  try { S.job = await api("/api/run", { action: "daily" }); jobBox(); watchJob(); }
+  catch (e) { $("#runhint").innerHTML = `<span class="msg err">${esc(e.message)}</span>`; }
+}
+function watchJob() {
+  clearInterval(poll);
+  poll = setInterval(async () => {
+    S.job = await api("/api/job"); jobBox();
+    if (!S.job.running) { clearInterval(poll); S = await api("/api/state"); if (view === "indices") renderIndices(); }
+  }, 2000);
+}
+
+/* ------------------------------------------------------------ build */
+function renderBuild() {
+  const books = S.books.map(b => ({ ...b }));
+  const draw = () => {
+    $("#view").innerHTML = `<p class="hint" style="margin-top:0">Each index picks its candidates from FinCatch, ${(S.settings.LLM_PROVIDER || "none") === "none" ? "ranks them by the universe's own order: size for Big-Cap, FinCatch's signal for the news universes (add an LLM key in Settings for agent reasoning)" : "has the agent analyst read the evidence and rank them"}, then sizes the top names within your limits.</p>
+      ${books.map((b, i) => `<div class="card" data-i="${i}">
+        <div class="card-head"><b>${esc(b.name || b.id)}</b><button class="btn" data-del="${i}">Remove</button></div>
+        <div class="grid">
+          <label>Name<input data-k="name" value="${esc(b.name || "")}" maxlength="60"></label>
+          <label>ID (folder name; fixed once it has run)<input data-k="id" value="${esc(b.id)}" pattern="[a-z0-9_-]+" maxlength="32" ${S.summaries[b.id] ? "readonly" : ""}></label>
+          <label>Universe<select data-k="universe">${Object.entries(UNIVERSES).map(([k, v]) => `<option value="${k}" ${b.universe === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
+          <label>Holdings<input data-k="target_n" type="number" min="1" max="60" value="${b.target_n ?? 15}"></label>
+          <label>Max per name (%)<input data-k="max_weight" type="number" min="1" max="100" step="0.5" value="${((b.max_weight ?? .1) * 100).toFixed(1)}"></label>
+          <label>Max per sector (%)<input data-k="max_sector_weight" type="number" min="5" max="100" step="1" value="${((b.max_sector_weight ?? .35) * 100).toFixed(0)}"></label>
+          <label>Keep holdings ranked within top N + this buffer<input data-k="hold_buffer" type="number" min="0" max="40" value="${b.hold_buffer ?? 10}"></label>
+          <label>Starting capital (USD, before the first run)<input data-k="start_nav" type="number" min="1000" step="1000" value="${b.start_nav ?? 1000000}" ${S.summaries[b.id] ? "readonly" : ""}></label>
+          <label class="toggle wide"><input type="checkbox" data-k="risk_controlled" ${b.risk_controlled !== false ? "checked" : ""}> Risk limits: beta to S&amp;P 500 between 0.9 and 1.1, semiconductor beta at most 0.3</label>
+          <label class="toggle wide"><input type="checkbox" data-k="enabled" ${b.enabled !== false ? "checked" : ""}> Run this index</label>
+          <label class="wide">Agent instructions (optional; added to the analyst's brief, the fixed rules still apply)
+            <textarea data-k="instructions" maxlength="2000" placeholder="e.g. Favour companies with net cash and rising free cash flow; be sceptical of guidance that depends on one customer.">${esc(b.instructions || "")}</textarea></label>
+        </div></div>`).join("")}
+      <div class="bar-actions" style="margin-top:16px"><button class="btn" id="add">Add index</button><button class="btn primary" id="save">Save</button><span class="msg" id="msg"></span></div>`;
+    document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { collect(); books.splice(+b.dataset.del, 1); draw(); });
+    $("#add").onclick = () => { collect(); books.push({ id: `index${books.length + 1}`, name: `Index ${books.length + 1}`, universe: "bigcap", target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10, start_nav: 1000000, risk_controlled: true, enabled: true, instructions: "" }); draw(); };
+    $("#save").onclick = async () => {
+      collect();
+      try { S = await api("/api/books", { books }); chips(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved. Changes apply from the next run."; }
+      catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; }
+    };
+  };
+  const collect = () => document.querySelectorAll(".card").forEach(c => {
+    const b = books[+c.dataset.i];
+    c.querySelectorAll("[data-k]").forEach(el => {
+      const k = el.dataset.k;
+      b[k] = el.type === "checkbox" ? el.checked : ["max_weight", "max_sector_weight"].includes(k) ? +el.value / 100
+        : ["target_n", "hold_buffer", "start_nav"].includes(k) ? +el.value : el.value;
+    });
+  });
+  draw();
+}
+
+/* ------------------------------------------------------------ settings */
+function renderSettings() {
+  const st = S.settings, p0 = st.LLM_PROVIDER || "none";
+  $("#view").innerHTML = `
+    ${S.keys.FINCATCH_API_KEY ? "" : `<p style="margin-top:0">Welcome. Add your FinCatch API key to start; an LLM key is optional.</p>`}
+    <h2>FinCatch</h2>
+    <div class="grid"><label>API key ${S.keys.FINCATCH_API_KEY ? "(set; leave blank to keep)" : ""}<input id="fc" type="password" autocomplete="off" placeholder="${S.keys.FINCATCH_API_KEY ? "••••••••" : "fc_…"}"></label></div>
+    <h2>Agent analyst (optional)</h2>
+    <p class="hint">Without an LLM, indices rank candidates by the universe's own order (size for Big-Cap, FinCatch's signal for the news universes) and sell a holding after repeated confirmed, strongly negative company events. With one, an agent reads each company's FinCatch evidence, writes a memo, and ranks them as a committee.</p>
+    <div class="grid">
+      <label>Provider<select id="prov">${Object.entries(PROVIDERS).map(([k, v]) => `<option value="${k}" ${p0 === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
+      <label id="lkey">API key<input id="key" type="password" autocomplete="off"></label>
+      <label id="lmodel">Model<input id="model"></label>
+      <label id="lurl" class="wide">Base URL<input id="url" placeholder="https://api.openai.com/v1"></label>
+    </div>
+    <div class="bar-actions" style="margin-top:16px"><button class="btn primary" id="save">Save</button><button class="btn" id="check">Test keys</button><span class="msg" id="msg"></span></div>
+    <h2>Run automatically</h2>
+    <p class="hint">Installed with Homebrew, <code>brew services start fincatch-index</code> checks every two hours and runs any US trading day that has closed since the last run, even when this page is closed. A computer that was asleep catches up when it wakes. <code>brew services stop fincatch-index</code> turns it off.</p>
+    <p class="hint">Your data and keys stay on this computer, in <code>${esc(S.home)}</code>.</p>`;
+  const sync = () => {
+    const p = $("#prov").value, none = p === "none";
+    ["#lkey", "#lmodel"].forEach(s => $(s).hidden = none); $("#lurl").hidden = p !== "openai";
+    if (!none) {
+      $("#key").placeholder = S.keys[API_KEY[p]] ? "•••••••• (set; leave blank to keep)" : p === "openai" ? "optional for a local server" : "";
+      $("#model").value = st[MODEL_KEY[p]] || DEFAULT_MODEL[p];
+      $("#url").value = st.OPENAI_BASE_URL || "";
+    }
+  };
+  $("#prov").onchange = sync; sync();
+  $("#save").onclick = async () => {
+    const p = $("#prov").value, body = { LLM_PROVIDER: p };
+    if ($("#fc").value.trim()) body.FINCATCH_API_KEY = $("#fc").value.trim();
+    if (p !== "none") {
+      if ($("#key").value.trim()) body[API_KEY[p]] = $("#key").value.trim();
+      body[MODEL_KEY[p]] = $("#model").value.trim();
+      if (p === "openai") body.OPENAI_BASE_URL = $("#url").value.trim() || "https://api.openai.com/v1";
+    }
+    try { S = await api("/api/settings", body); chips(); renderSettings(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved."; }
+    catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; }
+  };
+  $("#check").onclick = async () => {
+    $("#msg").className = "msg"; $("#msg").textContent = "Checking…";
+    try {
+      const r = await api("/api/check", {});
+      $("#msg").innerHTML = [["FinCatch", r.fincatch], ["LLM", r.llm]].map(([n, x]) => `<span class="${x.ok ? "ok" : "err"} msg">${n}: ${esc(x.detail)}</span>`).join("<br>");
+    } catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; }
+  };
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { view = b.dataset.view; history.replaceState(null, "", `#${view}`); render(); });
+if (["indices", "build", "settings"].includes(location.hash.slice(1))) view = location.hash.slice(1);
+load().catch(e => $("#view").innerHTML = `<p class="msg err">${esc(e.message)}</p>`);
+</script>
+</body>
+</html>

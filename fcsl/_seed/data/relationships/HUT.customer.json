@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 18,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-09-07"
+  },
+  {
+   "ticker": "ABTC",
+   "name": "American Bitcoin Corp.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "AEP",
+   "name": "American Electric Power Company, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  }
+ ]
+}

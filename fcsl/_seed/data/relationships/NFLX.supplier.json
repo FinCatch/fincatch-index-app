@@ -1,0 +1,325 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "LION",
+   "name": "Lionsgate Studios Corp.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-11-08"
+  },
+  {
+   "ticker": "TWLO",
+   "name": "Twilio Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "AMCX",
+   "name": "AMC Networks Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "HPP",
+   "name": "Hudson Pacific Properties",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-19",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "WBD",
+   "name": "Warner Bros. Discovery, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-07-19"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-23",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "DIS",
+   "name": "The Walt Disney Company",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "IHRT",
+   "name": "iHeartMedia, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-06-22"
+  },
+  {
+   "ticker": "BZFD",
+   "name": "BuzzFeed",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "EPR",
+   "name": "Europris",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-01",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "KRC",
+   "name": "Kilroy Realty Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-24",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "PSKY",
+   "name": "Paramount Skydance",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SONY",
+   "name": "Sony Group Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "UNIT",
+   "name": "Uniti Group LLC",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-18",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "UVV",
+   "name": "Universal Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-10-20"
+  },
+  {
+   "ticker": "WDAY",
+   "name": "Workday, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-16"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "BNPP",
+   "name": "BNP Paribas",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-01-20"
+  },
+  {
+   "ticker": "BTS",
+   "name": "BTS Group AB",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "BMR",
+   "name": "BioMed Realty",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "BX",
+   "name": "Blackstone Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "KOSDAQ:094360",
+   "name": "Chips&Media Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "CMCSA",
+   "name": "Comcast Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-01-20"
+  },
+  {
+   "ticker": "HSBC",
+   "name": "HSBC Holdings plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-01-20"
+  },
+  {
+   "ticker": "HAS",
+   "name": "Hasbro, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-30",
+   "last_seen": "2026-05-30"
+  },
+  {
+   "ticker": "IMAX",
+   "name": "IMAX Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-20",
+   "last_seen": "2026-10-20"
+  },
+  {
+   "ticker": "MAT",
+   "name": "Mattel, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-30",
+   "last_seen": "2026-05-30"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "NWSA",
+   "name": "News Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "OMC",
+   "name": "Omnicom Group Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-03",
+   "last_seen": "2026-07-03"
+  },
+  {
+   "ticker": "PPLI",
+   "name": "PPLI",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "PARA",
+   "name": "Paramount Global",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-01-20"
+  },
+  {
+   "ticker": "ROKU",
+   "name": "Roku, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "SPOT",
+   "name": "Spotify Technology S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-01-20"
+  },
+  {
+   "ticker": "TU",
+   "name": "TELUS Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "TKO",
+   "name": "TKO Group Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "U",
+   "name": "Unity Software Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "WFC",
+   "name": "Wells Fargo & Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-01-20"
+  },
+  {
+   "ticker": "WWE",
+   "name": "World Wrestling Entertainment, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  }
+ ]
+}

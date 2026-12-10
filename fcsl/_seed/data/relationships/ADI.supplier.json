@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-01-23",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "CDNS",
+   "name": "Cadence Design Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-09-15",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "ASX",
+   "name": "ASE Technology Holding",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-05-19"
+  }
+ ]
+}

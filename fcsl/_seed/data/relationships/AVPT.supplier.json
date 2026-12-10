@@ -1,0 +1,13 @@
+{
+ "fetched": "2026-12-02",
+ "rows": [
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-10"
+  }
+ ]
+}

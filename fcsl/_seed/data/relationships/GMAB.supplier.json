@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "INCY",
+   "name": "Incyte Corporation",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-10-24",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  }
+ ]
+}

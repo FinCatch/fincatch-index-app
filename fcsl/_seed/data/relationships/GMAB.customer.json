@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-13",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-24",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "NVS",
+   "name": "Novartis AG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "PFE",
+   "name": "Pfizer Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "ZLAB",
+   "name": "Zai Lab Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  }
+ ]
+}

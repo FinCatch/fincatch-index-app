@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-12",
+   "last_seen": "2026-10-23"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-08"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "IXN",
+   "name": "iShares Global Tech ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  }
+ ]
+}

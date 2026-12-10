@@ -1,0 +1,13 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  }
+ ]
+}

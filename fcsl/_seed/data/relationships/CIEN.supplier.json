@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "VIAV",
+   "name": "Viavi Solutions Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "VBK",
+   "name": "Vanguard Small-Cap Growth ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "FN",
+   "name": "Fabrinet",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  }
+ ]
+}

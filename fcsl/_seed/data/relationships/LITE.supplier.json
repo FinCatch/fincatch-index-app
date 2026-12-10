@@ -1,0 +1,133 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AXTI",
+   "name": "AXT, Inc.",
+   "kind": "public",
+   "relationship_count": 50,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "AIXA",
+   "name": "Aixtron SE",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "GLW",
+   "name": "Corning Incorporated",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "TSEM",
+   "name": "Tower Semiconductor",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "FN",
+   "name": "Fabrinet",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "5802",
+   "name": "Sumitomo Electric Industries Ltd.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "AIXG",
+   "name": "Aixtron SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "ACLS",
+   "name": "Axcelis Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-25",
+   "last_seen": "2026-03-25"
+  },
+  {
+   "ticker": "IQE",
+   "name": "IQE PLC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "ONTO",
+   "name": "Onto Innovation Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-25",
+   "last_seen": "2026-03-25"
+  },
+  {
+   "ticker": "QCOM",
+   "name": "QUALCOMM Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-21",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "QRVO",
+   "name": "Qorvo, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "3111",
+   "name": "WIN Semiconductors Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  }
+ ]
+}

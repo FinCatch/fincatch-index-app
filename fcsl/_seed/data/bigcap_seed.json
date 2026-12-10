@@ -1,0 +1,4 @@
+{
+ "note": "Candidate pool for LLM v4-bigcap: ~100 large US-listed companies (S&P 100-style). Each month the universe is the 40 largest by point-in-time market cap (current shares x price on the as-of date). Fixed in advance; names that only became large after 2025 (e.g. PLTR, GEV) are a mild survivorship bias.",
+ "tickers": ["AAPL","MSFT","NVDA","GOOGL","AMZN","META","AVGO","TSLA","BRK-B","LLY","JPM","V","WMT","ORCL","MA","XOM","NFLX","COST","JNJ","HD","PG","ABBV","BAC","PLTR","AMD","KO","CVX","GE","CSCO","UNH","IBM","WFC","CRM","MS","PM","ABT","GS","LIN","MCD","MU","TMUS","INTU","AXP","DIS","T","RTX","CAT","NOW","ISRG","PEP","TXN","QCOM","AMAT","LRCX","KLAC","BKNG","UBER","VZ","BLK","SCHW","C","ANET","ADBE","PGR","TMO","AMGN","BSX","SPGI","NEE","HON","GILD","DHR","PFE","UNP","SYK","ADI","LOW","BA","DE","ETN","COF","MRK","APH","PANW","CRWD","INTC","GEV","VRTX","MDT","CMCSA","SBUX","NKE","LMT","ADP","MO","SO","DUK","CB","MMC","ICE","CME","APP","MCK"]
+}

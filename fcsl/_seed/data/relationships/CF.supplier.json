@@ -1,0 +1,54 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "LIN",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "XOM",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "SUN",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "CSX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "ENB",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "OXY",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "UNP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-04-27"
+  }
+ ]
+}

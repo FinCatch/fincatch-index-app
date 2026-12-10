@@ -1,0 +1,125 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "UWMC",
+   "name": "UWM Holdings Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "BRK.A",
+   "name": "BRK.A",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "CRDO",
+   "name": "Credo Technology Group Holding Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "GQG",
+   "name": "GQG Partners",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-24",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "HXL",
+   "name": "Hexcel Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "JPM",
+   "name": "JPMorgan Chase & Co.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "MS",
+   "name": "Morgan Stanley",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "PEG",
+   "name": "Public Service Enterprise Group Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "QMCI",
+   "name": "QuoteMedia, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "RHT",
+   "name": "Red Hat",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "UWM",
+   "name": "United Wholesale Mortgage, LLC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-01-16"
+  }
+ ]
+}

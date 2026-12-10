@@ -1,0 +1,381 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SBUX",
+   "name": "Starbucks Corporation",
+   "kind": "public",
+   "relationship_count": 25,
+   "first_seen": "2026-05-30",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "BMO",
+   "name": "BMO Financial Group",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-11-19",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "JPM",
+   "name": "JPMorgan Chase & Co.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "V",
+   "name": "Visa Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "C",
+   "name": "Citigroup Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "KD",
+   "name": "Kyndryl Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-02-17",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "MA",
+   "name": "Mastercard Incorporated",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "MS",
+   "name": "Morgan Stanley",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "RY",
+   "name": "Royal Bank of Canada",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "WFC",
+   "name": "Wells Fargo & Company",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "NESN",
+   "name": "Nestl\u00e9 S.A.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "QXL",
+   "name": "Quantum X Labs Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "STT",
+   "name": "State Street Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "QUBT",
+   "name": "Quantum Computing, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "BK",
+   "name": "The Bank of New York Mellon Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "GS",
+   "name": "The Goldman Sachs Group, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "UCG",
+   "name": "UniCredit S.p.A.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "YUM",
+   "name": "Yum! Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "ARW",
+   "name": "Arrow Electronics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "CRCL",
+   "name": "Corcel Exploration Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "DVLT",
+   "name": "Datavault AI",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "HSBC",
+   "name": "HSBC Holdings plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-04-27"
+  },
+  {
+   "ticker": "HEINY",
+   "name": "Heineken N.V.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "PSON",
+   "name": "Pearson plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "SNX",
+   "name": "TD SYNNEX Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-18",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "AIR",
+   "name": "AAR Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "2357",
+   "name": "AsusTek Computer Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "CFLT",
+   "name": "Confluent, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "ELEK",
+   "name": "Elektros, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "FRVIA",
+   "name": "FORVIA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "GM",
+   "name": "General Motors Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-21",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "MAN",
+   "name": "ManpowerGroup Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-05",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "NSRGY",
+   "name": "NSRGY",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "NWG",
+   "name": "NatWest Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "NWG.L",
+   "name": "NatWest Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "PCG",
+   "name": "PG&E Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-01-28"
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "QMCO",
+   "name": "Quantum Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "NOW",
+   "name": "ServiceNow, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "ETISALAT",
+   "name": "e&",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-19",
+   "last_seen": "2026-01-19"
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MNST",
+   "name": "Monster Beverage Corporation",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "MAR",
+   "name": "Marriott International, Inc.",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-11-01"
+  },
+  {
+   "ticker": "DG",
+   "name": "Dollar General Corporation",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "COKE",
+   "name": "Coca-Cola Consolidated, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "SCHD",
+   "name": "Schwab U.S. Dividend Equity ETF",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-08-16"
+  },
+  {
+   "ticker": "MCD",
+   "name": "McDonald's Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "CDL",
+   "name": "VictoryShares US Large Cap High Div Volatility Wtd ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-23"
+  },
+  {
+   "ticker": "CASY",
+   "name": "Casey's General Stores, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "LUV",
+   "name": "Southwest Airlines Co.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "CCEP",
+   "name": "Coca-Cola Europacific Partners",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "RHP",
+   "name": "Ryman Hospitality Properties, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "VYM",
+   "name": "Vanguard High Dividend Yield ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "WMT",
+   "name": "Walmart Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "AZO",
+   "name": "AutoZone, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "BRK.B",
+   "name": "Berkshire Hathaway",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-26",
+   "last_seen": "2026-07-26"
+  },
+  {
+   "ticker": "QSR",
+   "name": "Burger King",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-09",
+   "last_seen": "2026-05-09"
+  },
+  {
+   "ticker": "CCH",
+   "name": "Chilean Cobalt Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-17",
+   "last_seen": "2026-01-17"
+  },
+  {
+   "ticker": "DASH",
+   "name": "DoorDash, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "FDVV",
+   "name": "Fidelity High Dividend ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "KOF",
+   "name": "Kofola \u010ceskoSlovensko a.s.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "NDLS",
+   "name": "Noodles & Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "TGT",
+   "name": "Target Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-04-26"
+  },
+  {
+   "ticker": "VDC",
+   "name": "Vanguard Consumer Staples Index Fund ETF Shares",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "OMAH",
+   "name": "VistaShares Target 15 Berkshire Select Income ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "WING",
+   "name": "Wingstop Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "YUM",
+   "name": "Yum! Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-20",
+   "last_seen": "2026-10-20"
+  },
+  {
+   "ticker": "IWF",
+   "name": "iShares Russell 1000 Growth ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  }
+ ]
+}

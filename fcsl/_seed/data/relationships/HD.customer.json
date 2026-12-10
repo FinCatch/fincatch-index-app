@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SCHD",
+   "name": "Schwab U.S. Dividend Equity ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-07-18"
+  },
+  {
+   "ticker": "O",
+   "name": "Realty Income Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "FDVV",
+   "name": "Fidelity High Dividend ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "PSON",
+   "name": "Pearson plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "SPYV",
+   "name": "SPDR Portfolio S&P 500 Value ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "IWF",
+   "name": "iShares Russell 1000 Growth ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  }
+ ]
+}

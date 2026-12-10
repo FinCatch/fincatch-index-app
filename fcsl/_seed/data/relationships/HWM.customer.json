@@ -1,0 +1,93 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BA",
+   "name": "The Boeing Company",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-10-23"
+  },
+  {
+   "ticker": "SAFRY",
+   "name": "Safran SA",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "BKR",
+   "name": "Baker Hughes Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "8058",
+   "name": "Mitsubishi Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "SIEGY",
+   "name": "Siemens AG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "AIR",
+   "name": "AAR Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-10",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "CAT",
+   "name": "Caterpillar Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "GE",
+   "name": "General Electric Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-01-09"
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  }
+ ]
+}

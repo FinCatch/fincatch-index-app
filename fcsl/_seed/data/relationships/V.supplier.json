@@ -1,0 +1,125 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "FORR",
+   "name": "Forrester Research, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "AXP",
+   "name": "American Express Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "HAWK",
+   "name": "Blackhawk Network",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "CRCL",
+   "name": "Corcel Exploration Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "EXPN",
+   "name": "Experian plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-05-24"
+  },
+  {
+   "ticker": "JPM",
+   "name": "JPMorgan Chase & Co.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "PGY",
+   "name": "Pagaya Technologies Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-01-06"
+  },
+  {
+   "ticker": "PHR",
+   "name": "Phreesia, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "RHT",
+   "name": "Red Hat",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SFOR",
+   "name": "S4 Capital plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "SOL",
+   "name": "Sasol Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "TCOM",
+   "name": "Trip.com Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "ZIP",
+   "name": "Zip Co Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  }
+ ]
+}

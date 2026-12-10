@@ -1,0 +1,221 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "O",
+   "name": "Realty Income Corporation",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "MGNI",
+   "name": "Magnite, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "VIRD",
+   "name": "Viridien",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "MUSA",
+   "name": "Murphy USA Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "VDC",
+   "name": "Vanguard Consumer Staples Index Fund ETF Shares",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "CHD",
+   "name": "Church & Dwight Co., Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "CAG",
+   "name": "Conagra Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "XLP",
+   "name": "Consumer Staples Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-20",
+   "last_seen": "2026-06-20"
+  },
+  {
+   "ticker": "FRPT",
+   "name": "Freshpet, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "FSTA",
+   "name": "Fuller, Smith & Turner plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "GIS",
+   "name": "General Mills, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "IBTA",
+   "name": "Ibotta, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "QQQ",
+   "name": "Invesco QQQ Trust Series 1",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-03",
+   "last_seen": "2026-07-03"
+  },
+  {
+   "ticker": "JEPI",
+   "name": "JPMorgan Equity Premium Income ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "KMB",
+   "name": "Kimberly-Clark Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "KIM",
+   "name": "Kimco Realty",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "LQDT",
+   "name": "Liquidity Services, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-29",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "PAMT",
+   "name": "PAMT Corp",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-05-11"
+  },
+  {
+   "ticker": "RXO",
+   "name": "RXO, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "SHOP",
+   "name": "Shopify",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-16",
+   "last_seen": "2026-09-16"
+  },
+  {
+   "ticker": "SRU.UN",
+   "name": "SmartCentres Real Estate Investment Trust",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-24",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "SYM",
+   "name": "Symbotic Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-14",
+   "last_seen": "2026-06-14"
+  },
+  {
+   "ticker": "TDOC",
+   "name": "Teladoc Health, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "PG",
+   "name": "The Procter & Gamble Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "VTV",
+   "name": "Vanguard Value ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "VZIO",
+   "name": "Vizio Holding Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-06-07"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "ABBV",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "AMGN",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-06-19",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "ARDX",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "GILD",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "AHCO",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "AMPH",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "LLY",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-02",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "EXEL",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "BAC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "BCS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "BDX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "DB",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "HSBC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "HROW",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-05",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "JPM",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "PNC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "GS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "WFC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  }
+ ]
+}

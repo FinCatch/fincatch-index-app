@@ -1,0 +1,19 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "PSNL",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "ARKK",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  }
+ ]
+}

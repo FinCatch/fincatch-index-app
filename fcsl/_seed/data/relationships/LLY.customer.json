@@ -1,0 +1,381 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "HIMS",
+   "name": "Hims & Hers Health, Inc.",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "CVS",
+   "name": "CVS Health Corporation",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-08-10"
+  },
+  {
+   "ticker": "IVBIY",
+   "name": "Innovent Biologics",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-11-14"
+  },
+  {
+   "ticker": "LFMD",
+   "name": "LifeMD",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "VHT",
+   "name": "Vanguard Health Care ETF",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "XLV",
+   "name": "Health Care Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "ATX",
+   "name": "Amplia Therapeutics Limited",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "FHLC",
+   "name": "Fidelity MSCI Health Care Index ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "INCY",
+   "name": "Incyte Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "VIRD",
+   "name": "Viridien",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "IYH",
+   "name": "iShares U.S. Healthcare ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "IHE",
+   "name": "iShares U.S. Pharmaceuticals ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "ACRS",
+   "name": "Aclaris Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-06-07"
+  },
+  {
+   "ticker": "ANL",
+   "name": "Adlai Nortye Ltd",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-15",
+   "last_seen": "2026-10-15"
+  },
+  {
+   "ticker": "CRSP",
+   "name": "CRISPR Therapeutics",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-12",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "CAH",
+   "name": "Cardinal Health, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-02",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "MCK",
+   "name": "McKesson Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-02",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "OPK",
+   "name": "OPKO Health, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "PPH",
+   "name": "PPHE Hotel Group Ltd",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "PRLD",
+   "name": "Prelude Therapeutics Incorporated",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-13",
+   "last_seen": "2026-10-13"
+  },
+  {
+   "ticker": "OZEM",
+   "name": "Roundhill GLP-1 & Weight Loss ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "KR",
+   "name": "The Kroger Co.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-04-29"
+  },
+  {
+   "ticker": "UTHR",
+   "name": "United Therapeutics Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "VNDA",
+   "name": "Vanda Pharmaceuticals Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "IXJ",
+   "name": "iShares Global Healthcare ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "ALM",
+   "name": "Almirall, S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "AMPH",
+   "name": "Amphastar Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "THNR",
+   "name": "Amplify Weight Loss Drug & Treatment ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "APN",
+   "name": "Applied Nutrition Plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "AZN",
+   "name": "AstraZeneca PLC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "BEAM",
+   "name": "Beam Therapeutics Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "CMX",
+   "name": "Caremark Rx",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "COR",
+   "name": "Cencora, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-02",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "SWX:DKSH",
+   "name": "DKSH Holding AG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "RKLX",
+   "name": "Defiance Daily Target 2X Long RKLB ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "ENTX",
+   "name": "Entera Bio Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "GDRX",
+   "name": "GoodRx Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-24",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "HCA",
+   "name": "HCA Healthcare, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-06-07"
+  },
+  {
+   "ticker": "HUM",
+   "name": "Humana Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-01-14"
+  },
+  {
+   "ticker": "LEXX",
+   "name": "Lexaria Bioscience Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "MEDI",
+   "name": "Medistim ASA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "NVO",
+   "name": "Novo Nordisk A/S",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "MOAT",
+   "name": "VanEck Morningstar Wide Moat ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "VIVS",
+   "name": "VivoSim Labs, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "WW",
+   "name": "WW International, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "QUAL",
+   "name": "iShares MSCI USA Quality Factor ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  }
+ ]
+}

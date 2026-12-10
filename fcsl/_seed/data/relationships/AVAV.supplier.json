@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AMPX",
+   "name": "Amprius Technologies",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "PRLB",
+   "name": "Protolabs",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-08",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "DRS",
+   "name": "Leonardo DRS, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "ELS",
+   "name": "Elsight Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "ALOY",
+   "name": "REalloys Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "TDY",
+   "name": "Teledyne Technologies Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  }
+ ]
+}

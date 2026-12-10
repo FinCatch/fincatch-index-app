@@ -1,0 +1,125 @@
+{
+ "fetched": "2026-11-28",
+ "rows": [
+  {
+   "ticker": "LIVN",
+   "name": "LivaNova PLC",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "PCVX",
+   "name": "Vaxcyte, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "NUVB",
+   "name": "Nuvation Bio Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "QNTM",
+   "name": "Quantum eMotion",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-10-07",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "ticker": "BDSX",
+   "name": "Biodesix, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-06",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "CDNA",
+   "name": "CareDx, Inc",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "IMM",
+   "name": "Immutep Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "ARCT",
+   "name": "Arcturus Therapeutics",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "HALO",
+   "name": "Halozyme Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "AIM",
+   "name": "AIM ImmunoTech Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "CYBN",
+   "name": "Cybin",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-25",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "GPIX",
+   "name": "Goldman Sachs S&P 500 Premium Income ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "ICCC",
+   "name": "ImmuCell Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "PCRX",
+   "name": "Pacira BioSciences, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SNY",
+   "name": "Sanofi",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-01-13"
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "NBIS",
+   "name": "Nebius Group N.V.",
+   "kind": "public",
+   "relationship_count": 20,
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-12-07"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-12-01"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "INOD",
+   "name": "Innodata Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "DHX",
+   "name": "DHI Group Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "FFF",
+   "name": "55 North Mining Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "AIX",
+   "name": "Defiance US 100 Tech AI Moat ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "PLTU",
+   "name": "Direxion Daily PLTR Bull 2X ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "PLIB",
+   "name": "Direxion PLTR Defined Income Boost ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "MISL",
+   "name": "First Trust Indxx Aerospace & Defense ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "FITZ",
+   "name": "Fitz-Gerald Must Have Portfolio ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SHLD",
+   "name": "Global X Defense Tech ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "PTIR",
+   "name": "GraniteShares 2x Long PLTR Daily ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "MRCY",
+   "name": "Mercury Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  },
+  {
+   "ticker": "FEPI",
+   "name": "REX FANG & Innovation Equity Premium Income ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "RXT",
+   "name": "Rackspace Technology",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "UNHW",
+   "name": "Roundhill UNH WeeklyPay ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "AGIQ",
+   "name": "SoFi Agentic AI ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "TSPY",
+   "name": "TappAlpha S&P 500 Growth and Daily Income ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "TSSD",
+   "name": "Truth Social American Security & Defense ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "YALL",
+   "name": "Truth Social God Bless America ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "DUTY",
+   "name": "U.S. Defense ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "XSPC",
+   "name": "VegaShares SpaceX & Beyond Earth ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "WDGF",
+   "name": "WisdomTree Global Defense Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "ZETA",
+   "name": "Zeta Global Holdings Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "IGV",
+   "name": "iShares S&P 500 Growth ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "HESM",
+   "name": "Hess Midstream LP",
+   "kind": "public",
+   "relationship_count": 41,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova Inc.",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-09-20"
+  },
+  {
+   "ticker": "TPL",
+   "name": "Texas Pacific Land Corporation",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "CAT",
+   "name": "Caterpillar Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-08-30"
+  },
+  {
+   "ticker": "FTI",
+   "name": "TechnipFMC",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "HES",
+   "name": "Hess Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "SOC",
+   "name": "Sable Offshore Corp.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "TS",
+   "name": "Tenaris S.A.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "SLB",
+   "name": "Schlumberger Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-23",
+   "last_seen": "2026-08-29"
+  },
+  {
+   "ticker": "BKR",
+   "name": "Baker Hughes Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "HAL",
+   "name": "Halliburton Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "OII",
+   "name": "Oceaneering International, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "VG",
+   "name": "Venture Global, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "WFRD",
+   "name": "Weatherford International plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "BRKA",
+   "name": "BRKA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "PEO",
+   "name": "Bank Polska Kasa Opieki S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "BLK",
+   "name": "BlackRock, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "BG",
+   "name": "Bunge Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "CSX",
+   "name": "CSX Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "CTVA",
+   "name": "Corteva, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-05-06"
+  },
+  {
+   "ticker": "ENB",
+   "name": "Enbridge Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "EPD",
+   "name": "Enterprise Products Partners L.P.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "GEL",
+   "name": "Genesis Energy, L.P.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "HLX",
+   "name": "Helix Energy Solutions Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "ELPE",
+   "name": "Helleniq Energy Holdings",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "SCHD",
+   "name": "Schwab U.S. Dividend Equity ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "SEI",
+   "name": "Solaris Energy Infrastructure, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "SUBC",
+   "name": "Subsea 7",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-01-05"
+  },
+  {
+   "ticker": "TDW",
+   "name": "Tidewater Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  },
+  {
+   "ticker": "WES",
+   "name": "Western Midstream Partners, LP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-19",
+   "last_seen": "2026-06-19"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 69,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 45,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "XYZ",
+   "name": "Block, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  }
+ ]
+}

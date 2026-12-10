@@ -1,0 +1,173 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-08-21"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-08-21"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-08-21"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-08-21"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-21",
+   "last_seen": "2026-08-01"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "HON",
+   "name": "Honeywell International Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-11",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "ALU",
+   "name": "Alcatel-Lucent",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "GPUS",
+   "name": "Hyperscale Data, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-01",
+   "last_seen": "2026-08-01"
+  },
+  {
+   "ticker": "JNPR",
+   "name": "Juniper Networks, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "LIM:UNACEMC1",
+   "name": "Unacem Corp SAA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-19"
+  }
+ ]
+}

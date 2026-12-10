@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "CYAB",
+   "name": "Cyabra, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "PYPL",
+   "name": "PayPal Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "SAP",
+   "name": "SAP SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  }
+ ]
+}

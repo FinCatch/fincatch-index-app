@@ -1,0 +1,141 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "UCTT",
+   "name": "Ultra Clean Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "ICHR",
+   "name": "Ichor Holdings, Ltd.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "CLS",
+   "name": "Celestica Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-11-30"
+  },
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-12-02",
+   "last_seen": "2026-12-03"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-02-24",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "GXO",
+   "name": "GXO Logistics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "JBL",
+   "name": "Jabil Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-02-24",
+   "last_seen": "2026-02-24"
+  },
+  {
+   "ticker": "7012",
+   "name": "Kawasaki Heavy Industries, Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-02-24",
+   "last_seen": "2026-02-24"
+  },
+  {
+   "ticker": "6971",
+   "name": "Kyocera Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-02-24",
+   "last_seen": "2026-02-24"
+  },
+  {
+   "ticker": "NDRBF",
+   "name": "NIBE Industrier AB",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-21",
+   "last_seen": "2026-08-21"
+  },
+  {
+   "ticker": "ROK",
+   "name": "Rockwell Automation, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-02-24",
+   "last_seen": "2026-02-24"
+  },
+  {
+   "ticker": "ASML",
+   "name": "ASML Holding N.V.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "AEIS",
+   "name": "Advanced Energy Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-01-14"
+  },
+  {
+   "ticker": "AMKR",
+   "name": "Amkor Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "MKSI",
+   "name": "MKS Instruments, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "7735",
+   "name": "SCREEN Holdings Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-05-26"
+  }
+ ]
+}

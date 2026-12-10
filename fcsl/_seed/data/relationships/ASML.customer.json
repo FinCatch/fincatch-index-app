@@ -1,0 +1,293 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 275,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 181,
+   "first_seen": "2026-01-01",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 122,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 84,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 78,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "SKHY",
+   "name": "SKHY",
+   "kind": "public",
+   "relationship_count": 39,
+   "first_seen": "2026-03-13",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 29,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "SSNLF",
+   "name": "SSNLF",
+   "kind": "public",
+   "relationship_count": 25,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-30",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "CXMT",
+   "name": "ChangXin Memory Technologies",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-30",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "IXUS",
+   "name": "iShares Core MSCI Total International Stock ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-03-02",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "EFA",
+   "name": "iShares MSCI EAFE ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "688825",
+   "name": "688825",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "HXSCL",
+   "name": "CSOP 2x Leveraged SK Hynix ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "SPDW",
+   "name": "State Street SPDR Portfolio Developed World ex-US ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "SMH",
+   "name": "VanEck Semiconductor ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "SNDK",
+   "name": "Sandisk Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "0981.HK",
+   "name": "Semiconductor Manufacturing International Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "UMC",
+   "name": "United Microelectronics Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "VEA",
+   "name": "Vanguard FTSE Developed Markets ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "000660.KS",
+   "name": "000660.KS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-19",
+   "last_seen": "2026-07-19"
+  },
+  {
+   "ticker": "005930.KS",
+   "name": "005930.KS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "ARM",
+   "name": "Aurora Minerals Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-16",
+   "last_seen": "2026-05-16"
+  },
+  {
+   "ticker": "KEYS",
+   "name": "Keysight Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "KXCOF",
+   "name": "Kioxia Holdings",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-17",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "VEU",
+   "name": "Vanguard FTSE All-World ex-US ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "SOXX",
+   "name": "iShares Semiconductor ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "PWM",
+   "name": "Power Metals Corp.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "PWRMF",
+   "name": "Power Metals Corp",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-18",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "SQM",
+   "name": "Sociedad Qu\u00edmica y Minera de Chile S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "WR1",
+   "name": "Winsome Resources",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-01-07"
+  }
+ ]
+}

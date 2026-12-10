@@ -1,0 +1,309 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "VYM",
+   "name": "Vanguard High Dividend Yield ETF",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "KGEI",
+   "name": "Kolibri Global Energy Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "CF",
+   "name": "CF Industries Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "NUE",
+   "name": "Nucor Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-21",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "VIRD",
+   "name": "Viridien",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "XLE",
+   "name": "Energy Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "IMO",
+   "name": "Imperial Oil Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-02",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "OKE",
+   "name": "ONEOK, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "TRGP",
+   "name": "Targa Resources Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-18",
+   "last_seen": "2026-09-20"
+  },
+  {
+   "ticker": "VTV",
+   "name": "Vanguard Value ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "IXC",
+   "name": "iShares Global Energy ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "ALK",
+   "name": "Alaska Air Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "AAL",
+   "name": "American Airlines Group Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "BYDDF",
+   "name": "BYD Company Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "CCL",
+   "name": "Carnival Corporation & plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "LNG",
+   "name": "Cheniere Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "CHRD",
+   "name": "Chord Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-14",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "DAL",
+   "name": "Delta Air Lines, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "EPM",
+   "name": "Evolution Petroleum Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-16",
+   "last_seen": "2026-09-16"
+  },
+  {
+   "ticker": "FRU",
+   "name": "Freehold Royalties Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "IOCL",
+   "name": "Indian Oil Corporation Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-23",
+   "last_seen": "2026-01-23"
+  },
+  {
+   "ticker": "051910",
+   "name": "LG Chem Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-25",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "LIN",
+   "name": "Linde plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-21",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "NE",
+   "name": "Noble Corporation Plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "NCLH",
+   "name": "Norwegian Cruise Line Holdings Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "RCL",
+   "name": "Royal Caribbean Cruises Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "SOC",
+   "name": "Sable Offshore Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-06-22"
+  },
+  {
+   "ticker": "LUV",
+   "name": "Southwest Airlines Co.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "UAL",
+   "name": "United Airlines Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "VDE",
+   "name": "Vanguard Energy ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "VNOM",
+   "name": "Viper Energy Partners LP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-04-24"
+  },
+  {
+   "ticker": "WEX",
+   "name": "WEX Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "WMT",
+   "name": "Walmart Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "SDY",
+   "name": "Western Digital Corp (SanDisk)",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "HDV",
+   "name": "iShares Core High Dividend ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "IVE",
+   "name": "iShares S&P 500 Value ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "IYE",
+   "name": "iShares U.S. Energy ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  }
+ ]
+}

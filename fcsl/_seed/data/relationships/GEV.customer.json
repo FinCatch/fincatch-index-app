@@ -1,0 +1,213 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CVX",
+   "name": "Chevron Corporation",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-09-20"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-09-23"
+  },
+  {
+   "ticker": "DUK",
+   "name": "Duke Energy Corporation",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-04-25",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "VG",
+   "name": "Venture Global, Inc.",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-10-15",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "NRG",
+   "name": "NRG Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "AEP",
+   "name": "American Electric Power Company, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "CEG",
+   "name": "Constellation Energy Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "AGX",
+   "name": "Argan, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "HE",
+   "name": "Hawaiian Electric Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "MEHTAEQ",
+   "name": "Mehta Equities Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "RWEOY",
+   "name": "RWE AG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "TE",
+   "name": "Technip Energies",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "FRMI",
+   "name": "Fermi Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-10",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "IBE",
+   "name": "Iberdrola, S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-06-07"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-01-15"
+  },
+  {
+   "ticker": "NEE",
+   "name": "NextEra Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "OPCE",
+   "name": "OPC Energy Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "POW",
+   "name": "Power Corporation of Canada",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-01-07"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-23",
+   "last_seen": "2026-09-23"
+  },
+  {
+   "ticker": "TLN",
+   "name": "Talen Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "VST",
+   "name": "Vistra Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "XEL",
+   "name": "Xcel Energy Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-05-01"
+  }
+ ]
+}

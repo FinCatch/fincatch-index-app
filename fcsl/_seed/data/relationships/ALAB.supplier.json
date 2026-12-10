@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "2376",
+   "name": "GIGA-BYTE Technology Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "2356",
+   "name": "Inventec Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "6669",
+   "name": "Wiwynn Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "GLW",
+   "name": "Corning Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-12",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-12",
+   "last_seen": "2026-10-12"
+  }
+ ]
+}

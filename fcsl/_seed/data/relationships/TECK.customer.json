@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BMM",
+   "name": "Blue Moon Metals Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-25",
+   "last_seen": "2026-04-25"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "RGLD",
+   "name": "Royal Gold, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "BNKR",
+   "name": "Bunker Hill Mining Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "EVRYF",
+   "name": "Evolve Royalties Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "COPX",
+   "name": "Global X Copper Miners ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-11",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "VIZ",
+   "name": "Visionary Metals Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  }
+ ]
+}

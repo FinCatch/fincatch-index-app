@@ -1,0 +1,13 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-17",
+   "last_seen": "2026-07-17"
+  }
+ ]
+}

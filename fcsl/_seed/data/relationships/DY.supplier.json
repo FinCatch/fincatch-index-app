@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NTIC",
+   "name": "Northern Technologies International Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "VZ",
+   "name": "Verizon Communications Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BKR",
+   "name": "Baker Hughes Company",
+   "kind": "public",
+   "relationship_count": 36,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova Inc.",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-10-15",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "ETR",
+   "name": "Entergy Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "WYIGY",
+   "name": "Worley Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "GTLS",
+   "name": "Chart Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "KMI",
+   "name": "Kinder Morgan, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "WMB",
+   "name": "The Williams Companies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  }
+ ]
+}

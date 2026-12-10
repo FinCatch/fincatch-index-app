@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "EFX",
+   "name": "Equifax Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "EXPN",
+   "name": "Experian plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "TRU",
+   "name": "TransUnion",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "FNMA",
+   "name": "Fannie Mae",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "FMCC",
+   "name": "Federal Home Loan Mortgage Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "WFC",
+   "name": "Wells Fargo & Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  }
+ ]
+}

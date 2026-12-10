@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "VBK",
+   "name": "Vanguard Small-Cap Growth ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "BAM",
+   "name": "Brookfield Asset Management Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-02",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "ET",
+   "name": "Energy Transfer LP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "IFNNY",
+   "name": "Infineon Technologies AG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "NB",
+   "name": "NioCorp Developments Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-10",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "RIO",
+   "name": "Rio Tinto",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-10",
+   "last_seen": "2026-07-10"
+  }
+ ]
+}

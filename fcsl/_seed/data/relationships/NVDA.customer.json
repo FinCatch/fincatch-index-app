@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 556,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 553,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 539,
+   "first_seen": "2026-01-01",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 412,
+   "first_seen": "2026-04-15",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 399,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "SMCI",
+   "name": "Super Micro Computer, Inc.",
+   "kind": "public",
+   "relationship_count": 330,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 245,
+   "first_seen": "2026-01-21",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "NBIS",
+   "name": "Nebius Group N.V.",
+   "kind": "public",
+   "relationship_count": 244,
+   "first_seen": "2026-01-03",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 169,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "BABA",
+   "name": "Alibaba Group Holding Limited",
+   "kind": "public",
+   "relationship_count": 119,
+   "first_seen": "2026-01-02",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "IREN",
+   "name": "IREN Limited",
+   "kind": "public",
+   "relationship_count": 112,
+   "first_seen": "2026-04-14",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 95,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "TCEHY",
+   "name": "Tencent Holdings Ltd.",
+   "kind": "public",
+   "relationship_count": 93,
+   "first_seen": "2026-01-23",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "kind": "public",
+   "relationship_count": 65,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 62,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "HPQ",
+   "name": "HP Inc.",
+   "kind": "public",
+   "relationship_count": 47,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 46,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 40,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "0992",
+   "name": "Lenovo Group Limited",
+   "kind": "public",
+   "relationship_count": 37,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "QMLS",
+   "name": "QumulusAI",
+   "kind": "public",
+   "relationship_count": 28,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "JD",
+   "name": "JD.com",
+   "kind": "public",
+   "relationship_count": 27,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "NOK",
+   "name": "Nokia Corporation",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-01-25",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "2357",
+   "name": "AsusTek Computer Inc.",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-10-01"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "ALP",
+   "name": "Alpha Compute Corp.",
+   "kind": "public",
+   "relationship_count": 20,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "HIVE",
+   "name": "Hive Digital Technologies",
+   "kind": "public",
+   "relationship_count": 20,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "DOCN",
+   "name": "DigitalOcean Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "BYDDF",
+   "name": "BYD Company Limited",
+   "kind": "public",
+   "relationship_count": 18,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 18,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "LCID",
+   "name": "Lucid Group, Inc.",
+   "kind": "public",
+   "relationship_count": 18,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 18,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "BTDR",
+   "name": "Bitdeer Technologies Group",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "035420",
+   "name": "Naver Corporation",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "SHAZ",
+   "name": "SharonAI Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-09-23"
+  },
+  {
+   "ticker": "AKAM",
+   "name": "Akamai Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "AGPU",
+   "name": "Axe Compute Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "8049.TW",
+   "name": "Compal Electronics",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "DGXX",
+   "name": "Digi Power X",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "RIVN",
+   "name": "Rivian Automotive, Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-10-03"
+  },
+  {
+   "ticker": "GEHC",
+   "name": "GE HealthCare Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "BOX",
+   "name": "Box, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "LI",
+   "name": "Li Auto",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "MBG",
+   "name": "Mercedes-Benz Group AG",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "ENRD",
+   "name": "Einride AB",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-09-21",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "2376",
+   "name": "GIGA-BYTE Technology Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "2317",
+   "name": "Hon Hai Precision Industry Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "4938.TW",
+   "name": "Pegatron Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-11-16"
+  }
+ ]
+}

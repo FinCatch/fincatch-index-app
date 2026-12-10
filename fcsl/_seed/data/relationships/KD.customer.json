@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "WPP",
+   "name": "WPP plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "GO",
+   "name": "Grocery Outlet Holding Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-17",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "HTZ",
+   "name": "Hertz Global Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-24",
+   "last_seen": "2026-01-24"
+  },
+  {
+   "ticker": "TM",
+   "name": "Toyota Motor Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-10-26"
+  }
+ ]
+}

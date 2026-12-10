@@ -1,0 +1,159 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "1316.HK",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "HSAI",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "FRVIA",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "CRNC",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "LEA",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "9880.HK",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "2454",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-16",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "1COV",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "DLB",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-05-01"
+  },
+  {
+   "ticker": "ELG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-26",
+   "last_seen": "2026-09-26"
+  },
+  {
+   "ticker": "HUHU",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-06-22"
+  },
+  {
+   "ticker": "XPER",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "0285.HK",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "00285.HK",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "002240",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "300750",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "DPW",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "XOM",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "MNTA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "2498.HK",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "005930",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  }
+ ]
+}

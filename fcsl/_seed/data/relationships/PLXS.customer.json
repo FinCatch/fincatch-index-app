@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "EVLV",
+   "name": "Evolv Technologies Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "ETN",
+   "name": "Eaton Corporation plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  }
+ ]
+}

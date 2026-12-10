@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "ULTY",
+   "name": "YieldMax Ultra Option Income Strategy ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "ARKK",
+   "name": "ARK Innovation ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  }
+ ]
+}

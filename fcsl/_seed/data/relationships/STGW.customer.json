@@ -1,0 +1,117 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "HEINY",
+   "name": "Heineken N.V.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "MDLZ",
+   "name": "Mondelez International, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "ED",
+   "name": "Consolidated Edison, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-05-01"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-05-01"
+  },
+  {
+   "ticker": "ALGT",
+   "name": "Allegiant Travel Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "ALWN.ATSE",
+   "name": "Allwyn",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "AEO",
+   "name": "American Eagle Outfitters, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-28",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "DPW",
+   "name": "DP World",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "MA",
+   "name": "Mastercard Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "NOW",
+   "name": "ServiceNow, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "HSY",
+   "name": "The Hershey Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "PG",
+   "name": "The Procter & Gamble Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  }
+ ]
+}

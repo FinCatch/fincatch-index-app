@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "GM",
+   "name": "General Motors Company",
+   "kind": "public",
+   "relationship_count": 103,
+   "first_seen": "2026-01-11",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 92,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "BIT:GM",
+   "name": "Gentili Mosconi S.p.A.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-18"
+  }
+ ]
+}

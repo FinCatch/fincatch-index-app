@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-12-02",
+ "rows": [
+  {
+   "ticker": "DKS",
+   "name": "DICK'S Sporting Goods, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-25",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "ASO",
+   "name": "Academy Sports and Outdoors, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "SCVL",
+   "name": "Shoe Carnival, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-18",
+   "last_seen": "2026-08-18"
+  }
+ ]
+}

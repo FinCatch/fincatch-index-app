@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "FANG",
+   "name": "Diamondback Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-09-01"
+  }
+ ]
+}

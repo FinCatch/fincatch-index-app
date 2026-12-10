@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "QLYS",
+   "name": "Qualys, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-09",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "EGHT",
+   "name": "8x8, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "FDX",
+   "name": "FedEx Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "SPT",
+   "name": "Sprout Social, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  }
+ ]
+}

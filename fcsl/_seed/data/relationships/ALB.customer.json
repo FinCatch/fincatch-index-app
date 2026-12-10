@@ -1,0 +1,13 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SETM",
+   "name": "Sprott Critical Materials ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-13",
+   "last_seen": "2026-06-13"
+  }
+ ]
+}

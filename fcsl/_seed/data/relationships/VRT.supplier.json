@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "IFNNY",
+   "name": "Infineon Technologies AG",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "TGEN",
+   "name": "Tecogen Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-05-16"
+  },
+  {
+   "ticker": "CAT",
+   "name": "Caterpillar Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "OKLO",
+   "name": "Oklo Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-12"
+  }
+ ]
+}

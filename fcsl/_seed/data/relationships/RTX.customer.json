@@ -1,0 +1,125 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "BA",
+   "name": "The Boeing Company",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-09-15"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin Corporation",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-01-02",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "AIR",
+   "name": "AAR Corp.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-25",
+   "last_seen": "2026-06-19"
+  },
+  {
+   "ticker": "ITA",
+   "name": "iShares US Aerospace & Defense ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "BBD.B",
+   "name": "Bombardier Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-13",
+   "last_seen": "2026-09-13"
+  },
+  {
+   "ticker": "EADSY",
+   "name": "EADSY",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-06-07"
+  },
+  {
+   "ticker": "PPA",
+   "name": "Invesco Aerospace & Defense ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "7011",
+   "name": "Mitsubishi Heavy Industries",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-05-11"
+  },
+  {
+   "ticker": "NOC",
+   "name": "Northrop Grumman Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "ERJ",
+   "name": "Embraer S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "MISL",
+   "name": "First Trust Indxx Aerospace & Defense ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "GE",
+   "name": "General Electric Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "9201",
+   "name": "Japan Airlines Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "XAR",
+   "name": "SPDR S&P Aerospace & Defense ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "WWD",
+   "name": "Woodward, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  }
+ ]
+}

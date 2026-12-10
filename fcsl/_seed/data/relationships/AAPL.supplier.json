@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 427,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 209,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "QCOM",
+   "name": "QUALCOMM Incorporated",
+   "kind": "public",
+   "relationship_count": 184,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 169,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 164,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "MP",
+   "name": "MP Materials Corp.",
+   "kind": "public",
+   "relationship_count": 92,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 90,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 55,
+   "first_seen": "2026-01-26",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 50,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "SWKS",
+   "name": "Skyworks Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 48,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "GLW",
+   "name": "Corning Incorporated",
+   "kind": "public",
+   "relationship_count": 47,
+   "first_seen": "2026-01-10",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 40,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "CXMT",
+   "name": "ChangXin Memory Technologies",
+   "kind": "public",
+   "relationship_count": 32,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "2317",
+   "name": "Hon Hai Precision Industry Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 29,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "BABA",
+   "name": "Alibaba Group Holding Limited",
+   "kind": "public",
+   "relationship_count": 28,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-11-15"
+  },
+  {
+   "ticker": "002475",
+   "name": "Luxshare Precision Industry Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 28,
+   "first_seen": "2026-01-02",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "SSNLF",
+   "name": "SSNLF",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "CRUS",
+   "name": "Cirrus Logic, Inc.",
+   "kind": "public",
+   "relationship_count": 20,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "SKHY",
+   "name": "SKHY",
+   "kind": "public",
+   "relationship_count": 20,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-04-17",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent, Inc.",
+   "kind": "public",
+   "relationship_count": 18,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "GSAT",
+   "name": "Globalstar, Inc.",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "SNDK",
+   "name": "Sandisk Corporation",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-01-11",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "KLAR",
+   "name": "Klarna Group plc",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-04-14",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "QRVO",
+   "name": "Qorvo, Inc.",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "JBL",
+   "name": "Jabil Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-01-03",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "AMKR",
+   "name": "Amkor Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "FXCOF",
+   "name": "Foxconn Technology Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "688825",
+   "name": "688825",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "STM",
+   "name": "STMicroelectronics N.V.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "ARM",
+   "name": "Aurora Minerals Ltd.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "BIDU",
+   "name": "Baidu, Inc.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "02129",
+   "name": "Luxshare Precision Industry",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "SONY",
+   "name": "Sony Group Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-09-23"
+  },
+  {
+   "ticker": "GS",
+   "name": "The Goldman Sachs Group, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "WDC",
+   "name": "Western Digital Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "ASML",
+   "name": "ASML Holding N.V.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "ADEA",
+   "name": "Adeia Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "DLB",
+   "name": "Dolby Laboratories, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-21",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "WMG",
+   "name": "Warner Music Group Corp.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "CDNS",
+   "name": "Cadence Design Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "300750",
+   "name": "Contemporary Amperex Technology Co. Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "2317.TW",
+   "name": "Foxconn Technology Group",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-10-16"
+  },
+  {
+   "ticker": "IDCC",
+   "name": "InterDigital, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "JPM",
+   "name": "JPMorgan Chase & Co.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "011070",
+   "name": "LG Innotek",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "LION",
+   "name": "Lionsgate Studios Corp.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-11-05"
+  }
+ ]
+}

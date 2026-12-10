@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 142,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 59,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-06-22"
+  }
+ ]
+}

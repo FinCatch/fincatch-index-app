@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "IQE",
+   "name": "IQE PLC",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  }
+ ]
+}

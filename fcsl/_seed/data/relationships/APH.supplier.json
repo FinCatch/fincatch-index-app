@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "COMM",
+   "name": "CommScope Holding Company, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-13",
+   "last_seen": "2026-10-13"
+  }
+ ]
+}

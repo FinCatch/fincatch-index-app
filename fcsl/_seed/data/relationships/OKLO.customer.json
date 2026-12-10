@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 92,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "SWCH",
+   "name": "Switch, Inc.",
+   "kind": "public",
+   "relationship_count": 31,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "EQIX",
+   "name": "Equinix, Inc.",
+   "kind": "public",
+   "relationship_count": 18,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "FANG",
+   "name": "Diamondback Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-09-15"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "D",
+   "name": "Dominion Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "DUK",
+   "name": "Duke Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "VRT",
+   "name": "Vertiv Holdings Co",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-12"
+  }
+ ]
+}

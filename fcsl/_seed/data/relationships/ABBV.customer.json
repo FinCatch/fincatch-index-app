@@ -1,0 +1,149 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "CAH",
+   "name": "Cardinal Health, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "COR",
+   "name": "Cencora, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "MCK",
+   "name": "McKesson Corporation",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "RPRX",
+   "name": "Royalty Pharma plc",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "VHT",
+   "name": "Vanguard Health Care ETF",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "XLV",
+   "name": "Health Care Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "IYH",
+   "name": "iShares U.S. Healthcare ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "FHLC",
+   "name": "Fidelity MSCI Health Care Index ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "SNDX",
+   "name": "Syndax Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "VYM",
+   "name": "Vanguard High Dividend Yield ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "IXJ",
+   "name": "iShares Global Healthcare ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "IRON",
+   "name": "Disc Medicine, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "LLY",
+   "name": "Eli Lilly and Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "PODD",
+   "name": "Insulet Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "IRWD",
+   "name": "Ironwood Pharmaceuticals",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "JEPI",
+   "name": "JPMorgan Equity Premium Income ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "VCSH",
+   "name": "Vanguard Short-Term Corporate Bond Index ETF Shares",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "HDV",
+   "name": "iShares Core High Dividend ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-07-04"
+  }
+ ]
+}

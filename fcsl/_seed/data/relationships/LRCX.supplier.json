@@ -1,0 +1,109 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "UCTT",
+   "name": "Ultra Clean Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "ICHR",
+   "name": "Ichor Holdings, Ltd.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "CLS",
+   "name": "Celestica Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "RELL",
+   "name": "Richardson Electronics, Ltd.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-29",
+   "last_seen": "2026-08-29"
+  },
+  {
+   "ticker": "NDRBF",
+   "name": "NIBE Industrier AB",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-21",
+   "last_seen": "2026-08-21"
+  },
+  {
+   "ticker": "ASML",
+   "name": "ASML Holding N.V.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "AEIS",
+   "name": "Advanced Energy Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-01-14"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "MKSI",
+   "name": "MKS Instruments, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-15",
+   "last_seen": "2026-10-15"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "SKHY",
+   "name": "SKHY",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  }
+ ]
+}

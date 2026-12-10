@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-12-02",
+ "rows": [
+  {
+   "ticker": "BKR",
+   "name": "Baker Hughes Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TGT",
+   "name": "Target Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "DISV",
+   "name": "Avantis International Small Cap Value ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "IPAR",
+   "name": "Inter Parfums, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  }
+ ]
+}

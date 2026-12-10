@@ -1,0 +1,181 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-07-05"
+  },
+  {
+   "ticker": "AADX",
+   "name": "Applied Aerospace & Defense, Inc",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "PKE",
+   "name": "Park Aerospace Corp.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "WOLF",
+   "name": "Wolfspeed, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "BAESY",
+   "name": "BAE Systems",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "BOY",
+   "name": "Bodycote plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "7013",
+   "name": "IHI",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-19",
+   "last_seen": "2026-07-19"
+  },
+  {
+   "ticker": "MTUAY",
+   "name": "MTU Aero Engines AG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-19",
+   "last_seen": "2026-07-19"
+  },
+  {
+   "ticker": "SXI",
+   "name": "Standex International Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-04-26"
+  },
+  {
+   "ticker": "FJET",
+   "name": "Starfighters Space, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "SO",
+   "name": "The Southern Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-02-19",
+   "last_seen": "2026-02-19"
+  },
+  {
+   "ticker": "BRK.A",
+   "name": "BRK.A",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "CR",
+   "name": "Crane Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "HWM",
+   "name": "Howmet Aerospace Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "MTX",
+   "name": "Minerals Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "ALOY",
+   "name": "REalloys Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-19",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "RELL",
+   "name": "Richardson Electronics, Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "SAF",
+   "name": "SAF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "SAFRY",
+   "name": "Safran SA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "TMV",
+   "name": "TeamViewer SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "WWD",
+   "name": "Woodward, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  }
+ ]
+}

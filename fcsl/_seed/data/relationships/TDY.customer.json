@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "AVAV",
+   "name": "AeroVironment, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "CCL",
+   "name": "Carnival Corporation & plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-20",
+   "last_seen": "2026-04-20"
+  },
+  {
+   "ticker": "NOC",
+   "name": "Northrop Grumman Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-05-01"
+  }
+ ]
+}

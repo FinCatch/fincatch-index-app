@@ -1,0 +1,77 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "JBHT",
+   "name": "J.B. Hunt Transport Services, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "MAERSK-B",
+   "name": "A.P. M\u00f8ller - M\u00e6rsk A/S",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "OMAH",
+   "name": "VistaShares Target 15 Berkshire Select Income ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-06-07"
+  },
+  {
+   "ticker": "AMKBY",
+   "name": "AMKBY",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "XLF",
+   "name": "Financial Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-18",
+   "last_seen": "2026-07-18"
+  },
+  {
+   "ticker": "UYG",
+   "name": "ProShares Ultra Financials",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-18",
+   "last_seen": "2026-07-18"
+  },
+  {
+   "ticker": "SNDR",
+   "name": "Schneider National, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "IYF",
+   "name": "iShares U.S. Financials ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  }
+ ]
+}

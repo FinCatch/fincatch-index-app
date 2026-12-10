@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "LCUT",
+   "name": "Lifetime Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "WPC",
+   "name": "WestPark Capital, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-01-07"
+  },
+  {
+   "ticker": "WDAY",
+   "name": "Workday, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-17",
+   "last_seen": "2026-09-17"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-01-03",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "AKAM",
+   "name": "Akamai Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-09-25",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "SEDG",
+   "name": "SolarEdge Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "HPQ",
+   "name": "HP Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "KEYS",
+   "name": "Keysight Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "NTAP",
+   "name": "NetApp, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "NOK",
+   "name": "Nokia Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "FR",
+   "name": "Valeo",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "ZBRA",
+   "name": "Zebra Technologies Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "ERIC",
+   "name": "Telefonaktiebolaget LM Ericsson",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-02-24",
+   "last_seen": "2026-02-24"
+  },
+  {
+   "ticker": "SYM",
+   "name": "Symbotic Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-30",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "VBR",
+   "name": "Vanguard Small-Cap Value ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  }
+ ]
+}

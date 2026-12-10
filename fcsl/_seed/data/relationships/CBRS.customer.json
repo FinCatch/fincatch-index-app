@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 25,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "ARKK",
+   "name": "ARK Innovation ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "ARKW",
+   "name": "ARK Next Generation Internet ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "NBIS",
+   "name": "Nebius Group N.V.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  }
+ ]
+}

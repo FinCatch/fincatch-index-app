@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "OXY",
+   "name": "Occidental Petroleum Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "ET",
+   "name": "Energy Transfer LP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  }
+ ]
+}

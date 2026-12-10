@@ -1,0 +1,89 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "BHP",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "GENM",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-09-16"
+  },
+  {
+   "ticker": "NEM",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "VALE",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "ARMN",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "GLEN",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "HMMC.V",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-19",
+   "last_seen": "2026-09-19"
+  },
+  {
+   "ticker": "HGO",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-19",
+   "last_seen": "2026-01-19"
+  },
+  {
+   "ticker": "HBM",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "IVN",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "LUCMF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-21",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "RIO",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-19",
+   "last_seen": "2026-09-19"
+  }
+ ]
+}

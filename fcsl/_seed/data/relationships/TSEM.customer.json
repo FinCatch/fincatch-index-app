@@ -1,0 +1,109 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "LWLG",
+   "name": "Lightwave Logic, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "SMTC",
+   "name": "Semtech Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-10-13",
+   "last_seen": "2026-10-16"
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-05-13"
+  },
+  {
+   "ticker": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "ALGM",
+   "name": "Allegro MicroSystems, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "MTSI",
+   "name": "MACOM Technology Solutions Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "ALMU",
+   "name": "Aeluma, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-09-16"
+  },
+  {
+   "ticker": "AAOI",
+   "name": "Applied Optoelectronics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-04-26"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-04-26"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-17",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "XNDU",
+   "name": "XNDU",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-19"
+  }
+ ]
+}

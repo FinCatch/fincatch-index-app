@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SPLK",
+   "name": "Splunk Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SCHD",
+   "name": "Schwab U.S. Dividend Equity ETF",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-08-16"
+  },
+  {
+   "ticker": "NSP",
+   "name": "Insperity, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-08-01"
+  },
+  {
+   "ticker": "RNG",
+   "name": "RingCentral, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "IRTC",
+   "name": "iRhythm Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  }
+ ]
+}

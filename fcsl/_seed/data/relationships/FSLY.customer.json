@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-12-02",
+ "rows": [
+  {
+   "ticker": "CMCSA",
+   "name": "Comcast Corporation",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-12-03"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "RDDT",
+   "name": "Reddit, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "UMG",
+   "name": "Universal Music Group N.V.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  }
+ ]
+}

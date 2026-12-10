@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "ETN",
+   "name": "Eaton Corporation plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "7936",
+   "name": "ASICS Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "GPC",
+   "name": "Genuine Parts Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-04-28"
+  }
+ ]
+}

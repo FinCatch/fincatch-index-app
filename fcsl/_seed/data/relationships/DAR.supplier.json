@@ -1,0 +1,19 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "JPM",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "TFC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  }
+ ]
+}

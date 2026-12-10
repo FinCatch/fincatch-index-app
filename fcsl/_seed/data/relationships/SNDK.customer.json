@@ -1,0 +1,157 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 28,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-01-11",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "DRAM",
+   "name": "Roundhill Memory ETF",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "WDC",
+   "name": "Western Digital Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-09",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-28",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "P",
+   "name": "Everpure",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "NBIS",
+   "name": "Nebius Group N.V.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-13",
+   "last_seen": "2026-06-13"
+  },
+  {
+   "ticker": "8299",
+   "name": "Phison Electronics Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "SCHA",
+   "name": "Schwab U.S. Small-Cap ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-11",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  }
+ ]
+}

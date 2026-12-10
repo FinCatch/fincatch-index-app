@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "IQE",
+   "name": "IQE PLC",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "STM",
+   "name": "STMicroelectronics N.V.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "TSEM",
+   "name": "Tower Semiconductor",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "AXTI",
+   "name": "AXT, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-01-15"
+  },
+  {
+   "ticker": "WOLF",
+   "name": "Wolfspeed, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  }
+ ]
+}

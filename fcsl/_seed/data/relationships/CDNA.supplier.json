@@ -1,0 +1,77 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "QGEN",
+   "name": "Qiagen N.V.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "TMO",
+   "name": "Thermo Fisher Scientific Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "AVTR",
+   "name": "Avantor, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "BDX",
+   "name": "Becton, Dickinson and Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "BIO",
+   "name": "Bio-Rad Laboratories, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "ILMN",
+   "name": "Illumina, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "AVNS",
+   "name": "Avanos Medical, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "IDT",
+   "name": "IDT Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "NTRA",
+   "name": "Natera, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  }
+ ]
+}

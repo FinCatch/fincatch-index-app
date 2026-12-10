@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-18",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-18",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-23"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  }
+ ]
+}

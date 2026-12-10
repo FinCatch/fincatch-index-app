@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "JEPI",
+   "name": "JPMorgan Equity Premium Income ETF",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-09-11"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "JPM",
+   "name": "JPMorgan Chase & Co.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "ERIC",
+   "name": "Telefonaktiebolaget LM Ericsson",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "IHG",
+   "name": "InterContinental Hotels Group",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "AB",
+   "name": "AllianceBernstein Holding L.P.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-23",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "FFN",
+   "name": "FFN",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-20"
+  },
+  {
+   "ticker": "NAF",
+   "name": "North American Financial 15 Split Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "MAC",
+   "name": "The Macerich Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "UFN",
+   "name": "US Financial 15 Split Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "ATI",
+   "name": "ATI Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "TSLL",
+   "name": "AXS 2X TSLA Bull Daily ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "LUMI",
+   "name": "Bank Leumi",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "BIRK",
+   "name": "Birkenstock Holding plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "CAH",
+   "name": "Cardinal Health, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "CLARI.PA",
+   "name": "Clariane",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "CCUR",
+   "name": "Concurrent Technologies Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "GLW",
+   "name": "Corning Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-15",
+   "last_seen": "2026-09-15"
+  },
+  {
+   "ticker": "CRSR",
+   "name": "Corsair Gaming, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-19",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "CTRA",
+   "name": "Coterra Energy Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "CRDO",
+   "name": "Credo Technology Group Holding Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "DVN",
+   "name": "Devon Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "D",
+   "name": "Dominion Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "DBX",
+   "name": "Dropbox, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "ECL",
+   "name": "Ecolab Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "LLY",
+   "name": "Eli Lilly and Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "ETL",
+   "name": "Eutelsat Communications",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "EVRG",
+   "name": "Evergy, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "FOXA",
+   "name": "Fox Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "GLOV",
+   "name": "Goldman Sachs ActiveBeta World Low Vol Plus Equity ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-17",
+   "last_seen": "2026-04-17"
+  },
+  {
+   "ticker": "GPIX",
+   "name": "Goldman Sachs S&P 500 Premium Income ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "GFF",
+   "name": "Griffon Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "HUM",
+   "name": "Humana Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "IREN",
+   "name": "IREN Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "KBWB",
+   "name": "Invesco KBW Bank ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "MLM",
+   "name": "Martin Marietta Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "NHP",
+   "name": "National Healthcare Properties, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "NEE",
+   "name": "NextEra Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "NTRS",
+   "name": "Northern Trust Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "ORKA",
+   "name": "Oruka Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-10",
+   "last_seen": "2026-08-10"
+  },
+  {
+   "ticker": "ISPY",
+   "name": "ProShares S&P 500 High Income ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "HOOD",
+   "name": "Robinhood Markets, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-14",
+   "last_seen": "2026-06-14"
+  },
+  {
+   "ticker": "RKLB",
+   "name": "Rocket Lab USA, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "SCTX",
+   "name": "SCTX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "SOLS",
+   "name": "SOLS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  }
+ ]
+}

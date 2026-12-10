@@ -1,0 +1,13 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CSX",
+   "name": "CSX Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "IWO",
+   "name": "iShares Russell 2000 Growth ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "IWM",
+   "name": "iShares Russell 2000 ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-05-11"
+  }
+ ]
+}

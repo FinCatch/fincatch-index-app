@@ -1,0 +1,165 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SNX",
+   "name": "TD SYNNEX Corporation",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "ARW",
+   "name": "Arrow Electronics, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "CLMB",
+   "name": "Climb Global Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "LUMN",
+   "name": "Lumen Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "INGM",
+   "name": "Ingram Micro Holding Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "CHKP",
+   "name": "Check Point Software Technologies Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "FFIV",
+   "name": "F5, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "CIBR",
+   "name": "First Trust Nasdaq Cybersecurity ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "MPWR",
+   "name": "Monolithic Power Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-11",
+   "last_seen": "2026-01-11"
+  },
+  {
+   "ticker": "NTSK",
+   "name": "Netskope Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "ROK",
+   "name": "Rockwell Automation, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-07",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "SOPH",
+   "name": "Sophos Group plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "ULTY",
+   "name": "YieldMax Ultra Option Income Strategy ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "ZS",
+   "name": "Zscaler, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  }
+ ]
+}

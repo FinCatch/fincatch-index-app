@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AR",
+   "name": "Antero Resources Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "CM",
+   "name": "Canadian Imperial Bank of Commerce",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  }
+ ]
+}

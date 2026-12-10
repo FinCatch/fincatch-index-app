@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "SYM",
+   "name": "Symbotic Inc.",
+   "kind": "public",
+   "relationship_count": 73,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-11-30"
+  },
+  {
+   "ticker": "PLUG",
+   "name": "Plug Power Inc.",
+   "kind": "public",
+   "relationship_count": 63,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "CEG",
+   "name": "Constellation Energy Corporation",
+   "kind": "public",
+   "relationship_count": 31,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "MAMA",
+   "name": "Mama's Creations, Inc.",
+   "kind": "public",
+   "relationship_count": 31,
+   "first_seen": "2026-04-14",
+   "last_seen": "2026-09-12"
+  },
+  {
+   "ticker": "CRI",
+   "name": "Carter's, Inc.",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "ELF",
+   "name": "e.l.f. Beauty, Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-12-02"
+  },
+  {
+   "ticker": "EDBL",
+   "name": "Edible Garden AG Incorporated",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "ticker": "O",
+   "name": "Realty Income Corporation",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-01-17",
+   "last_seen": "2026-09-05"
+  },
+  {
+   "ticker": "GIS",
+   "name": "General Mills, Inc.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-11-30"
+  },
+  {
+   "ticker": "IBTA",
+   "name": "Ibotta, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-01-21",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "PG",
+   "name": "The Procter & Gamble Company",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-01-18",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "BBW",
+   "name": "Build-A-Bear Workshop, Inc.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "HELE",
+   "name": "Helen of Troy Limited",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "CLX",
+   "name": "The Clorox Company",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-02-03",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "AVY",
+   "name": "Avery Dennison Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "LCUT",
+   "name": "Lifetime Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "SJM",
+   "name": "The J. M. Smucker Company",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "DELG",
+   "name": "DELG",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-12-01"
+  },
+  {
+   "ticker": "PEP",
+   "name": "PepsiCo, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "PACK",
+   "name": "Ranpak Holdings Corp.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "KHC",
+   "name": "The Kraft Heinz Company",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "ADT",
+   "name": "ADT Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-09-15",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "ADC",
+   "name": "Agree Realty Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "INKW",
+   "name": "Greene Concepts, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "KMB",
+   "name": "Kimberly-Clark Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-10-04"
+  },
+  {
+   "ticker": "MUSA",
+   "name": "Murphy USA Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "COCO",
+   "name": "The Vita Coco Company, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "VUS",
+   "name": "VusionGroup",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-13",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "BRC",
+   "name": "Brady Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "BUDA",
+   "name": "Buda Juice, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-05-13"
+  },
+  {
+   "ticker": "CAG",
+   "name": "Conagra Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "8069.TW",
+   "name": "E Ink Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "HFG.L",
+   "name": "Hilton Food Group",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "DNUT",
+   "name": "Krispy Kreme, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "OOMA",
+   "name": "Ooma, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "PZZA",
+   "name": "Papa John's International, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "SPSC",
+   "name": "SPS Commerce, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "SOUN",
+   "name": "SoundHound AI, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-09",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "TOY",
+   "name": "Spin Master Corp.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-01",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "TDOC",
+   "name": "Teladoc Health, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "HSY",
+   "name": "The Hershey Company",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "MZTI",
+   "name": "The Marzetti Company",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "A278470",
+   "name": "APR Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "PINE",
+   "name": "Alpine Income Property Trust, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "BRCC",
+   "name": "BRC Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  },
+  {
+   "ticker": "CHD",
+   "name": "Church & Dwight Co., Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "DASH",
+   "name": "DoorDash, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-20",
+   "last_seen": "2026-12-04"
+  },
+  {
+   "ticker": "FDX",
+   "name": "FedEx Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "GDOT",
+   "name": "Green Dot Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-07-10"
+  }
+ ]
+}

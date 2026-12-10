@@ -1,0 +1,15 @@
+{
+ "month": "2026-07",
+ "template": "event_screen",
+ "pulled_at": "2026-11-20T06:22:58.277491+00:00",
+ "min_events": 25,
+ "limit": 200,
+ "windows": [
+  [
+   "2026-07-16",
+   "2026-07-31"
+  ]
+ ],
+ "note": "full-month query failed (HTTP 400 invalid_query: AVG(SlottedCachedRelationshipProperty(1,true,130,1)) can only handle numerical values, duration, or null, but received: String); half-month fallback",
+ "rows": 192
+}

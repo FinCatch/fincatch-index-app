@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CNK",
+   "name": "Cinemark Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-10-15"
+  },
+  {
+   "ticker": "DIS",
+   "name": "The Walt Disney Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "AMC",
+   "name": "AMC Entertainment Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "NFLX",
+   "name": "Netflix, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-20",
+   "last_seen": "2026-10-20"
+  },
+  {
+   "ticker": "WBD",
+   "name": "Warner Bros. Discovery, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-05",
+   "last_seen": "2026-10-05"
+  }
+ ]
+}

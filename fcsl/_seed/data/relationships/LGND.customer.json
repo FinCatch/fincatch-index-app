@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "VKTX",
+   "name": "Viking Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "TVTX",
+   "name": "Travere Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  }
+ ]
+}

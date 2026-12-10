@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "ATI",
+   "name": "ATI Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "ALSN",
+   "name": "Allison Transmission Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "CDRE",
+   "name": "Cadre Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "ESLT",
+   "name": "Elbit Systems Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-26",
+   "last_seen": "2026-01-26"
+  },
+  {
+   "ticker": "HXL",
+   "name": "Hexcel Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "HII",
+   "name": "Huntington Ingalls Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "LHX",
+   "name": "L3Harris Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-01-15"
+  },
+  {
+   "ticker": "MOG.A",
+   "name": "Moog Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-25",
+   "last_seen": "2026-04-25"
+  }
+ ]
+}

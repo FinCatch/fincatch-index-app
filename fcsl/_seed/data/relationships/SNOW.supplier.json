@@ -1,0 +1,117 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 54,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "NBIS",
+   "name": "Nebius Group N.V.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "OKTA",
+   "name": "Okta, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SAIL",
+   "name": "SailPoint, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "ZIP",
+   "name": "Zip Co Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "AYX",
+   "name": "Alteryx, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-10",
+   "last_seen": "2026-08-10"
+  },
+  {
+   "ticker": "CTSH",
+   "name": "Cognizant Technology Solutions Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "FRO",
+   "name": "Frontline plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-17",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "ICS",
+   "name": "Integrated Cyber Solutions Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "SIE",
+   "name": "Sienna Resources Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  }
+ ]
+}

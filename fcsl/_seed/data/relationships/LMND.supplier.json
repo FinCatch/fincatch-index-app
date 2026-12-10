@@ -1,0 +1,13 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-21",
+   "last_seen": "2026-10-08"
+  }
+ ]
+}

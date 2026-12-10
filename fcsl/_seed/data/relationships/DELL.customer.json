@@ -1,0 +1,293 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "IREN",
+   "name": "IREN Limited",
+   "kind": "public",
+   "relationship_count": 32,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-09-05"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 30,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "BRUN",
+   "name": "Boost Run Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "HON",
+   "name": "Honeywell International Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "TDC",
+   "name": "Teradata Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "TTE",
+   "name": "TotalEnergies SE",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-10-13"
+  },
+  {
+   "ticker": "ALP",
+   "name": "Alpha Compute Corp.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-09-11"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "NTNX",
+   "name": "Nutanix, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-09-12"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "BTDR",
+   "name": "Bitdeer Technologies Group",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-09-12"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "DXC",
+   "name": "DXC Technology Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "ELISA.H.DX",
+   "name": "Elisa Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-21",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "DFNS",
+   "name": "T3 Defense Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "QMOM",
+   "name": "Alpha Architect U.S. Quantitative Momentum ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "DLR",
+   "name": "Digital Realty Trust, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-02",
+   "last_seen": "2026-10-02"
+  },
+  {
+   "ticker": "DLB",
+   "name": "Dolby Laboratories, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "EQIX",
+   "name": "Equinix, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "KD",
+   "name": "Kyndryl Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "LOW",
+   "name": "Lowe's Companies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-08",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "9613",
+   "name": "NTT Data",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-07",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "NOK",
+   "name": "Nokia Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-08",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "CNXN",
+   "name": "PC Connection, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "SNDK",
+   "name": "Sandisk Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-08",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "TSE:6460",
+   "name": "Sega Sammy Holdings",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "NOW",
+   "name": "ServiceNow, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "SHAZ",
+   "name": "SharonAI Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "PLUS",
+   "name": "ePlus inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  }
+ ]
+}

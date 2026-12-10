@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BNKR",
+   "name": "Bunker Hill Mining Corp.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "TII",
+   "name": "Titan Mining Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "HDRSF",
+   "name": "Highland Copper Company Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "TRAC",
+   "name": "OriginTrail",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  }
+ ]
+}

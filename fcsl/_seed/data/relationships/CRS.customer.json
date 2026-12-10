@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BA",
+   "name": "The Boeing Company",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "AIR",
+   "name": "AAR Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-02",
+   "last_seen": "2026-08-02"
+  }
+ ]
+}

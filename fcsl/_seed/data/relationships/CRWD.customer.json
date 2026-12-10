@@ -1,0 +1,141 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CTSH",
+   "name": "Cognizant Technology Solutions Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "DT",
+   "name": "Dynatrace, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "SAN",
+   "name": "Banco Santander, S.A.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "BSX",
+   "name": "Boston Scientific Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "CAPMF",
+   "name": "Capgemini",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "CBRS",
+   "name": "Cerebrus",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "DAL",
+   "name": "Delta Air Lines, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  },
+  {
+   "ticker": "DDR",
+   "name": "Dicker Data",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "P",
+   "name": "Everpure",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "CIBR",
+   "name": "First Trust Nasdaq Cybersecurity ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "OKTA",
+   "name": "Okta, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "SDGR",
+   "name": "Schr\u00f6dinger, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-02",
+   "last_seen": "2026-03-02"
+  },
+  {
+   "ticker": "CLOD",
+   "name": "Themes Cloud Computing ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "WIT",
+   "name": "Wipro",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  }
+ ]
+}

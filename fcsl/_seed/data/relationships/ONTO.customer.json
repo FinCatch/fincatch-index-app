@@ -1,0 +1,85 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-11-01"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-10-02"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-30",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "6502",
+   "name": "Toshiba Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-07-03"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-02",
+   "last_seen": "2026-10-02"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-25",
+   "last_seen": "2026-03-25"
+  },
+  {
+   "ticker": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-25",
+   "last_seen": "2026-03-25"
+  },
+  {
+   "ticker": "SOXX",
+   "name": "iShares Semiconductor ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  }
+ ]
+}

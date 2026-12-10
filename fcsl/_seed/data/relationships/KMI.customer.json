@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AEP",
+   "name": "American Electric Power Company, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "LNG",
+   "name": "Cheniere Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "DVN",
+   "name": "Devon Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "MLPX",
+   "name": "Global X MLP & Energy Infrastructure ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "KYN",
+   "name": "Kayne Anderson Energy Infrastructure Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "VG",
+   "name": "Venture Global, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "WES",
+   "name": "Western Midstream Partners, LP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  }
+ ]
+}

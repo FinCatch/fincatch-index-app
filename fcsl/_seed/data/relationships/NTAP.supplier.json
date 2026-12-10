@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "JBL",
+   "name": "Jabil Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "SMCI",
+   "name": "Super Micro Computer, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-29",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "GXO",
+   "name": "GXO Logistics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "WDAY",
+   "name": "Workday, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  }
+ ]
+}

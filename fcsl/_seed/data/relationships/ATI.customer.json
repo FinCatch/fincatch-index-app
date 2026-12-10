@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BA",
+   "name": "The Boeing Company",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "BWXT",
+   "name": "BWX Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "AIR",
+   "name": "AAR Corp.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "CCJ",
+   "name": "Cameco Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-05-02"
+  },
+  {
+   "ticker": "GD",
+   "name": "General Dynamics Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "KMT",
+   "name": "Kennametal Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "IVOG",
+   "name": "Vanguard S&P Mid-Cap 400 Growth ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "TNDM",
+   "name": "Tandem Diabetes Care, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-10-01"
+  },
+  {
+   "ticker": "PODD",
+   "name": "Insulet Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "BBNX",
+   "name": "Beta Bionics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-29",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "VST",
+   "name": "Vistra Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  }
+ ]
+}

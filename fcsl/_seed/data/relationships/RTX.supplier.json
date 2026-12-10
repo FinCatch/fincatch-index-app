@@ -1,0 +1,237 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "CVU",
+   "name": "CPI Aerostructures Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-12-01"
+  },
+  {
+   "ticker": "DCO",
+   "name": "Ducommun Incorporated",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-02",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "WWD",
+   "name": "Woodward, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "GXO",
+   "name": "GXO Logistics, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "MRCY",
+   "name": "Mercury Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-18",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "TTMI",
+   "name": "TTM Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-04-29"
+  },
+  {
+   "ticker": "LHX",
+   "name": "L3Harris Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "VOYG",
+   "name": "Voyager Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "AADX",
+   "name": "Applied Aerospace & Defense, Inc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "CLS",
+   "name": "Celestica Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "DHX",
+   "name": "DHI Group Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "KN",
+   "name": "Knowles Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "KTOS",
+   "name": "Kratos Defense & Security Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "MPTI",
+   "name": "M-Tron Industries Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-19",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "MRE",
+   "name": "Martinrea International Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "NOC",
+   "name": "Northrop Grumman Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "PRLB",
+   "name": "Protolabs",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "RBC",
+   "name": "RBC Bearings Incorporated",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "RAL",
+   "name": "Ralliant Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-04-24"
+  },
+  {
+   "ticker": "SNPS",
+   "name": "Synopsys, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "4210",
+   "name": "Abunayyan Holding Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "AIN",
+   "name": "Albany International Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "BRN",
+   "name": "Brainchip Holdings Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-11",
+   "last_seen": "2026-09-11"
+  },
+  {
+   "ticker": "HWM",
+   "name": "Howmet Aerospace Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-19",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "ALOY",
+   "name": "REalloys Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-19",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "RKLB",
+   "name": "Rocket Lab USA, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "BA",
+   "name": "The Boeing Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "LASR",
+   "name": "nLIGHT, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-04-26"
+  }
+ ]
+}

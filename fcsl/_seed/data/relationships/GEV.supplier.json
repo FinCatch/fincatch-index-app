@@ -1,0 +1,109 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "ACA",
+   "name": "Arcosa, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-22"
+  },
+  {
+   "ticker": "BWXT",
+   "name": "BWX Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "ALVIR",
+   "name": "ALVIR",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "AIRJ",
+   "name": "AirJoule Technologies Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "AZAD",
+   "name": "Azad Engineering Ltd",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "BWEN",
+   "name": "Broadwind, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "HWM",
+   "name": "Howmet Aerospace Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "CVX",
+   "name": "Chevron Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "PLXS",
+   "name": "Plexus Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "TEP",
+   "name": "Teleperformance",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "UBS",
+   "name": "UBS Group AG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "WWD",
+   "name": "Woodward, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "WDAY",
+   "name": "Workday, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  }
+ ]
+}

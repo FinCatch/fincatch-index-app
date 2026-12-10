@@ -1,0 +1,68 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "MYN",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "DB",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "WFC",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "RBC",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "BAC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "MS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "RDW",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "GS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "TD",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  }
+ ]
+}

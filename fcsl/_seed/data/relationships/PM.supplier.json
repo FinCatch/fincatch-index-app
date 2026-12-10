@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MO",
+   "name": "Altria Group, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-24",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "SWMA",
+   "name": "Swedish Match",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "033780",
+   "name": "KT&G Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "2768",
+   "name": "Sojitz Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "UVV",
+   "name": "Universal Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  }
+ ]
+}

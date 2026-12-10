@@ -1,0 +1,197 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "PARA",
+   "name": "Paramount Global",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "BAND",
+   "name": "Bandwidth Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "TWLO",
+   "name": "Twilio Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "BNZI",
+   "name": "Banzai International, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-11",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "INFA",
+   "name": "Informatica Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "DOCU",
+   "name": "DocuSign, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-10-24"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "DBX",
+   "name": "Dropbox, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-30",
+   "last_seen": "2026-05-30"
+  },
+  {
+   "ticker": "HST",
+   "name": "Host Hotels & Resorts, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "NTGR",
+   "name": "NETGEAR, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "PSON",
+   "name": "Pearson plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "SMTC",
+   "name": "Semtech Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "WORK",
+   "name": "Slack Technologies",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "SNAP",
+   "name": "Snap Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "SPT",
+   "name": "Sprout Social, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "TTEC",
+   "name": "TTEC Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "VG",
+   "name": "Venture Global, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-01-14"
+  },
+  {
+   "ticker": "ZM",
+   "name": "Zoom Video Communications, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "ZI",
+   "name": "ZoomInfo Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-05-11"
+  },
+  {
+   "ticker": "IVW",
+   "name": "iShares Expanded Tech-Software ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  }
+ ]
+}

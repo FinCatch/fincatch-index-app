@@ -1,0 +1,285 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-10-10"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-08-21"
+  },
+  {
+   "ticker": "HALO",
+   "name": "Halozyme Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "MGTX",
+   "name": "MeiraGTx Holdings plc",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "INCY",
+   "name": "Incyte Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "IVBIY",
+   "name": "Innovent Biologics",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "4519",
+   "name": "Chugai Pharmaceutical Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "ARE",
+   "name": "Alexandria Real Estate Equities, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "CAH",
+   "name": "Cardinal Health, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "COR",
+   "name": "Cencora, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "HCM",
+   "name": "HUTCHMED (China) Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "MCK",
+   "name": "McKesson Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "TWST",
+   "name": "Twist Bioscience Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-17",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "ALZCUR",
+   "name": "AlzeCure Pharma AB",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "CNTA",
+   "name": "Centessa Pharmaceuticals plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-20"
+  },
+  {
+   "ticker": "EZRA",
+   "name": "EZRA",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "VERV",
+   "name": "Verve Therapeutics",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "2359.HK",
+   "name": "WuXi AppTec",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "FDMT",
+   "name": "4D Molecular Therapeutics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-06-22"
+  },
+  {
+   "ticker": "ATAI",
+   "name": "ATAI Life Sciences N.V.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "02256",
+   "name": "Abbisko Therapeutics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "ADYEN",
+   "name": "Adyen",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "BIOA B",
+   "name": "BIOA B",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-06-22"
+  },
+  {
+   "ticker": "BIOA-B",
+   "name": "BioArctic AB",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "128940.KS",
+   "name": "Hanmi Pharmaceutical",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "3696.HK",
+   "name": "InSilico Medicine Cayman TopCo Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "NVO",
+   "name": "Novo Nordisk A/S",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-14",
+   "last_seen": "2026-06-14"
+  },
+  {
+   "ticker": "STT",
+   "name": "State Street Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "TEM",
+   "name": "Tempus AI, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-11",
+   "last_seen": "2026-01-11"
+  },
+  {
+   "ticker": "GS",
+   "name": "The Goldman Sachs Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "WW",
+   "name": "WW International, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "WST",
+   "name": "West Pharmaceutical Services, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-04-23"
+  },
+  {
+   "ticker": "ZEAL",
+   "name": "Zealand Pharma A/S",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  }
+ ]
+}

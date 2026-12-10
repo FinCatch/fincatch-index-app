@@ -1,0 +1,373 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "ASML",
+   "name": "ASML Holding N.V.",
+   "kind": "public",
+   "relationship_count": 78,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research Corporation",
+   "kind": "public",
+   "relationship_count": 50,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 48,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-12-02"
+  },
+  {
+   "ticker": "6488",
+   "name": "GlobalWafers Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "KLAC",
+   "name": "KLA Corporation",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-05-03",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "SIMO",
+   "name": "Silicon Motion Technology Corporation",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-09-07"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-01-18",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "IDA",
+   "name": "IDACORP, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-11-28"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "NLST",
+   "name": "Netlist",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-10-07",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "RMBS",
+   "name": "Rambus Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-19",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "TER",
+   "name": "Teradyne, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-07-03"
+  },
+  {
+   "ticker": "PLAB",
+   "name": "Photronics, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "STRL",
+   "name": "Sterling Infrastructure, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "UCTT",
+   "name": "Ultra Clean Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "ACLS",
+   "name": "Axcelis Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "FORM",
+   "name": "FormFactor, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "NTNX",
+   "name": "Nutanix, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "TOELY",
+   "name": "Tokyo Electron Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "8299",
+   "name": "Phison Electronics Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "SKHY",
+   "name": "SKHY",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-11",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "AEHR",
+   "name": "Aehr Test Systems",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "AIQUY",
+   "name": "Air Liquide",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "AMKR",
+   "name": "Amkor Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "BRKR",
+   "name": "Bruker Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-06-07"
+  },
+  {
+   "ticker": "CAMT",
+   "name": "Camtek Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-01-14"
+  },
+  {
+   "ticker": "MUU",
+   "name": "Direxion Daily MU Bull 2X Shares",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "MULL",
+   "name": "GraniteShares 2x Long MU Daily ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "KLIC",
+   "name": "Kulicke & Soffa",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "NVMI",
+   "name": "Nova Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "5346",
+   "name": "Powerchip Semiconductor Manufacturing Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-17",
+   "last_seen": "2026-01-17"
+  },
+  {
+   "ticker": "QCOM",
+   "name": "QUALCOMM Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "7735",
+   "name": "SCREEN Holdings Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-24",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "SSNLF",
+   "name": "SSNLF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-11",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "SMCI",
+   "name": "Super Micro Computer, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "SMH",
+   "name": "VanEck Semiconductor ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "VECO",
+   "name": "Veeco Instruments Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  }
+ ]
+}

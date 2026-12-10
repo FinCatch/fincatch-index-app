@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "006540",
+   "name": "Daol Investment & Securities",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "HSBC",
+   "name": "HSBC Holdings plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  }
+ ]
+}

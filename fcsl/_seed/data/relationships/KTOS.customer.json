@@ -1,0 +1,77 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BA",
+   "name": "The Boeing Company",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "NOC",
+   "name": "Northrop Grumman Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "I",
+   "name": "Intelsat S.A.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "ESLT",
+   "name": "Elbit Systems Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "LDOS",
+   "name": "Leidos Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "RFL",
+   "name": "Rafael Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  }
+ ]
+}

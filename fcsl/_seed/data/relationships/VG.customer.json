@@ -1,0 +1,133 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "COP",
+   "name": "ConocoPhillips",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-10-01",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "TTE",
+   "name": "TotalEnergies SE",
+   "kind": "public",
+   "relationship_count": 18,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "SHEL",
+   "name": "Shell plc",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "PSKOF",
+   "name": "Orlen SA",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "REP",
+   "name": "Repsol S.A.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "0386",
+   "name": "Sinopec Corp.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "BP",
+   "name": "BP p.l.c.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-10-06"
+  },
+  {
+   "ticker": "CVX",
+   "name": "Chevron Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "GALP",
+   "name": "Galp Energia, SGPS, S.A.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "CEO",
+   "name": "CNOOC Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "8031",
+   "name": "Mitsui & Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-02",
+   "last_seen": "2026-01-02"
+  },
+  {
+   "ticker": "NTGY",
+   "name": "Naturgy Energy Group, S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-02",
+   "last_seen": "2026-01-02"
+  },
+  {
+   "ticker": "PTR",
+   "name": "PetroChina",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-06"
+  },
+  {
+   "ticker": "0857",
+   "name": "PetroChina Company Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-06"
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-01-14"
+  }
+ ]
+}

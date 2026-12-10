@@ -1,0 +1,389 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "LUV",
+   "name": "Southwest Airlines Co.",
+   "kind": "public",
+   "relationship_count": 78,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "ALK",
+   "name": "Alaska Air Group, Inc.",
+   "kind": "public",
+   "relationship_count": 75,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "UAL",
+   "name": "United Airlines Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 68,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "RYAAY",
+   "name": "Ryanair Holdings PLC",
+   "kind": "public",
+   "relationship_count": 41,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "AAL",
+   "name": "American Airlines Group Inc.",
+   "kind": "public",
+   "relationship_count": 40,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "ALGT",
+   "name": "Allegiant Travel Company",
+   "kind": "public",
+   "relationship_count": 28,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "CPA",
+   "name": "Copa Holdings, S.A.",
+   "kind": "public",
+   "relationship_count": 26,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "AER",
+   "name": "AerCap Holdings N.V.",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "THYAO",
+   "name": "Turkish Airlines",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-09-15",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "LHA",
+   "name": "Deutsche Lufthansa AG",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "DAL",
+   "name": "Delta Air Lines, Inc.",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin Corporation",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "FDX",
+   "name": "FedEx Corporation",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "AC",
+   "name": "Air Canada",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-02",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "AERO",
+   "name": "AERO",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "UPS",
+   "name": "United Parcel Service, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "CEA",
+   "name": "China Eastern Airlines Corporation Limited",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "1055",
+   "name": "China Southern Airlines Company Limited",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-28",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "C6L",
+   "name": "Singapore Airlines",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-19"
+  },
+  {
+   "ticker": "SES",
+   "name": "SES S.A.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-09-20",
+   "last_seen": "2026-10-09"
+  },
+  {
+   "ticker": "AL",
+   "name": "Air Lease Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-08-10"
+  },
+  {
+   "ticker": "AEROMEX",
+   "name": "Grupo Aerom\u00e9xico, S.A.B. de C.V.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "HA",
+   "name": "Hawaiian Airlines",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "TUI1",
+   "name": "TUI AG",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-11-08"
+  },
+  {
+   "ticker": "ITA",
+   "name": "iShares US Aerospace & Defense ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "ACDVF",
+   "name": "Air Canada",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-05-01"
+  },
+  {
+   "ticker": "DLAKY",
+   "name": "DLAKY",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "ENBD",
+   "name": "Emirates NBD Bank PJSC",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "BABWF",
+   "name": "International Consolidated Airlines Group SA",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-10-11"
+  },
+  {
+   "ticker": "PPA",
+   "name": "Invesco Aerospace & Defense ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "AIR",
+   "name": "AAR Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "0753",
+   "name": "Air China Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "AF",
+   "name": "Air France-KLM",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "ACHR",
+   "name": "Archer Aviation Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-19",
+   "last_seen": "2026-09-19"
+  },
+  {
+   "ticker": "BAESY",
+   "name": "BAE Systems",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "CJT",
+   "name": "Cargojet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-20",
+   "last_seen": "2026-08-20"
+  },
+  {
+   "ticker": "0293",
+   "name": "Cathay Pacific Airways Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-15",
+   "last_seen": "2026-10-15"
+  },
+  {
+   "ticker": "2610",
+   "name": "China Airlines Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-21",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "DHL",
+   "name": "Deutsche Post DHL Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  },
+  {
+   "ticker": "2618",
+   "name": "JD Logistics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-01-05"
+  },
+  {
+   "ticker": "003490",
+   "name": "Korean Air Lines Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-23",
+   "last_seen": "2026-01-23"
+  },
+  {
+   "ticker": "LTM",
+   "name": "LATAM Airlines Group S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-05-11"
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "SAP",
+   "name": "SAP SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "VJC",
+   "name": "Vietjet Air",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-01-13"
+  },
+  {
+   "ticker": "WWD",
+   "name": "Woodward, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "IWV",
+   "name": "iShares Russell 3000 ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  }
+ ]
+}

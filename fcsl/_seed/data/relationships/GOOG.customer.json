@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 90,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 32,
+   "first_seen": "2026-01-03",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "BX",
+   "name": "Blackstone Inc.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "CME",
+   "name": "CME Group Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "RBLX",
+   "name": "Roblox Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "ETSY",
+   "name": "Etsy, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-18",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "MCD",
+   "name": "McDonald's Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-09-23"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "TLS",
+   "name": "Telstra Group Limited",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "VZ",
+   "name": "Verizon Communications Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "EA",
+   "name": "Electronic Arts Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "DNA",
+   "name": "Ginkgo Bioworks Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "HSBC",
+   "name": "HSBC Holdings plc",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "PL",
+   "name": "Planet Labs PBC",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "RDDT",
+   "name": "Reddit, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "IYW",
+   "name": "iShares U.S. Technology ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "005930.KS",
+   "name": "005930.KS",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "ADT",
+   "name": "ADT Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "AAL",
+   "name": "American Airlines Group Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "TEAM",
+   "name": "Atlassian Corporation Plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "BRK.A",
+   "name": "BRK.A",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "BRK.B",
+   "name": "Berkshire Hathaway",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "BKNG",
+   "name": "Booking Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "CVS",
+   "name": "CVS Health Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-10-10"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "DOGZ",
+   "name": "Dogness (International) Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-15",
+   "last_seen": "2026-10-15"
+  },
+  {
+   "ticker": "DUOL",
+   "name": "Duolingo, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "EFX",
+   "name": "Equifax Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "IONQ",
+   "name": "IonQ, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "MTCH",
+   "name": "Match Group, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "MELI",
+   "name": "MercadoLibre, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-08",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "SDGR",
+   "name": "Schr\u00f6dinger, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "SHOP",
+   "name": "Shopify",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "HD",
+   "name": "The Home Depot, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-04-29"
+  },
+  {
+   "ticker": "VOO",
+   "name": "Vanguard S&P 500 ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "WW",
+   "name": "WW International, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-29",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "ZIP",
+   "name": "Zip Co Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "EGHT",
+   "name": "8x8, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  }
+ ]
+}

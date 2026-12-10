@@ -1,0 +1,40 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "CCJ",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "DXCM",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "GEV",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "MRVL",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "MU",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  }
+ ]
+}

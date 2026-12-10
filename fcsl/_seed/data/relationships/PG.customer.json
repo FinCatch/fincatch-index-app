@@ -1,0 +1,149 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "DG",
+   "name": "Dollar General Corporation",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "WMT",
+   "name": "Walmart Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "SCHD",
+   "name": "Schwab U.S. Dividend Equity ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-08-16"
+  },
+  {
+   "ticker": "TGT",
+   "name": "Target Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "VYM",
+   "name": "Vanguard High Dividend Yield ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "PCT",
+   "name": "PureCycle Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "KR",
+   "name": "The Kroger Co.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-19",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "VDC",
+   "name": "Vanguard Consumer Staples Index Fund ETF Shares",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "KNG",
+   "name": "Brompton International Cash Flow Kings ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "CVS",
+   "name": "CVS Health Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "XLP",
+   "name": "Consumer Staples Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-20",
+   "last_seen": "2026-06-20"
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "DASH",
+   "name": "DoorDash, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "FDVV",
+   "name": "Fidelity High Dividend ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "FSTA",
+   "name": "Fuller, Smith & Turner plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "NOBL",
+   "name": "ProShares S&P 500 Dividend Aristocrats ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "PCYO",
+   "name": "Pure Cycle Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "IWF",
+   "name": "iShares Russell 1000 Growth ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  }
+ ]
+}

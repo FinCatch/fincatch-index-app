@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CRUS",
+   "name": "Cirrus Logic, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "SENS",
+   "name": "Sense, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-19"
+  }
+ ]
+}

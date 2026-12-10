@@ -1,0 +1,26 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "AAPL",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "GOOG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-18",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "GOOGL",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "FNMA",
+   "name": "Fannie Mae",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "TRU",
+   "name": "TransUnion",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "EFX",
+   "name": "Equifax Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "EXPN",
+   "name": "Experian plc",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "UWM",
+   "name": "United Wholesale Mortgage, LLC",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-10-13"
+  },
+  {
+   "ticker": "BBD",
+   "name": "Banco Bradesco S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "EBS",
+   "name": "Erste Group Bank AG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-04-27"
+  },
+  {
+   "ticker": "GHLD",
+   "name": "Guild Mortgage",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "PFSI",
+   "name": "PennyMac Financial Services, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "TMUS",
+   "name": "T-Mobile US, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "UWMC",
+   "name": "UWM Holdings Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-06"
+  },
+  {
+   "ticker": "LDI",
+   "name": "loanDepot, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  }
+ ]
+}

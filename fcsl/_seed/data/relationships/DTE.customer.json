@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 29,
+   "first_seen": "2026-02-17",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "F",
+   "name": "Ford Motor Company",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-10-01",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-08-16"
+  },
+  {
+   "ticker": "2308",
+   "name": "Delta Electronics Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "STLA",
+   "name": "Stellantis",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13"
+  }
+ ]
+}

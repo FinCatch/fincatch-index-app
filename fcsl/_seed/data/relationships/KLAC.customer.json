@@ -1,0 +1,149 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-05-03",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-03",
+   "last_seen": "2026-10-15"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-03",
+   "last_seen": "2026-10-06"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "SKHY",
+   "name": "SKHY",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "SSNLF",
+   "name": "SSNLF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "005930.KS",
+   "name": "005930.KS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "ARM",
+   "name": "Aurora Minerals Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-16",
+   "last_seen": "2026-05-16"
+  },
+  {
+   "ticker": "FTXL",
+   "name": "First Trust Nasdaq Semiconductor ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "MOAT",
+   "name": "VanEck Morningstar Wide Moat ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "VFMO",
+   "name": "Vanguard U.S. Momentum Factor ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "QUAL",
+   "name": "iShares MSCI USA Quality Factor ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "SOXX",
+   "name": "iShares Semiconductor ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  }
+ ]
+}

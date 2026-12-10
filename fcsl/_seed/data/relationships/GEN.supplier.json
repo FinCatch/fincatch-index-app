@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "ML",
+   "name": "MoneyLion Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  }
+ ]
+}

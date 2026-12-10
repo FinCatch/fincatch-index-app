@@ -1,0 +1,309 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-08-25",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "NCNO",
+   "name": "nCino, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-09-08"
+  },
+  {
+   "ticker": "HOOD",
+   "name": "Robinhood Markets, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-14",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "PFLC",
+   "name": "Pacific Financial Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "PSON",
+   "name": "Pearson plc",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "SN",
+   "name": "SharkNinja, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "SIEGY",
+   "name": "Siemens AG",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-17",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "ULS",
+   "name": "UL Solutions Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "UIS",
+   "name": "Unisys Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-05-02"
+  },
+  {
+   "ticker": "WH",
+   "name": "Wyndham Hotels & Resorts, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "ADEN",
+   "name": "Adecco Group",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-15",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "CALX",
+   "name": "Calix, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "F",
+   "name": "Ford Motor Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "FULT",
+   "name": "Fulton Financial Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-23",
+   "last_seen": "2026-10-23"
+  },
+  {
+   "ticker": "PODD",
+   "name": "Insulet Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "PEP",
+   "name": "PepsiCo, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "KO",
+   "name": "The Coca-Cola Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "HD",
+   "name": "The Home Depot, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "XRO",
+   "name": "Xero Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "CVS",
+   "name": "CVS Health Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "DOCU",
+   "name": "DocuSign, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-19",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "EQT",
+   "name": "EQT Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-25",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "FDXF",
+   "name": "FDXF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "HURN",
+   "name": "Huron Consulting Group Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "INNV",
+   "name": "InnovAge Holding Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-08"
+  },
+  {
+   "ticker": "LYV",
+   "name": "Live Nation Entertainment, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-16",
+   "last_seen": "2026-09-16"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "MSPX",
+   "name": "Mister Spex SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-16",
+   "last_seen": "2026-05-16"
+  },
+  {
+   "ticker": "NICE",
+   "name": "NICE Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-23",
+   "last_seen": "2026-10-23"
+  },
+  {
+   "ticker": "TTEC",
+   "name": "TTEC Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "DIS",
+   "name": "The Walt Disney Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "WDFC",
+   "name": "WD-40 Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  }
+ ]
+}

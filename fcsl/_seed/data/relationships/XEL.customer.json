@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "CDL",
+   "name": "VictoryShares US Large Cap High Div Volatility Wtd ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-23"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-16",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "FRMI",
+   "name": "Fermi Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "PFFA",
+   "name": "Virtus InfraCap U.S. Preferred Stock ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  }
+ ]
+}

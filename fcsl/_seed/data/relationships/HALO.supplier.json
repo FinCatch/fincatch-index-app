@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "TMO",
+   "name": "Thermo Fisher Scientific Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "MRC",
+   "name": "Merck KGaA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  }
+ ]
+}

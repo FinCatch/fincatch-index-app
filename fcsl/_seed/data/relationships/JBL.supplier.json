@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-31",
+   "last_seen": "2026-03-31"
+  },
+  {
+   "ticker": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-31",
+   "last_seen": "2026-03-31"
+  },
+  {
+   "ticker": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-31",
+   "last_seen": "2026-03-31"
+  },
+  {
+   "ticker": "SIEGY",
+   "name": "Siemens AG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-31",
+   "last_seen": "2026-03-31"
+  },
+  {
+   "ticker": "UMC",
+   "name": "United Microelectronics Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  }
+ ]
+}

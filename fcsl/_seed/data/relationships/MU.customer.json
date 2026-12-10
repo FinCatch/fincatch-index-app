@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 533,
+   "first_seen": "2026-01-02",
+   "last_seen": "2026-12-01"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 169,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 126,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 122,
+   "first_seen": "2026-02-01",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 98,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 97,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 64,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "GM",
+   "name": "General Motors Company",
+   "kind": "public",
+   "relationship_count": 56,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-12-08"
+  },
+  {
+   "ticker": "F",
+   "name": "Ford Motor Company",
+   "kind": "public",
+   "relationship_count": 35,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-09-12"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 33,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 30,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-10-16"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 24,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "QCOM",
+   "name": "QUALCOMM Incorporated",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "VC",
+   "name": "Visteon Corporation",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-01-23",
+   "last_seen": "2026-09-23"
+  },
+  {
+   "ticker": "6902",
+   "name": "DENSO Corporation",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "HPQ",
+   "name": "HP Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-10-01"
+  },
+  {
+   "ticker": "012330",
+   "name": "Hyundai Mobis",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "DRAM",
+   "name": "Roundhill Memory ETF",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "SMCI",
+   "name": "Super Micro Computer, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "EXTR",
+   "name": "Extreme Networks, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "VTV",
+   "name": "Vanguard Value ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SOXX",
+   "name": "iShares Semiconductor ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "NBIS",
+   "name": "Nebius Group N.V.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-13",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "NTDOY",
+   "name": "Nintendo Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "RMBS",
+   "name": "Rambus Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "ALP",
+   "name": "Alpha Compute Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "CW",
+   "name": "Curtiss-Wright Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "P",
+   "name": "Everpure",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "FTXL",
+   "name": "First Trust Nasdaq Semiconductor ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "AIQ",
+   "name": "Global X Artificial Intelligence & Technology ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "SONO",
+   "name": "Sonos, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "VGT",
+   "name": "Vanguard Information Technology ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "XIACF",
+   "name": "Xiaomi Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "ASML",
+   "name": "ASML Holding N.V.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "ARM",
+   "name": "Aurora Minerals Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "BBY",
+   "name": "Best Buy Co., Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "BZAI",
+   "name": "Blaize Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  }
+ ]
+}

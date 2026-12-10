@@ -1,0 +1,40 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "MU",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "SNDK",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "CRWD",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "MSFT",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "NVDA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  }
+ ]
+}

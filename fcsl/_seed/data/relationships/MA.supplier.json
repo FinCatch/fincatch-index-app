@@ -1,0 +1,157 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "QBTS",
+   "name": "D-Wave Quantum Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "EZRA",
+   "name": "EZRA",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "MMYT",
+   "name": "MakeMyTrip Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "SOFI",
+   "name": "SoFi Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "9923.HK",
+   "name": "Yeahka Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-19",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "ADYEN",
+   "name": "Adyen",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "NET",
+   "name": "Cloudflare, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "COIN",
+   "name": "Coinbase Global, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "PHR",
+   "name": "Phreesia, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "RHT",
+   "name": "Red Hat",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "RZLV",
+   "name": "Rezolve AI",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-05",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "RCI.B",
+   "name": "Rogers Communications Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "SOUN",
+   "name": "SoundHound AI, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-19",
+   "last_seen": "2026-01-19"
+  },
+  {
+   "ticker": "STGW",
+   "name": "Stagwell Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "WLN",
+   "name": "Worldline SA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  }
+ ]
+}

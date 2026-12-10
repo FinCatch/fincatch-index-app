@@ -1,0 +1,389 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "FCEL",
+   "name": "FuelCell Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "HP",
+   "name": "Helmerich & Payne, Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "NE",
+   "name": "Noble Corporation Plc",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-01-26",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "FTI",
+   "name": "TechnipFMC",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "TRGP",
+   "name": "Targa Resources Corp.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-08-17",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "VK",
+   "name": "Vallourec",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-11-08"
+  },
+  {
+   "ticker": "SPM",
+   "name": "Saipem S.p.A.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "HLX",
+   "name": "Helix Energy Solutions Group, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "SLB",
+   "name": "Schlumberger Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "AKSO",
+   "name": "Aker Solutions AS",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "BKR",
+   "name": "Baker Hughes Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-25",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "EPD",
+   "name": "Enterprise Products Partners L.P.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-04-28"
+  },
+  {
+   "ticker": "NEE",
+   "name": "NextEra Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "OKE",
+   "name": "ONEOK, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "OMC",
+   "name": "Omnicom Group Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-04-28"
+  },
+  {
+   "ticker": "PKG",
+   "name": "Packaging Corporation of America",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-18",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "PUMP",
+   "name": "ProPetro Holding Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "SBMO",
+   "name": "SBM Offshore",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "RIG",
+   "name": "Transocean Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "VG",
+   "name": "Venture Global, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "WFRD",
+   "name": "Weatherford International plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "AZPN",
+   "name": "Aspen Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "PEO",
+   "name": "Bank Polska Kasa Opieki S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "BLK",
+   "name": "BlackRock, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "CF",
+   "name": "CF Industries Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "C",
+   "name": "Citigroup Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-16",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "CHR",
+   "name": "Comarch S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-19",
+   "last_seen": "2026-01-19"
+  },
+  {
+   "ticker": "ENXTBR:DECB",
+   "name": "Deceuninck NV",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-29",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "ENB",
+   "name": "Enbridge Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "EXE",
+   "name": "Expand Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "GEL",
+   "name": "Genesis Energy, L.P.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-10",
+   "last_seen": "2026-05-10"
+  },
+  {
+   "ticker": "HAL",
+   "name": "Halliburton Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "IOCL",
+   "name": "Indian Oil Corporation Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-10",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "LIN",
+   "name": "Linde plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "6269",
+   "name": "MODEC, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "NEXT",
+   "name": "NextDecade Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-01-15"
+  },
+  {
+   "ticker": "NAT",
+   "name": "Nordic American Tankers Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "NUE",
+   "name": "Nucor Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "LKOH",
+   "name": "PJSC LUKOIL",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-10",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "0857",
+   "name": "PetroChina Company Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-10",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "2222",
+   "name": "Saudi Arabian Oil Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-10",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "SWG",
+   "name": "Shearwater GeoServices",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-19",
+   "last_seen": "2026-01-19"
+  },
+  {
+   "ticker": "SUBC",
+   "name": "Subsea 7",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-05-01"
+  },
+  {
+   "ticker": "UNP",
+   "name": "Union Pacific Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-04-27"
+  },
+  {
+   "ticker": "WES",
+   "name": "Western Midstream Partners, LP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-19",
+   "last_seen": "2026-06-19"
+  }
+ ]
+}

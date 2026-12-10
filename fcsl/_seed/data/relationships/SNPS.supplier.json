@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "ANSS",
+   "name": "ANSYS, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-30",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "MRAAY",
+   "name": "MRAAY",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "2454",
+   "name": "MediaTek",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "6981",
+   "name": "Murata Manufacturing Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  }
+ ]
+}

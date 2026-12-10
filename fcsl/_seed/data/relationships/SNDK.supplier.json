@@ -1,0 +1,93 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "2408.TW",
+   "name": "Nanya Technology Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "SIMO",
+   "name": "Silicon Motion Technology Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-09-07"
+  },
+  {
+   "ticker": "KXCOF",
+   "name": "Kioxia Holdings",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "ADEA",
+   "name": "Adeia Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "WDC",
+   "name": "Western Digital Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "ASML",
+   "name": "ASML Holding N.V.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-08",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "KXIAY",
+   "name": "KXIAY",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "NBIS",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-17"
+  }
+ ]
+}

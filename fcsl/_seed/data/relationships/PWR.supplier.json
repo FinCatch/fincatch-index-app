@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "GE",
+   "name": "General Electric Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-03",
+   "last_seen": "2026-05-03"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-01-05"
+  },
+  {
+   "ticker": "NSC",
+   "name": "Norfolk Southern Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  },
+  {
+   "ticker": "STX",
+   "name": "Seagate Technology Holdings plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "UNP",
+   "name": "Union Pacific Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  }
+ ]
+}

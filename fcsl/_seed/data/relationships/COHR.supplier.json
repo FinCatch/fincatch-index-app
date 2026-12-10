@@ -1,0 +1,85 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AXTI",
+   "name": "AXT, Inc.",
+   "kind": "public",
+   "relationship_count": 40,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "TSEM",
+   "name": "Tower Semiconductor",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-05-13"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "OXIG",
+   "name": "Oxford Instruments plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "ACLS",
+   "name": "Axcelis Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-25",
+   "last_seen": "2026-03-25"
+  },
+  {
+   "ticker": "FN",
+   "name": "Fabrinet",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  },
+  {
+   "ticker": "IQE",
+   "name": "IQE PLC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-19",
+   "last_seen": "2026-07-19"
+  },
+  {
+   "ticker": "ONTO",
+   "name": "Onto Innovation Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-25",
+   "last_seen": "2026-03-25"
+  },
+  {
+   "ticker": "SMTC",
+   "name": "Semtech Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  }
+ ]
+}

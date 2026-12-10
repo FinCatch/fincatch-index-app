@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "OSB",
+   "name": "OSB GROUP PLC",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "FOXA",
+   "name": "Fox Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "AMT",
+   "name": "American Tower Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-16",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "APO",
+   "name": "Apollo Global Management, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "AVIR",
+   "name": "Atea Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-09",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "BX",
+   "name": "Blackstone Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "CTRE",
+   "name": "CareTrust REIT, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-11",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "CHTR",
+   "name": "Charter Communications, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "KDP",
+   "name": "Keurig Dr Pepper Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "KTB",
+   "name": "Kontoor Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "LKFT",
+   "name": "Lakefront Biotherapeutics NV",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-16",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "QXO",
+   "name": "QXO Inc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "RIOT",
+   "name": "Riot Blockchain, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "SBUX",
+   "name": "Starbucks Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-25",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "MAC",
+   "name": "The Macerich Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "WEN",
+   "name": "The Wendy's Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "UFN",
+   "name": "US Financial 15 Split Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "VRTX",
+   "name": "Vertex Pharmaceuticals Incorporated",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "APLD",
+   "name": "Applied Digital Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "BP",
+   "name": "BP p.l.c.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-23",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "LUMI",
+   "name": "Bank Leumi",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "BLK",
+   "name": "BlackRock, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "CLARI.PA",
+   "name": "Clariane",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "DX",
+   "name": "Dynex Capital, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "ETFC",
+   "name": "E*TRADE Financial Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "ERAS",
+   "name": "Erasca, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "FEIM",
+   "name": "Frequency Electronics Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "GPMT",
+   "name": "Granite Point Mortgage Trust Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "HUM",
+   "name": "Humana Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "KBWB",
+   "name": "Invesco KBW Bank ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "KYMR",
+   "name": "Kymera Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-25",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "LOB",
+   "name": "Live Oak Bancshares",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "LSEG",
+   "name": "London Stock Exchange Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "MGNI",
+   "name": "Magnite, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "NHP",
+   "name": "National Healthcare Properties, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "RKLB",
+   "name": "Rocket Lab USA, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "RHP",
+   "name": "Ryman Hospitality Properties, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "SPGI",
+   "name": "S&P Global",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-16",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "SCCO",
+   "name": "Southern Copper Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "SR",
+   "name": "Spire Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-12",
+   "last_seen": "2026-01-12"
+  },
+  {
+   "ticker": "STAN",
+   "name": "Standard Chartered PLC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "TXN",
+   "name": "Texas Instruments Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "GS",
+   "name": "The Goldman Sachs Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04"
+  }
+ ]
+}

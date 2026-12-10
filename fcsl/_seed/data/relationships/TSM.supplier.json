@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "ASML",
+   "name": "ASML Holding N.V.",
+   "kind": "public",
+   "relationship_count": 275,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research Corporation",
+   "kind": "public",
+   "relationship_count": 51,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 44,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "KLAC",
+   "name": "KLA Corporation",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "AMKR",
+   "name": "Amkor Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "ONTO",
+   "name": "Onto Innovation Inc.",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-11-01"
+  },
+  {
+   "ticker": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "FORM",
+   "name": "FormFactor, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-10-10"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "PNW",
+   "name": "Pinnacle West Capital Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "UCTT",
+   "name": "Ultra Clean Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "0522",
+   "name": "ASMPT Limited",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "PLAB",
+   "name": "Photronics, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "TOELY",
+   "name": "Tokyo Electron Limited",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "CDNS",
+   "name": "Cadence Design Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "LIN",
+   "name": "Linde plc",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-02-11",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "NPI",
+   "name": "Northland Power Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "ASX",
+   "name": "ASE Technology Holding",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "APD",
+   "name": "Air Products and Chemicals, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-02-11",
+   "last_seen": "2026-05-11"
+  },
+  {
+   "ticker": "6488",
+   "name": "GlobalWafers Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "3443.TW",
+   "name": "Grand Process Technology Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "KLIC",
+   "name": "Kulicke & Soffa",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "MKSI",
+   "name": "MKS Instruments, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "TSE:4071",
+   "name": "Plus Alpha Consulting Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-06",
+   "last_seen": "2026-04-06"
+  },
+  {
+   "ticker": "RAL",
+   "name": "Ralliant Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-04-24"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "6280",
+   "name": "Shibaura Mechatronics Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "SIEGY",
+   "name": "Siemens AG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-05-11"
+  },
+  {
+   "ticker": "SOLB",
+   "name": "Solvay S.A.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "2344",
+   "name": "Winbond Electronics Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "ACMR",
+   "name": "ACM Research, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "BABA",
+   "name": "Alibaba Group Holding Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "BESI",
+   "name": "BE Semiconductor Industries N.V.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-16",
+   "last_seen": "2026-10-16"
+  },
+  {
+   "ticker": "BRKR",
+   "name": "Bruker Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-06-07"
+  },
+  {
+   "ticker": "CLPHF",
+   "name": "CLP Holdings Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "CAMT",
+   "name": "Camtek Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  },
+  {
+   "ticker": "COHU",
+   "name": "Cohu, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-23",
+   "last_seen": "2026-09-23"
+  },
+  {
+   "ticker": "HNHPF",
+   "name": "HNHPF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-02",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "6920",
+   "name": "Lasertec Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "2382",
+   "name": "Quanta Computer Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "7735",
+   "name": "SCREEN Holdings Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "SKHY",
+   "name": "SKHY",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-10",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "SNDK",
+   "name": "Sandisk Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "STRL",
+   "name": "Sterling Infrastructure, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "SSUMY",
+   "name": "Sumitomo Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-01-15"
+  },
+  {
+   "ticker": "5332",
+   "name": "TOTO Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  }
+ ]
+}

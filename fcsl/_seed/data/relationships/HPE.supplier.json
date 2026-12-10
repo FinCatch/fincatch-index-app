@@ -1,0 +1,157 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 65,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 45,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "JNPR",
+   "name": "Juniper Networks, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-10-13"
+  },
+  {
+   "ticker": "CLS",
+   "name": "Celestica Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "NOW",
+   "name": "ServiceNow, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "INGM",
+   "name": "Ingram Micro Holding Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "RGTI",
+   "name": "Rigetti Computing, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "STX",
+   "name": "Seagate Technology Holdings plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "WDC",
+   "name": "Western Digital Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "IQM",
+   "name": "IQM Quantum Computers",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "4938.TW",
+   "name": "Pegatron Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "SCSC",
+   "name": "ScanSource, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "SMCI",
+   "name": "Super Micro Computer, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  }
+ ]
+}

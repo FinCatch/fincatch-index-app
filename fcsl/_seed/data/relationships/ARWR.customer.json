@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SRPT",
+   "name": "Sarepta Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "SNY",
+   "name": "Sanofi",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "MDGL",
+   "name": "Madrigal Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "NVS",
+   "name": "Novartis AG",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "AMGN",
+   "name": "Amgen Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "RPRX",
+   "name": "Royalty Pharma plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "TAK",
+   "name": "Takeda Pharmaceutical Company Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  }
+ ]
+}

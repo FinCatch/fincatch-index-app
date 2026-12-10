@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 114,
+   "first_seen": "2026-03-13",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 46,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 41,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 35,
+   "first_seen": "2026-01-17",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 33,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "6752",
+   "name": "Panasonic Corporation",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "VTIX",
+   "name": "Virtuix Inc.",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "373220",
+   "name": "LG Energy Solution",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "6752.T",
+   "name": "Panasonic Holdings Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "ASML",
+   "name": "ASML Holding N.V.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-30",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "300750",
+   "name": "Contemporary Amperex Technology Co. Limited",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "STM",
+   "name": "STMicroelectronics N.V.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "BNL",
+   "name": "Broadstone Net Lease",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "373220.KS",
+   "name": "LG Energy Solution Ltd",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "601689",
+   "name": "Ningbo Tuopu Group Ltd",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-03",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "SYR",
+   "name": "Syrah Resources",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-18",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "SSNLF",
+   "name": "SSNLF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "SMCI",
+   "name": "Super Micro Computer, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "APH",
+   "name": "Amphenol Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "006400",
+   "name": "Samsung SDI Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "SWCH",
+   "name": "Switch, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "TOELY",
+   "name": "Tokyo Electron Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "BABA",
+   "name": "Alibaba Group Holding Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "EVR",
+   "name": "Evergent Investments SA",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-24",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "GLEN",
+   "name": "Glencore plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "HSAI",
+   "name": "Hesai Technology",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "6755",
+   "name": "Panasonic Energy Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "009150",
+   "name": "Samsung Electro-Mechanics",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-24",
+   "last_seen": "2026-10-24"
+  },
+  {
+   "ticker": "005930.KS",
+   "name": "005930.KS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "ARKK",
+   "name": "ARK Innovation ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-04-29"
+  },
+  {
+   "ticker": "AA",
+   "name": "Alcoa Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-05",
+   "last_seen": "2026-07-05"
+  },
+  {
+   "ticker": "BOM:523828",
+   "name": "BOM:523828",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "BIDU",
+   "name": "Baidu, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-18",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "TEL",
+   "name": "CNTEE Transelectrica SA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-02-18",
+   "last_seen": "2026-02-18"
+  },
+  {
+   "ticker": "CGLO",
+   "name": "ContourGlobal",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "ELEK",
+   "name": "Elektros, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-05-24"
+  },
+  {
+   "ticker": "ET:CA",
+   "name": "Evertz Technologies Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "FDIS",
+   "name": "Fidelity MSCI Consumer Discretionary Index ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "600660",
+   "name": "Fuyao Glass Industry Group Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-03",
+   "last_seen": "2026-07-03"
+  },
+  {
+   "ticker": "GXPD",
+   "name": "Global X PureCap MSCI Consumer Discretionary ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "IDCC",
+   "name": "InterDigital, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "KKR",
+   "name": "KKR & Co. Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "KLAC",
+   "name": "KLA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "LENS",
+   "name": "LENS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  }
+ ]
+}

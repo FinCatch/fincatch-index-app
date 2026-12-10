@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BRX",
+   "name": "Brixmor Property Group Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "PECO",
+   "name": "Phillips Edison & Company, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-12",
+   "last_seen": "2026-01-12"
+  }
+ ]
+}

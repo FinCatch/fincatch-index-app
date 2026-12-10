@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "XMVM",
+   "name": "Invesco S&P MidCap Value with Momentum ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-30",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "RDIV",
+   "name": "Invesco S&P Ultra Dividend Revenue ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "SBR",
+   "name": "Sabine Royalty Trust",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  }
+ ]
+}

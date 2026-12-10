@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-10-15"
+  },
+  {
+   "ticker": "GSIT",
+   "name": "GSI Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "STM",
+   "name": "STMicroelectronics N.V.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "TXN",
+   "name": "Texas Instruments Incorporated",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  }
+ ]
+}

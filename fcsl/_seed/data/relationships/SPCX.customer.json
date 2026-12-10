@@ -1,0 +1,293 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 71,
+   "first_seen": "2026-06-06",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 25,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "ASTS",
+   "name": "AST SpaceMobile, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "SCHW",
+   "name": "Charles Schwab",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "HOOD",
+   "name": "Robinhood Markets, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "PL",
+   "name": "Planet Labs PBC",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-28",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "SOFI",
+   "name": "SoFi Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "SPIR",
+   "name": "Spire Motorsports",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "NASA",
+   "name": "$NASA ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "ARKX",
+   "name": "ARK Space Exploration & Innovation ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "CHTR",
+   "name": "Charter Communications, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-03",
+   "last_seen": "2026-07-03"
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "LOFF",
+   "name": "Direxion Daily SpaceX Bull 2X ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "ETFC",
+   "name": "E*TRADE Financial Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "XOVR",
+   "name": "ERShares Private-Public Crossover ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "GM",
+   "name": "General Motors Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "QQQM",
+   "name": "Invesco NASDAQ 100 ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "QQQ",
+   "name": "Invesco QQQ Trust Series 1",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "NOC",
+   "name": "Northrop Grumman Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-25",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "PKX",
+   "name": "POSCO Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "UFO",
+   "name": "Procure Space ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "SPY",
+   "name": "SPDR S&P 500 ETF Trust",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "SPYM",
+   "name": "State Street SPDR Portfolio S&P 500 ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "TMUS",
+   "name": "T-Mobile US, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-09",
+   "last_seen": "2026-10-09"
+  },
+  {
+   "ticker": "SPAX",
+   "name": "T-REX 2X Long SpaceX Daily Target ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "SPCM",
+   "name": "Tradr 2X Long SpaceX Daily ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "UTHR",
+   "name": "United Therapeutics Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-28",
+   "last_seen": "2026-06-28"
+  },
+  {
+   "ticker": "VOO",
+   "name": "Vanguard S&P 500 ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "VTI",
+   "name": "Vanguard Total Stock Market ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "VSAT",
+   "name": "Viasat, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "IVV",
+   "name": "iShares Core S&P 500 ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "ITOT",
+   "name": "iShares Core S&P Total U.S. Stock Market ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  }
+ ]
+}

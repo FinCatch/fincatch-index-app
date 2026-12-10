@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "GPOR",
+   "name": "Gulfport Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "UNP",
+   "name": "Union Pacific Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-04-27"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "OKLO",
+   "name": "Oklo Inc.",
+   "kind": "public",
+   "relationship_count": 73,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "XE",
+   "name": "X-energy, Inc.",
+   "kind": "public",
+   "relationship_count": 15,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "015660",
+   "name": "Korea Hydro & Nuclear Power",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "LTBR",
+   "name": "Lightbridge Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "SMR",
+   "name": "NuScale Power Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "PKX",
+   "name": "POSCO Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-01-28"
+  }
+ ]
+}

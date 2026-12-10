@@ -1,0 +1,101 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 26,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "SOLV",
+   "name": "Solventum Corporation",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-10-19",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "AIR",
+   "name": "AAR Corp.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "NEOG",
+   "name": "Neogen Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-10-06"
+  },
+  {
+   "ticker": "ASX",
+   "name": "ASE Technology Holding",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-04-24"
+  },
+  {
+   "ticker": "MHK",
+   "name": "Mohawk Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "WWW",
+   "name": "Wolverine World Wide, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "AIR.PA",
+   "name": "AIR.PA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "CWT",
+   "name": "California Water Service Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "CC",
+   "name": "The Chemours Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "WMT",
+   "name": "Walmart Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  }
+ ]
+}

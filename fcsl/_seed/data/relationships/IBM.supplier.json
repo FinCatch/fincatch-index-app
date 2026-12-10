@@ -1,0 +1,205 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "OMC",
+   "name": "Omnicom Group Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "STGW",
+   "name": "Stagwell Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-01",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-21",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "ASML",
+   "name": "ASML Holding N.V.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "CLS",
+   "name": "Celestica Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "CBRS",
+   "name": "Cerebrus",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-19",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "CFLT",
+   "name": "Confluent, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "DLR",
+   "name": "Digital Realty Trust, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-19",
+   "last_seen": "2026-01-19"
+  },
+  {
+   "ticker": "MRAM",
+   "name": "Everspin Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-04-29"
+  },
+  {
+   "ticker": "HCP",
+   "name": "HashiCorp",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "KLTR",
+   "name": "Kaltura",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "RHT",
+   "name": "Red Hat",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-01-16"
+  },
+  {
+   "ticker": "RPKIF",
+   "name": "Richards Packaging Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-19",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "CLX",
+   "name": "The Clorox Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-07",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "TRU",
+   "name": "TransUnion",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-26",
+   "last_seen": "2026-01-26"
+  }
+ ]
+}

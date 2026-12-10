@@ -1,0 +1,269 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "PLUG",
+   "name": "Plug Power Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "O",
+   "name": "Realty Income Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-01-17",
+   "last_seen": "2026-09-05"
+  },
+  {
+   "ticker": "GMS",
+   "name": "GMS Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "MAS",
+   "name": "Masco Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "TWLO",
+   "name": "Twilio Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "BOM:524091",
+   "name": "Carysil Ltd",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "MBC",
+   "name": "MasterBrand, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-10-15"
+  },
+  {
+   "ticker": "TREX",
+   "name": "Trex Company, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-21",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "WERN",
+   "name": "Werner Enterprises, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "ADC",
+   "name": "Agree Realty Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "CSWI",
+   "name": "CSW Industrials, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "CSL",
+   "name": "Carlisle Companies Incorporated",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "DASH",
+   "name": "DoorDash, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "JBHT",
+   "name": "J.B. Hunt Transport Services, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "SWK",
+   "name": "Stanley Black & Decker, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-25",
+   "last_seen": "2026-08-21"
+  },
+  {
+   "ticker": "WDFC",
+   "name": "WD-40 Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-04-29"
+  },
+  {
+   "ticker": "AGX",
+   "name": "Argan, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "EFL",
+   "name": "Electrovaya Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-30",
+   "last_seen": "2026-08-30"
+  },
+  {
+   "ticker": "CART",
+   "name": "Instacart (Maplebear Inc.)",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "FBIN",
+   "name": "Fortune Brands Innovations, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "GNRC",
+   "name": "Generac Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-18",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "OESX",
+   "name": "Orion Energy Systems",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "PSON",
+   "name": "Pearson plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "RXO",
+   "name": "RXO, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "SKYX",
+   "name": "SKYX Platforms Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "TTNDY",
+   "name": "Techtronic Industries",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-07",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "TGLS",
+   "name": "Tecnoglass Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SHW",
+   "name": "The Sherwin-Williams Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  }
+ ]
+}

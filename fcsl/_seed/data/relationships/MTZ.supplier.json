@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "LAZ",
+   "name": "Lazard Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-22"
+  }
+ ]
+}

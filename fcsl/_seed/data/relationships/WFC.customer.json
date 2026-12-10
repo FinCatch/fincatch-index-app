@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TXNM",
+   "name": "TXNM Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-17",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "GATX",
+   "name": "GATX Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-03-03",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "RKLB",
+   "name": "Rocket Lab USA, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "INOD",
+   "name": "Innodata Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "CRGY",
+   "name": "Crescent Energy Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "FFN",
+   "name": "FFN",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "KRC",
+   "name": "Kilroy Realty Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "NAF",
+   "name": "North American Financial 15 Split Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "PAA",
+   "name": "Plains All American Pipeline, L.P.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "TRN",
+   "name": "Trinity Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "TYL",
+   "name": "Tyler Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "UFN",
+   "name": "US Financial 15 Split Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "PFFA",
+   "name": "Virtus InfraCap U.S. Preferred Stock ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "AIR",
+   "name": "AAR Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "AMPH",
+   "name": "Amphastar Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "ARCC",
+   "name": "Ares Capital Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "BIP",
+   "name": "BIP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-03",
+   "last_seen": "2026-03-03"
+  },
+  {
+   "ticker": "CHRW",
+   "name": "C.H. Robinson Worldwide, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "CBRE",
+   "name": "CBRE Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "CAH",
+   "name": "Cardinal Health, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "FIX",
+   "name": "Comfort Systems USA, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "CMI",
+   "name": "Cummins Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "ECL",
+   "name": "Ecolab Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "EEFT",
+   "name": "Euronet Worldwide, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "FICO",
+   "name": "Fair Isaac Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "FAST",
+   "name": "Fastenal Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "FTXO",
+   "name": "First Trust Nasdaq Bank ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "FIVE",
+   "name": "Five Below, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "HTZ",
+   "name": "Hertz Global Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "HGV",
+   "name": "Hilton Grand Vacations Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-17",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "KFY",
+   "name": "Korn Ferry",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "MXL",
+   "name": "MaxLinear, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "NHP",
+   "name": "National Healthcare Properties, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "NFLX",
+   "name": "Netflix, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-01-20"
+  },
+  {
+   "ticker": "NMFC",
+   "name": "New Mountain Finance Corp",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "OGE",
+   "name": "OGE Energy Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "OLN",
+   "name": "Olin Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "PCRX",
+   "name": "Pacira BioSciences, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "PSKY",
+   "name": "Paramount Skydance",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "PNM",
+   "name": "Public Service Company of New Mexico",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "PSA",
+   "name": "Public Storage",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "RBC",
+   "name": "RBC Bearings Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "HOOD",
+   "name": "Robinhood Markets, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-02-20",
+   "last_seen": "2026-02-20"
+  },
+  {
+   "ticker": "ROP",
+   "name": "Roper Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "SR",
+   "name": "Spire Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-12",
+   "last_seen": "2026-01-12"
+  },
+  {
+   "ticker": "TFX",
+   "name": "Teleflex Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "AES",
+   "name": "The AES Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  }
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 89,
+   "first_seen": "2026-03-13",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "kind": "public",
+   "relationship_count": 54,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "DAL",
+   "name": "Delta Air Lines, Inc.",
+   "kind": "public",
+   "relationship_count": 45,
+   "first_seen": "2026-03-13",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "PG",
+   "name": "The Procter & Gamble Company",
+   "kind": "public",
+   "relationship_count": 28,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-12-02"
+  },
+  {
+   "ticker": "MMM",
+   "name": "3M Company",
+   "kind": "public",
+   "relationship_count": 25,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "PINS",
+   "name": "Pinterest, Inc.",
+   "kind": "public",
+   "relationship_count": 24,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "AEO",
+   "name": "American Eagle Outfitters, Inc.",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-10-18"
+  },
+  {
+   "ticker": "UPS",
+   "name": "United Parcel Service, Inc.",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-04-14",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "LE",
+   "name": "Lands' End",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-10-18"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "ABNB",
+   "name": "Airbnb, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "TWLO",
+   "name": "Twilio Inc.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "HOOD",
+   "name": "Robinhood Markets, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "JBLU",
+   "name": "JetBlue Airways Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "NDAQ",
+   "name": "Nasdaq, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "VOD",
+   "name": "Vodafone Group Plc",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "ALK",
+   "name": "Alaska Air Group, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-10-01"
+  },
+  {
+   "ticker": "CHWY",
+   "name": "Chewy, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "COIN",
+   "name": "Coinbase Global, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-10"
+  },
+  {
+   "ticker": "IONQ",
+   "name": "IonQ, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "MDB",
+   "name": "MongoDB, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "NFLX",
+   "name": "Netflix, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-23",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "NOW",
+   "name": "ServiceNow, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "SPACE42",
+   "name": "Space42",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-12-07",
+   "last_seen": "2026-12-07"
+  },
+  {
+   "ticker": "WBD",
+   "name": "Warner Bros. Discovery, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-08-23"
+  },
+  {
+   "ticker": "APPF",
+   "name": "AppFolio, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-17",
+   "last_seen": "2026-11-30"
+  },
+  {
+   "ticker": "ASAN",
+   "name": "Asana, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "ESTC",
+   "name": "Elastic N.V.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "LQDT",
+   "name": "Liquidity Services, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "QTWO",
+   "name": "Q2 Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-02",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "RBLX",
+   "name": "Roblox Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "RYAAY",
+   "name": "Ryanair Holdings PLC",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "TENB",
+   "name": "Tenable Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "EL",
+   "name": "The Est\u00e9e Lauder Companies Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-12-02"
+  },
+  {
+   "ticker": "USB",
+   "name": "U.S. Bancorp",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "ALGT",
+   "name": "Allegiant Travel Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-12-02",
+   "last_seen": "2026-12-02"
+  },
+  {
+   "ticker": "ARCB",
+   "name": "ArcBest Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "BLND",
+   "name": "Blend Labs, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "BOX",
+   "name": "Box, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-12-03"
+  },
+  {
+   "ticker": "LOOP",
+   "name": "Loop Industries",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "ODFL",
+   "name": "Old Dominion Freight Line, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "QCOM",
+   "name": "QUALCOMM Incorporated",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-09"
+  }
+ ]
+}

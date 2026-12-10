@@ -1,0 +1,75 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "TSM",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "AXR",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-24",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "ASML",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-16",
+   "last_seen": "2026-05-16"
+  },
+  {
+   "ticker": "AIP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "INTC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "KLAC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-16",
+   "last_seen": "2026-05-16"
+  },
+  {
+   "ticker": "LRCX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-16",
+   "last_seen": "2026-05-16"
+  },
+  {
+   "ticker": "MU",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "MSFT",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "ORCL",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  }
+ ]
+}

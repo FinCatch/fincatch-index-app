@@ -1,0 +1,301 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "AESI",
+   "name": "Atlas Energy Solutions Inc.",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "FTT",
+   "name": "Finning International Inc.",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "PUMP",
+   "name": "ProPetro Holding Corp.",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "CVX",
+   "name": "Chevron Corporation",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-08-30"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-10",
+   "last_seen": "2026-08-23"
+  },
+  {
+   "ticker": "AROC",
+   "name": "Archrock, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "TIH",
+   "name": "Toromont Industries Ltd.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "LBRT",
+   "name": "Liberty Energy Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-09-15"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-10",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "BHP",
+   "name": "BHP Group",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-28"
+  },
+  {
+   "ticker": "KGS",
+   "name": "Kodiak Gas Services, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "RIO",
+   "name": "Rio Tinto",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-28"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-10",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "URI",
+   "name": "United Rentals, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "CLCH",
+   "name": "Clinch Resources Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "PTEN",
+   "name": "Patterson-UTI Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "TSE:TCW",
+   "name": "TSE:TCW",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-01",
+   "last_seen": "2026-08-01"
+  },
+  {
+   "ticker": "USAC",
+   "name": "USA Compression Partners, LP",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "VYM",
+   "name": "Vanguard High Dividend Yield ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-07-12"
+  },
+  {
+   "ticker": "APLD",
+   "name": "Applied Digital Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "BSIN",
+   "name": "Big Sky Industrial Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "BX",
+   "name": "Blackstone Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "OWL",
+   "name": "Blue Owl Capital Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "BAM",
+   "name": "Brookfield Asset Management Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "EQIX",
+   "name": "Equinix, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "ITRG",
+   "name": "Integra Resources Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "MTL",
+   "name": "Mullen Group Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-24",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "TITN",
+   "name": "TITN",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "VALE",
+   "name": "Vale S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-02",
+   "last_seen": "2026-01-02"
+  },
+  {
+   "ticker": "VRT",
+   "name": "Vertiv Holdings Co",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "WM",
+   "name": "Waste Management, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "WWD",
+   "name": "Woodward, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "IYJ",
+   "name": "iShares U.S. Industrials ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  }
+ ]
+}

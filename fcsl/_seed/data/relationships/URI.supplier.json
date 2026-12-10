@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "CAT",
+   "name": "Caterpillar Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "DE",
+   "name": "Deere & Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "NNN",
+   "name": "NNN REIT, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  }
+ ]
+}

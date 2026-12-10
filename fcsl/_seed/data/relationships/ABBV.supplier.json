@@ -1,0 +1,165 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "WST",
+   "name": "West Pharmaceutical Services, Inc.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "GMAB",
+   "name": "Genmab A/S",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-13",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "HALO",
+   "name": "Halozyme Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "APGE",
+   "name": "Apogee Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-07-26"
+  },
+  {
+   "ticker": "CAH",
+   "name": "Cardinal Health, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-08-29"
+  },
+  {
+   "ticker": "MCK",
+   "name": "McKesson Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-08-29"
+  },
+  {
+   "ticker": "COR",
+   "name": "Cencora, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-08-29"
+  },
+  {
+   "ticker": "IRWD",
+   "name": "Ironwood Pharmaceuticals",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "ENTA",
+   "name": "Enanta Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "AMRX",
+   "name": "Amneal Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "EPD",
+   "name": "Enterprise Products Partners L.P.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "ENVB",
+   "name": "Enveric Biosciences",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "IMGN",
+   "name": "ImmunoGen, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "IMNM",
+   "name": "Immunome, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "OSE.PA",
+   "name": "OSE Immunotherapeutics S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "688331.SS",
+   "name": "RemeGen Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-01-16"
+  },
+  {
+   "ticker": "9995.HK",
+   "name": "RemeGen Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "STT",
+   "name": "State Street Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "TEM",
+   "name": "Tempus AI, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-11",
+   "last_seen": "2026-01-11"
+  },
+  {
+   "ticker": "2257.HK",
+   "name": "VISEN Pharmaceuticals",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-19",
+   "last_seen": "2026-11-19"
+  }
+ ]
+}

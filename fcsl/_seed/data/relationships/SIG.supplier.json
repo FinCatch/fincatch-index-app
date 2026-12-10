@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BFH",
+   "name": "Bread Financial Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-20"
+  },
+  {
+   "ticker": "GS",
+   "name": "The Goldman Sachs Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  }
+ ]
+}

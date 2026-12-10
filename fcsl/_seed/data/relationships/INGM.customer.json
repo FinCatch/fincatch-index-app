@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "BNZI",
+   "name": "Banzai International, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-12",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "RBRK",
+   "name": "Rubrik, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "PLUS",
+   "name": "ePlus inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  }
+ ]
+}

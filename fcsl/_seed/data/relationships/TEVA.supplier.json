@@ -1,0 +1,54 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "MEDCL",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "ALVO",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "207940",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "VEEV",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "HALO",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "RPRX",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-24",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "BTAI",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-30",
+   "last_seen": "2026-08-30"
+  }
+ ]
+}

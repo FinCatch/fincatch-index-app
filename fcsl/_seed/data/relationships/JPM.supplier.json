@@ -1,0 +1,301 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "EGAN",
+   "name": "eGain Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-09-19"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "RY",
+   "name": "Royal Bank of Canada",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "BNPP",
+   "name": "BNP Paribas",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "GS",
+   "name": "The Goldman Sachs Group, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "BCS",
+   "name": "Barclays PLC",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "ESRT",
+   "name": "Empire State Realty Trust, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "QNT",
+   "name": "QNT",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "ABR",
+   "name": "Arbor Realty Trust",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "CBOE",
+   "name": "Cboe Global Markets",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25"
+  },
+  {
+   "ticker": "COIN",
+   "name": "Coinbase Global, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-30",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "ENBD",
+   "name": "Emirates NBD Bank PJSC",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "OTIS",
+   "name": "Otis Worldwide Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "PRCL",
+   "name": "Parcl",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "TD",
+   "name": "The Toronto-Dominion Bank",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "ASH",
+   "name": "Ashland Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "AIZ",
+   "name": "Assurant",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "BMNR",
+   "name": "BMNR",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "BNP",
+   "name": "BNP",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-04",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "BLK",
+   "name": "BlackRock, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-01-07"
+  },
+  {
+   "ticker": "C",
+   "name": "Citigroup Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-14",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "CMPO",
+   "name": "CompoSecure, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-12",
+   "last_seen": "2026-01-12"
+  },
+  {
+   "ticker": "DOV",
+   "name": "Dover Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "EXTR",
+   "name": "Extreme Networks, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "FISV",
+   "name": "FISV",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "HTZ",
+   "name": "Hertz Global Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "KMTS",
+   "name": "Kestra Medical Technologies, Ltd. Common Stock",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-03-31",
+   "last_seen": "2026-03-31"
+  },
+  {
+   "ticker": "LEGH",
+   "name": "Legacy Housing Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "MA",
+   "name": "Mastercard Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-01-22"
+  },
+  {
+   "ticker": null,
+   "name": "Mphasis",
+   "kind": "private",
+   "relationship_count": 1,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-01-22"
+  },
+  {
+   "ticker": "OLN",
+   "name": "Olin Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "OPTU",
+   "name": "Optimum Communications",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "QMCI",
+   "name": "QuoteMedia, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "RHT",
+   "name": "Red Hat",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "V",
+   "name": "Visa Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "IYF",
+   "name": "iShares U.S. Financials ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-19",
+   "last_seen": "2026-06-19"
+  }
+ ]
+}

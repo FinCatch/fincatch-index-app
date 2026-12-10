@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CME",
+   "name": "CME Group Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "CBOE",
+   "name": "Cboe Global Markets",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  },
+  {
+   "ticker": "PSFE",
+   "name": "Paysafe Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  }
+ ]
+}

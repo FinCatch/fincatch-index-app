@@ -1,0 +1,13 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NDX1",
+   "name": "Nordex SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-02"
+  }
+ ]
+}

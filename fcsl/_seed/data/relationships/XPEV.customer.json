@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-12-02",
+ "rows": [
+  {
+   "ticker": "VOW3",
+   "name": "Volkswagen Group",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-19",
+   "last_seen": "2026-06-19"
+  }
+ ]
+}

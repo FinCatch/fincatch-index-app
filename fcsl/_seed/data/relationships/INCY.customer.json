@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "GMAB",
+   "name": "Genmab A/S",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-10-24",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "LLY",
+   "name": "Eli Lilly and Company",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "MIRM",
+   "name": "Mirum Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "GUD",
+   "name": "Knight Therapeutics Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-10-06"
+  },
+  {
+   "ticker": "NVS",
+   "name": "Novartis AG",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "SNDX",
+   "name": "Syndax Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "TAK",
+   "name": "Takeda Pharmaceutical Company Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  }
+ ]
+}

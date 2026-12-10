@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SONY",
+   "name": "Sony Group Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-10-11"
+  },
+  {
+   "ticker": "LION",
+   "name": "Lionsgate Studios Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-05-17"
+  },
+  {
+   "ticker": "PSKY",
+   "name": "Paramount Skydance",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-05-17"
+  },
+  {
+   "ticker": "CMCSA",
+   "name": "Comcast Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-11",
+   "last_seen": "2026-10-11"
+  },
+  {
+   "ticker": "DIS",
+   "name": "The Walt Disney Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-05-17"
+  },
+  {
+   "ticker": "WBD",
+   "name": "Warner Bros. Discovery, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-05-17"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SCHD",
+   "name": "Schwab U.S. Dividend Equity ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "IEO",
+   "name": "iShares U.S. Oil & Gas Exploration & Production ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "CCL",
+   "name": "Carnival Corporation & plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "XLE",
+   "name": "Energy Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "FRU",
+   "name": "Freehold Royalties Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "COWZ",
+   "name": "Pacer US Cash Cows 100 ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "PSX",
+   "name": "Phillips 66",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "UN01",
+   "name": "Uniper SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-17",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "VLO",
+   "name": "Valero Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "IXC",
+   "name": "iShares Global Energy ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "IYE",
+   "name": "iShares U.S. Energy ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  }
+ ]
+}

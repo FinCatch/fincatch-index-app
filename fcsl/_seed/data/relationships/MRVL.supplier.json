@@ -1,0 +1,133 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 33,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "POET",
+   "name": "POET Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 31,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "kind": "public",
+   "relationship_count": 25,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "TSEM",
+   "name": "Tower Semiconductor",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-07-10"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "ASAAF",
+   "name": "AT&S Austria Technologie & Systemtechnik AG",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "FN",
+   "name": "Fabrinet",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-09-28"
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "FLEX",
+   "name": "Flex Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "MVLL",
+   "name": "GraniteShares 2x Long MRVL Daily ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-25",
+   "last_seen": "2026-07-25"
+  }
+ ]
+}

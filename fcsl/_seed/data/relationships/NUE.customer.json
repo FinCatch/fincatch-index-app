@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "GM",
+   "name": "General Motors Company",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "STRL",
+   "name": "Sterling Infrastructure, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "AZZ",
+   "name": "AZZ Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "STLA",
+   "name": "Stellantis",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-24",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "WS",
+   "name": "Worthington Steel, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  }
+ ]
+}

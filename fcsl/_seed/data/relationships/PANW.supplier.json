@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "CYBR",
+   "name": "CyberArk Software",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-01"
+  },
+  {
+   "ticker": "PD",
+   "name": "PagerDuty, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "LUMN",
+   "name": "Lumen Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  }
+ ]
+}

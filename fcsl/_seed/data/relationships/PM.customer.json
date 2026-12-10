@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MO",
+   "name": "Altria Group, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-25",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "FDVV",
+   "name": "Fidelity High Dividend ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "TPB",
+   "name": "Turning Point Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "VDC",
+   "name": "Vanguard Consumer Staples Index Fund ETF Shares",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  }
+ ]
+}

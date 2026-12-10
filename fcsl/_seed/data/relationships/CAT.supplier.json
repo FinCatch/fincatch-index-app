@@ -1,0 +1,77 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "WDAY",
+   "name": "Workday, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "TX",
+   "name": "Ternium S.A.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "WWD",
+   "name": "Woodward, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "HWM",
+   "name": "Howmet Aerospace Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "MOD",
+   "name": "Modine Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "PH",
+   "name": "Parker-Hannifin Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-29",
+   "last_seen": "2026-01-29"
+  },
+  {
+   "ticker": "RELL",
+   "name": "Richardson Electronics, Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-29",
+   "last_seen": "2026-08-29"
+  }
+ ]
+}

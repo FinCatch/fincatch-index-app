@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "IJR",
+   "name": "iShares Core S&P Small-Cap ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-11",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "IWM",
+   "name": "iShares Russell 2000 ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  }
+ ]
+}

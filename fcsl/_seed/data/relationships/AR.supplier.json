@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "AM",
+   "name": "Antero Midstream Corporation",
+   "kind": "public",
+   "relationship_count": 52,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "DTM",
+   "name": "DT Midstream, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  }
+ ]
+}

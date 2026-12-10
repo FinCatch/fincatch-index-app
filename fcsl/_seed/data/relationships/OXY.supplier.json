@@ -1,0 +1,85 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "WES",
+   "name": "Western Midstream Partners, LP",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-01-19",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "HLX",
+   "name": "Helix Energy Solutions Group, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "BRKA",
+   "name": "BRKA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "EPD",
+   "name": "Enterprise Products Partners L.P.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-01-04"
+  },
+  {
+   "ticker": "HAL",
+   "name": "Halliburton Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "NE",
+   "name": "Noble Corporation Plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "PUMP",
+   "name": "ProPetro Holding Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "SLB",
+   "name": "Schlumberger Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "VMC",
+   "name": "Vulcan Materials Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  }
+ ]
+}

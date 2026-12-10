@@ -1,0 +1,133 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "ICE",
+   "name": "Intercontinental Exchange",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-09-29",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "BLK",
+   "name": "BlackRock, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "FIS",
+   "name": "Fidelity National Information Services, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "GPGI",
+   "name": "GPGI",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-03-12",
+   "last_seen": "2026-03-12"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-01-05"
+  },
+  {
+   "ticker": "BARC",
+   "name": "Barclays Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-13",
+   "last_seen": "2026-06-13"
+  },
+  {
+   "ticker": "FISV",
+   "name": "FISV",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "FIVN",
+   "name": "Five9, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "ICLR",
+   "name": "ICON Public Limited Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "LZB",
+   "name": "La-Z-Boy Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "MSM",
+   "name": "MSC Industrial Direct Co., Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": null,
+   "name": "Mphasis",
+   "kind": "private",
+   "relationship_count": 1,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-01-22"
+  },
+  {
+   "ticker": "OLN",
+   "name": "Olin Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "RHT",
+   "name": "Red Hat",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SON",
+   "name": "Sonoco Products Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  }
+ ]
+}

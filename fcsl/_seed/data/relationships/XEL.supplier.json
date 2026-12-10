@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-11-19",
+ "rows": [
+  {
+   "ticker": "MYRG",
+   "name": "MYR Group Inc.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-04-25",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "XOS",
+   "name": "Xos, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-11-13"
+  },
+  {
+   "ticker": "SIEGY",
+   "name": "Siemens AG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "ENER",
+   "name": "Siemens Energy AG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-05-01"
+  },
+  {
+   "ticker": "ATEX",
+   "name": "Anterix Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "ENR",
+   "name": "Energizer Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-01-09"
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-05-01"
+  },
+  {
+   "ticker": "GE",
+   "name": "General Electric Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  }
+ ]
+}

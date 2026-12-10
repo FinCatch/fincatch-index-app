@@ -1,0 +1,165 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 25,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-01-12",
+   "last_seen": "2026-09-16"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-10-11"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "D",
+   "name": "Dominion Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "EQIX",
+   "name": "Equinix, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "BN",
+   "name": "Brookfield Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "CNP",
+   "name": "CenterPoint Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-04-23"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "CONE",
+   "name": "CyrusOne",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "ETR",
+   "name": "Entergy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-01-04"
+  },
+  {
+   "ticker": "FUTY",
+   "name": "Fidelity MSCI Utilities Index ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "GPIX",
+   "name": "Goldman Sachs S&P 500 Premium Income ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "XLU",
+   "name": "Utilities Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "VPU",
+   "name": "Vanguard Utilities ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "PFFA",
+   "name": "Virtus InfraCap U.S. Preferred Stock ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "WEC",
+   "name": "WEC Energy Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "IDU",
+   "name": "iShares U.S. Utilities ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BIIB",
+   "name": "Biogen Inc.",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "LLY",
+   "name": "Eli Lilly and Company",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-10-10"
+  },
+  {
+   "ticker": "MRC",
+   "name": "Merck KGaA",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "REGN",
+   "name": "Regeneron Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "TEVA",
+   "name": "Teva Pharmaceutical Industries Ltd.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "AMGN",
+   "name": "Amgen Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-09-15",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "ROG",
+   "name": "Rogers Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "SN.",
+   "name": "Smith & Nephew",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "IQV",
+   "name": "IQVIA Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-13",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "NVO",
+   "name": "Novo Nordisk A/S",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-10-06"
+  },
+  {
+   "ticker": "UCB",
+   "name": "UCB S.A.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "GPCR",
+   "name": "Structure Therapeutics Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-07",
+   "last_seen": "2026-10-13"
+  },
+  {
+   "ticker": "AZN",
+   "name": "AstraZeneca PLC",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "MRK",
+   "name": "Merck & Co., Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "4503",
+   "name": "Astellas Pharma Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "4568",
+   "name": "Daiichi Sankyo Company, Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "GILD",
+   "name": "Gilead Sciences, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "TMO",
+   "name": "Thermo Fisher Scientific Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  }
+ ]
+}

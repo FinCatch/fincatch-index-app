@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "HTZ",
+   "name": "Hertz Global Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "UNFI",
+   "name": "United Natural Foods, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-09-08"
+  },
+  {
+   "ticker": "APG",
+   "name": "APi Group Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "ALK",
+   "name": "Alaska Air Group, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-02-24",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "FBM",
+   "name": "Foundation Building Materials",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  }
+ ]
+}

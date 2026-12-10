@@ -1,0 +1,47 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "SKYT",
+   "kind": "public",
+   "relationship_count": 61,
+   "first_seen": "2026-01-26",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "AMZN",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "NVDA",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "MSFT",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "GOOG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "GOOGL",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  }
+ ]
+}

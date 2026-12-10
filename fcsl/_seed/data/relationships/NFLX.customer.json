@@ -1,0 +1,77 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AMC",
+   "name": "AMC Entertainment Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-02",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-01-08"
+  },
+  {
+   "ticker": "ARDX",
+   "name": "Ardelyx, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "CNK",
+   "name": "Cinemark Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "GGME",
+   "name": "Invesco Next Gen Media and Gaming ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "4689",
+   "name": "LY Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-07",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "RBLX",
+   "name": "Roblox Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "ROKU",
+   "name": "Roku, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-05-24"
+  },
+  {
+   "ticker": "TTD",
+   "name": "The Trade Desk, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  }
+ ]
+}

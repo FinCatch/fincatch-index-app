@@ -1,0 +1,26 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "MRAM",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-14",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "NVDA",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "SAAB-B",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  }
+ ]
+}

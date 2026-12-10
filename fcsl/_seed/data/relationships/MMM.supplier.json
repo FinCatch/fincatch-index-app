@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 25,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "SOLV",
+   "name": "Solventum Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "CGNX",
+   "name": "Cognex Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-05-13"
+  },
+  {
+   "ticker": "CLH",
+   "name": "Clean Harbors, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "DD",
+   "name": "DuPont de Nemours, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "CC",
+   "name": "The Chemours Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  }
+ ]
+}

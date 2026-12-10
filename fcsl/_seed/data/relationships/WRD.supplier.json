@@ -1,0 +1,47 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "HSAI",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "0992",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-10-13"
+  },
+  {
+   "ticker": "NVDA",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-05-13"
+  },
+  {
+   "ticker": "GELYF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "QCOM",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-05-13"
+  },
+  {
+   "ticker": "BETA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-05-26"
+  }
+ ]
+}

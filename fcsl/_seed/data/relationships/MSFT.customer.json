@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "SBUX",
+   "name": "Starbucks Corporation",
+   "kind": "public",
+   "relationship_count": 18,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-08-25"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-05-09",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-10-09"
+  },
+  {
+   "ticker": "BLKB",
+   "name": "Blackbaud, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "VIRD",
+   "name": "Viridien",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "BABA",
+   "name": "Alibaba Group Holding Limited",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "SPY",
+   "name": "SPDR S&P 500 ETF Trust",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "ARW",
+   "name": "Arrow Electronics, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "ATO",
+   "name": "Atmos Energy Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "MDB",
+   "name": "MongoDB, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "NTRS",
+   "name": "Northern Trust Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "CNXN",
+   "name": "PC Connection, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "EL",
+   "name": "The Est\u00e9e Lauder Companies Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "VVX",
+   "name": "V2X, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-23",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "VGT",
+   "name": "Vanguard Information Technology ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "MGK",
+   "name": "Vanguard Mega Cap Growth ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "VOO",
+   "name": "Vanguard S&P 500 ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-08-16"
+  },
+  {
+   "ticker": "CDL",
+   "name": "VictoryShares US Large Cap High Div Volatility Wtd ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-23"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-02-24",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "2357",
+   "name": "AsusTek Computer Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "BYT",
+   "name": "Bytes Technology Group",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "ESTC",
+   "name": "Elastic N.V.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "FDVV",
+   "name": "Fidelity High Dividend ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "FTEC",
+   "name": "Fidelity MSCI Information Technology Index ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "HRB",
+   "name": "H&R Block, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "HDB",
+   "name": "HDFC Bank",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "IONQ",
+   "name": "IonQ, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "KD",
+   "name": "Kyndryl Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "MFC",
+   "name": "Manulife Financial Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "SPGM",
+   "name": "State Street SPDR Portfolio MSCI Global Stock Market ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "XLK",
+   "name": "Technology Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-06"
+  },
+  {
+   "ticker": "TCEHY",
+   "name": "Tencent Holdings Ltd.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "TACT",
+   "name": "TransAct Technologies Incorporated",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "TFC",
+   "name": "Truist Financial Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-20",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "ULVR",
+   "name": "Unilever",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "VUG",
+   "name": "Vanguard Growth Index Fund ETF Shares",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-08-20"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-11-16"
+  },
+  {
+   "ticker": "AVPT",
+   "name": "AvePoint, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "BAJAJFINSV",
+   "name": "Bajaj Finserv Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-09-21"
+  }
+ ]
+}

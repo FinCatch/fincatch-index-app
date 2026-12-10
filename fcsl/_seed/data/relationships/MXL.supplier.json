@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "UMC",
+   "name": "United Microelectronics Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-04-23"
+  },
+  {
+   "ticker": "WFC",
+   "name": "Wells Fargo & Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-22"
+  }
+ ]
+}

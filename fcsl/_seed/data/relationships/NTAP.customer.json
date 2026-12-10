@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-09-02",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "ARW",
+   "name": "Arrow Electronics, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-31",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "NTNX",
+   "name": "Nutanix, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "SAP",
+   "name": "SAP SE",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-29",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "GIB",
+   "name": "CGI Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-24",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "PLUS",
+   "name": "ePlus inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BOX",
+   "name": "Box, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "IBM",
+   "name": "International Business Machines Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "TEAM",
+   "name": "Atlassian Corporation Plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "ETFC",
+   "name": "E*TRADE Financial Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "CPU",
+   "name": "Computershare Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "EV",
+   "name": "Eaton Vance",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "ERAS",
+   "name": "Erasca, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "GLXY",
+   "name": "Galaxy Digital Holdings Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "RHT",
+   "name": "Red Hat",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SSNC",
+   "name": "SS&C Technologies Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "BK",
+   "name": "The Bank of New York Mellon Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-04-23"
+  },
+  {
+   "ticker": "VNL",
+   "name": "Vinyl Group Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "WISE",
+   "name": "Wise plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-05-11"
+  }
+ ]
+}

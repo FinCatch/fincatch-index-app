@@ -1,0 +1,221 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "ASC",
+   "name": "ASOS plc",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-06"
+  },
+  {
+   "ticker": "NOW",
+   "name": "ServiceNow, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "TRI",
+   "name": "Thomson Reuters Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "URI",
+   "name": "United Rentals, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "CAC",
+   "name": "CAC Group",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "COF",
+   "name": "Capital One Financial",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "CBOE",
+   "name": "Cboe Global Markets",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "DOCU",
+   "name": "DocuSign, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "3659",
+   "name": "NEXON Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "SNY",
+   "name": "Sanofi",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-07-03"
+  },
+  {
+   "ticker": "BLK",
+   "name": "BlackRock, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-02",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "XYZ",
+   "name": "Block, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-02",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "BKNG",
+   "name": "Booking Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "DKNG",
+   "name": "DraftKings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "CLOU",
+   "name": "Global X Cloud Computing ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "HSTM",
+   "name": "HealthStream, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "NESN",
+   "name": "Nestl\u00e9 S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "STX",
+   "name": "Seagate Technology Holdings plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-05-13"
+  },
+  {
+   "ticker": "TENB",
+   "name": "Tenable Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "TRU",
+   "name": "TransUnion",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-14",
+   "last_seen": "2026-06-14"
+  },
+  {
+   "ticker": "ZETA",
+   "name": "Zeta Global Holdings Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  }
+ ]
+}

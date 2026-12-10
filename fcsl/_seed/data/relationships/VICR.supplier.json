@@ -1,0 +1,13 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  }
+ ]
+}

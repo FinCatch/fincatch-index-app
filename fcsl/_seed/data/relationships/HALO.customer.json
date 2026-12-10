@@ -1,0 +1,165 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "ARGX",
+   "name": "argenx SE",
+   "kind": "public",
+   "relationship_count": 30,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-01-06",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "ROG",
+   "name": "Rogers Corporation",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-01-24",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-01-24",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "RHHBY",
+   "name": "RHHBY",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "TAK",
+   "name": "Takeda Pharmaceutical Company Limited",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-10",
+   "last_seen": "2026-10-14"
+  },
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "LLY",
+   "name": "Eli Lilly and Company",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "INCY",
+   "name": "Incyte Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "PFE",
+   "name": "Pfizer Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "ORKA",
+   "name": "Oruka Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "SKYE",
+   "name": "Skye Bioscience, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-10",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "VRTX",
+   "name": "Vertex Pharmaceuticals Incorporated",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "ACRM",
+   "name": "Acumen Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "4519",
+   "name": "Chugai Pharmaceutical Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "GSK",
+   "name": "Goldsky Resources Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "MRUS",
+   "name": "Merus N.V.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-11-24"
+  },
+  {
+   "ticker": "TEVA",
+   "name": "Teva Pharmaceutical Industries Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "RYBHX",
+   "name": "Rydex S&P MidCap 400 Pure Growth Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "VTRS",
+   "name": "Viatris Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  }
+ ]
+}

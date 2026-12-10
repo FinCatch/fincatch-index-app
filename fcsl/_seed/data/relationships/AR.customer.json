@@ -1,0 +1,29 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "AM",
+   "name": "Antero Midstream Corporation",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "KMI",
+   "name": "Kinder Morgan, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "WMB",
+   "name": "The Williams Companies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-24"
+  }
+ ]
+}

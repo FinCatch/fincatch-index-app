@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "AEP",
+   "name": "American Electric Power Company, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "J",
+   "name": "Jacobs Engineering Group Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-11",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "VRT",
+   "name": "Vertiv Holdings Co",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "ETR",
+   "name": "Entergy Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "ABTC",
+   "name": "American Bitcoin Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  }
+ ]
+}

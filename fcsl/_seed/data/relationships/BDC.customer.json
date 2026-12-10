@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "EMR",
+   "name": "Emerson Electric Co.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "WCC",
+   "name": "WESCO International, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  }
+ ]
+}

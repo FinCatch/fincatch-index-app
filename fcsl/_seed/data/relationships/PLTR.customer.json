@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "SRFM",
+   "name": "Surf Air Mobility Inc.",
+   "kind": "public",
+   "relationship_count": 34,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-12-04"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-05-03",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "ZETA",
+   "name": "Zeta Global Holdings Corp.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "STLA",
+   "name": "Stellantis",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "MRCY",
+   "name": "Mercury Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "RXT",
+   "name": "Rackspace Technology",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-09-11"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "GE",
+   "name": "General Electric Company",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-07-05"
+  },
+  {
+   "ticker": "LHX",
+   "name": "L3Harris Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-21",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "GNP",
+   "name": "Grupo Nacional Provincial S.A.B.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "AIR",
+   "name": "AAR Corp.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-18",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "BP",
+   "name": "BP p.l.c.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-12-04"
+  },
+  {
+   "ticker": "LEU",
+   "name": "Centrus Energy Corp.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "RIO",
+   "name": "Rio Tinto",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-12-04"
+  },
+  {
+   "ticker": "STGW",
+   "name": "Stagwell Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-20",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "WMT",
+   "name": "Walmart Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-08-21"
+  },
+  {
+   "ticker": "CMG",
+   "name": "Chipotle Mexican Grill, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-17",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "CLF",
+   "name": "Cleveland-Cliffs Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-05-01"
+  },
+  {
+   "ticker": "ETN",
+   "name": "Eaton Corporation plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "HCA",
+   "name": "HCA Healthcare, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-21",
+   "last_seen": "2026-06-21"
+  },
+  {
+   "ticker": "NVS",
+   "name": "Novartis AG",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "OPTT",
+   "name": "Ocean Power Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "SAP",
+   "name": "SAP SE",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-05",
+   "last_seen": "2026-07-05"
+  },
+  {
+   "ticker": "GLE",
+   "name": "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-23",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "ULTY",
+   "name": "YieldMax Ultra Option Income Strategy ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "AIR.PA",
+   "name": "AIR.PA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  },
+  {
+   "ticker": "AIG",
+   "name": "American International Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "CUBI",
+   "name": "Customers Bancorp, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-15",
+   "last_seen": "2026-10-15"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "PLTU",
+   "name": "Direxion Daily PLTR Bull 2X ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "EHC",
+   "name": "Encompass Health Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-05-01"
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "FIS.MI",
+   "name": "Fabbrica Italiana Sintetici S.p.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-12-01",
+   "last_seen": "2026-12-01"
+  },
+  {
+   "ticker": "RACE",
+   "name": "Ferrari N.V.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-18",
+   "last_seen": "2026-01-18"
+  },
+  {
+   "ticker": "MISL",
+   "name": "First Trust Indxx Aerospace & Defense ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "6702",
+   "name": "Fujitsu Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-18",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "TDAY",
+   "name": "Gannett Co., Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "GIS",
+   "name": "General Mills, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-17",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "AIQ",
+   "name": "Global X Artificial Intelligence & Technology ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "SHLD",
+   "name": "Global X Defense Tech ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "329180",
+   "name": "HD Hyundai",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-01-20"
+  },
+  {
+   "ticker": "010660",
+   "name": "HD Hyundai Oilbank",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-21",
+   "last_seen": "2026-01-21"
+  },
+  {
+   "ticker": "HTZ",
+   "name": "Hertz Global Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "KNTK",
+   "name": "Kinetik Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "LEA",
+   "name": "Lear Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-26",
+   "last_seen": "2026-07-26"
+  },
+  {
+   "ticker": "ONDS",
+   "name": "Ondas Networks Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-10"
+  },
+  {
+   "ticker": "ONMD",
+   "name": "OneMedNet Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  }
+ ]
+}

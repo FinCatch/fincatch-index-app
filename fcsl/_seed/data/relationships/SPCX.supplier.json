@@ -1,0 +1,237 @@
+{
+ "fetched": "2026-12-04",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 62,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-10-21"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "kind": "public",
+   "relationship_count": 26,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "SATS",
+   "name": "EchoStar Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "QCOM",
+   "name": "QUALCOMM Incorporated",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-08-02"
+  },
+  {
+   "ticker": "RDW",
+   "name": "Redwire Space",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-25",
+   "last_seen": "2026-06-22"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "ECHO",
+   "name": "Echo Global Logistics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-08-01"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "HOOD",
+   "name": "Robinhood Markets, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "RKLB",
+   "name": "Rocket Lab USA, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "ARKVX",
+   "name": "ARK Venture Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-12-02",
+   "last_seen": "2026-12-02"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "CHTR",
+   "name": "Charter Communications, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-01",
+   "last_seen": "2026-08-01"
+  },
+  {
+   "ticker": "SPCU",
+   "name": "Defiance Daily Target 2X Long SpaceX ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "XOVR",
+   "name": "ERShares Private-Public Crossover ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "ENB",
+   "name": "Enbridge Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-25",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "EPD",
+   "name": "Enterprise Products Partners L.P.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-25",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "2317",
+   "name": "Hon Hai Precision Industry Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "KTOS",
+   "name": "Kratos Defense & Security Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "MNTS",
+   "name": "Momentus",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "MS",
+   "name": "Morgan Stanley",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "STRLK",
+   "name": "Starlink",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "TMUS",
+   "name": "T-Mobile US, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  },
+  {
+   "ticker": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "GS",
+   "name": "The Goldman Sachs Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  }
+ ]
+}

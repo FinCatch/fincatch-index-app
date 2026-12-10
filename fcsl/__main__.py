@@ -1,0 +1,189 @@
+"""CLI for the FCI workflows.
+
+  python -m fcsl status                       # which signal months exist, capture metadata
+  python -m fcsl usage                        # FinCatch quota (needs FINCATCH_API_KEY)
+  python -m fcsl capture  2026-11             # W1: pull monthly signal snapshot from FinCatch API
+  python -m fcsl select   2026-10             # W2: selection for signal month (incumbents from portfolio/current.json)
+  python -m fcsl rebalance 2026-10 [--nav N]  # W3a: orders to move portfolio/current.json to the new target
+  python -m fcsl review [--file F]            # W3b: weekly FinCatch risk review -> exits + replacements
+  python -m fcsl backtest [--refresh]         # W4: backtest + ablations vs benchmarks
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+
+import pandas as pd
+
+from . import OUTPUT, PORTFOLIO, load_config, market, signals
+from .portfolio import load_holdings, orders, replacements, review_exits, target_weights
+from .selection import select
+
+CURRENT = PORTFOLIO / "current.json"
+
+
+def _market_for(tickers):
+    end = (pd.Timestamp.today() + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    start = (pd.Timestamp.today() - pd.Timedelta(days=60)).strftime("%Y-%m-%d")
+    px, vol = market.prices_volumes(tickers, start, end, refresh=True)
+    return px.ffill(), vol
+
+
+def _selection(month, cfg):
+    snap = signals.load(month, cfg)
+    held = list(load_holdings(CURRENT)["positions"])
+    px, vol = _market_for(sorted(set(snap.ticker) | set(held)))
+    asof = px.index[-1]
+    sector_of = market.sectors([t for t in snap.ticker if t in px.columns])
+    return select(month, snap, px, vol, asof, held, sector_of, cfg), px
+
+
+def cmd_status(_, cfg):
+    for m in signals.months():
+        s = signals.load(m, cfg)
+        meta = signals.meta(m)
+        warn = " (THIN)" if len(s) < cfg["signal"]["min_eligible_warn"] else ""
+        print(f"{m}: {len(s):3d} scored names{warn}  {meta.get('note', '')}")
+
+
+def cmd_select(a, cfg):
+    sel, _ = _selection(a.month, cfg)
+    cols = ["ticker", "signal_rank", "rank", "score", "events", "sector", "adv_usd", "reason", "decision"]
+    t = sel.table[[c for c in cols if c in sel.table]]
+    print(t.to_string(index=False, float_format=lambda x: f"{x:,.3f}" if abs(x) < 100 else f"{x:,.0f}"))
+    print(f"\nSelected {len(sel.tickers)}: {' '.join(sel.tickers)}")
+    for w in sel.warnings:
+        print("WARNING:", w)
+    out = OUTPUT / f"selection-{a.month}.csv"
+    t.to_csv(out, index=False)
+    print(f"saved {out}")
+
+
+def cmd_rebalance(a, cfg):
+    sel, px = _selection(a.month, cfg)
+    holdings = load_holdings(CURRENT)
+    target = target_weights(sel.tickers, cfg)
+    last = px.iloc[-1]
+    if not holdings["positions"] and not a.nav:
+        sys.exit("portfolio/current.json is empty — pass --nav for an initial build")
+    o = orders(holdings, target, last, cfg, nav_override=a.nav)
+    print(o.to_string(index=False))
+    turnover = o.trade_w.abs().sum()
+    print(f"\nturnover {turnover:.1%}  est. cost {turnover * cfg['portfolio']['cost_bps']:.1f} bps"
+          f"  cash after {max(0.0, 1 - target.sum()):.1%}")
+    out = PORTFOLIO / f"orders-{pd.Timestamp.today().date()}.csv"
+    o.to_csv(out, index=False)
+    print(f"saved {out} — review, execute, then update {CURRENT.name}")
+
+
+def cmd_usage(_, cfg):
+    from .fincatch import Client
+    print(Client().usage())
+
+
+def cmd_capture(a, cfg):
+    from .capture import capture
+    df = capture(a.month, cfg, overwrite=a.overwrite)
+    print(df.to_string(index=False))
+    print(f"\ncaptured {len(df)} public names -> data/signals/{a.month}.csv")
+
+
+def cmd_llm_select(a, cfg):
+    from .analyst import VERSIONS, run, run_history
+    s = VERSIONS[a.version]
+    if a.month == "all":
+        return run_history(cfg, s)
+    held = list(load_holdings(CURRENT)["positions"])
+    r = run(a.month, cfg, s, incumbents=held)
+    w = pd.Series(r["weights"]).sort_values(ascending=False)
+    print(f"as of {r['as_of']} via {r['llm']}  (PM: {r['pm_provider']})")
+    print((w * 100).round(1).to_string())
+    print(f"names {len(w)}  cash {r['cash']:.1%}  memo failures {r['memo_failures'] or 'none'}")
+    for f in r["guardrail_fixes"]:
+        print("guardrail:", f)
+    if r["decision"]:
+        print("\nPM notes:", r["decision"]["notes"])
+    print(f"\nFinCatch calls {r['fincatch_calls']}  LLM usage {r['llm_usage']}")
+    print(f"saved output/llm/{r['version']}/{a.month}/decision.json")
+
+
+def cmd_daily(a, cfg):
+    from .daily import pending_sessions, run
+    if not a.catch_up:
+        return print(run(cfg, pd.Timestamp(a.date) if a.date else None, a.book))
+    days = pending_sessions(a.book)
+    if not days:
+        return print("up to date: no completed US session since the last run")
+    for d in days:                      # every missed session in order, so exits and rebalances land on their day
+        print(run(cfg, d, a.book), flush=True)
+
+
+def cmd_export(a, cfg):
+    from .export import write
+    print("wrote", write())
+
+
+def cmd_strategy(a, cfg):
+    from . import strategy
+    if a.action == "new":
+        print("created", strategy.new(a.target), "- edit it, then: python -m fcsl strategy run", f"strategies/{a.target}.json")
+    else:
+        import json
+        if json.loads(open(a.target).read()).get("engine") == "builtin:fcsl":
+            raise SystemExit("fcsl runs on its dedicated pipeline: python -m fcsl backtest / daily / export")
+        strategy.run(a.target)
+
+
+def cmd_review(a, cfg):
+    if a.file:
+        raw = pd.read_csv(a.file, keep_default_na=False, na_values=[""])
+    else:
+        from .review import run
+        held = list(load_holdings(CURRENT)["positions"])
+        if not held:
+            sys.exit("portfolio/current.json has no positions to review")
+        raw = run(held, cfg)
+    rev = review_exits(raw, cfg)
+    print(rev.to_string(index=False))
+    exits = rev[rev.action != "KEEP"].ticker.tolist()
+    if not exits:
+        print("\nno exits triggered")
+        return
+    latest = signals.months()[-1]
+    sel, _ = _selection(latest, cfg)
+    held = [t for t in load_holdings(CURRENT)["positions"] if t not in exits]
+    repl = replacements(sel.table, held, exits, len(exits), cfg)
+    print(f"\nexit: {' '.join(exits)}\nreplace with (from {latest} ranking): {' '.join(repl) or '— hold cash'}")
+
+
+def main():
+    p = argparse.ArgumentParser(prog="fcsl")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("status")
+    sub.add_parser("usage")
+    c = sub.add_parser("capture"); c.add_argument("month"); c.add_argument("--overwrite", action="store_true")
+    s = sub.add_parser("select"); s.add_argument("month")
+    r = sub.add_parser("rebalance"); r.add_argument("month"); r.add_argument("--nav", type=float)
+    v = sub.add_parser("review"); v.add_argument("--file", help="re-apply rules to an edited review CSV")
+    ls = sub.add_parser("llm-select"); ls.add_argument("month")
+    ls.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4-bigcap"])
+    d = sub.add_parser("daily"); d.add_argument("--date")
+    d.add_argument("--catch-up", action="store_true",
+                   help="run every completed US session since the last run (for schedulers; safe to run any time)")
+    d.add_argument("--book", action="append",
+                   help="run only these live books (bigcap, lenses, news, or the app's own; default: all)")
+    sub.add_parser("export")
+    st = sub.add_parser("strategy"); st.add_argument("action", choices=["run", "new"]); st.add_argument("target")
+    b = sub.add_parser("backtest"); b.add_argument("--refresh", action="store_true")
+    a = p.parse_args()
+    cfg = load_config()
+    if a.cmd == "backtest":
+        from .backtest import main as bt
+        bt(cfg, refresh=a.refresh)
+    else:
+        {"status": cmd_status, "usage": cmd_usage, "capture": cmd_capture, "select": cmd_select,
+         "rebalance": cmd_rebalance, "review": cmd_review, "llm-select": cmd_llm_select, "daily": cmd_daily, "export": cmd_export, "strategy": cmd_strategy}[a.cmd](a, cfg)
+
+
+if __name__ == "__main__":
+    main()

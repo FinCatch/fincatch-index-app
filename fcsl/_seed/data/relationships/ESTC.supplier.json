@@ -1,0 +1,26 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "AMZN",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "MSFT",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "GOOG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  }
+ ]
+}

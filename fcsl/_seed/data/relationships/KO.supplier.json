@@ -1,0 +1,149 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "WPP",
+   "name": "WPP plc",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "FMX",
+   "name": "Fomento Econ\u00f3mico Mexicano, S.A.B. de C.V.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "MNST",
+   "name": "Monster Beverage Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "OMC",
+   "name": "Omnicom Group Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-25"
+  },
+  {
+   "ticker": "RIME",
+   "name": "Algorhythm Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-04-27"
+  },
+  {
+   "ticker": "CCEP",
+   "name": "Coca-Cola Europacific Partners",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "BOM:507552",
+   "name": "Foods & Inns Ltd",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-15",
+   "last_seen": "2026-08-15"
+  },
+  {
+   "ticker": "OUT",
+   "name": "OUTFRONT Media Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "SW",
+   "name": "Smurfit Westrock",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "BALL",
+   "name": "Ball Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "IRM",
+   "name": "Iron Mountain Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "KOF",
+   "name": "Kofola \u010ceskoSlovensko a.s.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-05-23"
+  },
+  {
+   "ticker": "SCHD",
+   "name": "Schwab U.S. Dividend Equity ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "WBD",
+   "name": "Warner Bros. Discovery, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-08-26"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CRK",
+   "name": "Comstock Resources, Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "LEW",
+   "name": "Lewis Group Ltd",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-30",
+   "last_seen": "2026-10-07"
+  },
+  {
+   "ticker": "D",
+   "name": "Dominion Energy, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "GE",
+   "name": "General Electric Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "LAZ",
+   "name": "Lazard Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "PWR",
+   "name": "Quanta Services, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-05-20"
+  },
+  {
+   "ticker": "RRC",
+   "name": "Range Resources Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "GS",
+   "name": "The Goldman Sachs Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  }
+ ]
+}

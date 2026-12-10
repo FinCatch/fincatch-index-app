@@ -1,0 +1,26 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "AI",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-10-02"
+  },
+  {
+   "ticker": "GD",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "GOOD",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  }
+ ]
+}

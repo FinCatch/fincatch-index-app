@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "JRSH",
+   "name": "Jerash Holdings",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-08-10",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "DASH",
+   "name": "DoorDash, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "BRZE",
+   "name": "Braze, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-20",
+   "last_seen": "2026-10-20"
+  },
+  {
+   "ticker": "TRLG",
+   "name": "True Religion Apparel, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-02",
+   "last_seen": "2026-09-02"
+  }
+ ]
+}

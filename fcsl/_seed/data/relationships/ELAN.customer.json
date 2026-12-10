@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-12-02",
+ "rows": [
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "DG",
+   "name": "Dollar General Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "TARS",
+   "name": "Tarsus Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "NUZ.AX",
+   "name": "Neurizon Therapeutics Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-19",
+   "last_seen": "2026-06-19"
+  }
+ ]
+}

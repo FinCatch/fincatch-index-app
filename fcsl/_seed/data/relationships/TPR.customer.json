@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "VBR",
+   "name": "Vanguard Small-Cap Value ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "MOV",
+   "name": "Movado Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  }
+ ]
+}

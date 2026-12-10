@@ -1,0 +1,101 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BX",
+   "name": "Blackstone Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-07-26"
+  },
+  {
+   "ticker": "EVRG",
+   "name": "Evergy, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-10-02"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-09-15"
+  },
+  {
+   "ticker": "SU",
+   "name": "Schneider Electric",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "AEP",
+   "name": "American Electric Power Company, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "COMM",
+   "name": "CommScope Holding Company, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-02",
+   "last_seen": "2026-10-02"
+  },
+  {
+   "ticker": "ECL",
+   "name": "Ecolab Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "TTE",
+   "name": "TotalEnergies SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  }
+ ]
+}

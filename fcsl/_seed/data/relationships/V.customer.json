@@ -1,0 +1,301 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "COF",
+   "name": "Capital One Financial",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "XLF",
+   "name": "Financial Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-07-18"
+  },
+  {
+   "ticker": "GPN",
+   "name": "Global Payments Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-15"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-26",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "XYZ",
+   "name": "Block, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-10-03"
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco Wholesale Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "SSNLF",
+   "name": "SSNLF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-20"
+  },
+  {
+   "ticker": "VIRD",
+   "name": "Viridien",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-07",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "AFRM",
+   "name": "Affirm Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "AXISBANK",
+   "name": "Axis Bank",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-30",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "BILL",
+   "name": "Bill.com Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25"
+  },
+  {
+   "ticker": "CARMA",
+   "name": "Carma Technology Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "DBS",
+   "name": "DBS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-08"
+  },
+  {
+   "ticker": "DLX",
+   "name": "Deluxe Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-01-09"
+  },
+  {
+   "ticker": "EVCM",
+   "name": "EverCommerce Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "FNCL",
+   "name": "Fidelity MSCI Financials Index ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "FLYW",
+   "name": "Flywire Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "GBFH",
+   "name": "GBank Financial Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "JPM",
+   "name": "JPMorgan Chase & Co.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "KLAR",
+   "name": "Klarna Group plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "2598",
+   "name": "Lianlian DigiTech Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-18",
+   "last_seen": "2026-11-18"
+  },
+  {
+   "ticker": "NEXN",
+   "name": "Nexxen International Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "RELY",
+   "name": "Remitly Global, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "INDB",
+   "name": "Rockland Trust",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "STBA",
+   "name": "S&T Bancorp, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "SAP",
+   "name": "SAP SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "SEZL",
+   "name": "Sezzle Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-19",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "LUV",
+   "name": "Southwest Airlines Co.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-04-23"
+  },
+  {
+   "ticker": "TJX",
+   "name": "The TJX Companies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "MOAT",
+   "name": "VanEck Morningstar Wide Moat ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "VIGI",
+   "name": "Vanguard International Dividend Appreciation ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  },
+  {
+   "ticker": "WU",
+   "name": "Western Uranium & Vanadium Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "QUAL",
+   "name": "iShares MSCI USA Quality Factor ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "IYJ",
+   "name": "iShares U.S. Industrials ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  }
+ ]
+}

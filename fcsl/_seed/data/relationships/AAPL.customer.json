@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BBY",
+   "name": "Best Buy Co., Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-11-23"
+  },
+  {
+   "ticker": "MTCH",
+   "name": "Match Group, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "RBLX",
+   "name": "Roblox Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "TMUS",
+   "name": "T-Mobile US, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "SNX",
+   "name": "TD SYNNEX Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-10-01"
+  },
+  {
+   "ticker": "VOO",
+   "name": "Vanguard S&P 500 ETF",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-08-16"
+  },
+  {
+   "ticker": "VIRD",
+   "name": "Viridien",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-08",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "SPY",
+   "name": "SPDR S&P 500 ETF Trust",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "GAP",
+   "name": "The Gap, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "VZ",
+   "name": "Verizon Communications Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-09-11",
+   "last_seen": "2026-11-17"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-16",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "AAL",
+   "name": "American Airlines Group Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "VGT",
+   "name": "Vanguard Information Technology ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "MGK",
+   "name": "Vanguard Mega Cap Growth ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "CDL",
+   "name": "VictoryShares US Large Cap High Div Volatility Wtd ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-23"
+  },
+  {
+   "ticker": "APP",
+   "name": "AppLovin Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "DKNG",
+   "name": "DraftKings Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "DUOL",
+   "name": "Duolingo, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "EA",
+   "name": "Electronic Arts Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "FDVV",
+   "name": "Fidelity High Dividend ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "FTEC",
+   "name": "Fidelity MSCI Information Technology Index ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-07-11"
+  },
+  {
+   "ticker": "F",
+   "name": "Ford Motor Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-25",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "FRSH",
+   "name": "Freshworks Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "QQQ",
+   "name": "Invesco QQQ Trust Series 1",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "SPGM",
+   "name": "State Street SPDR Portfolio MSCI Global Stock Market ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "XLK",
+   "name": "Technology Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-06"
+  },
+  {
+   "ticker": "VUG",
+   "name": "Vanguard Growth Index Fund ETF Shares",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "IYW",
+   "name": "iShares U.S. Technology ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "DBX",
+   "name": "Dropbox, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "GRND",
+   "name": "Grindr Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "ROLR",
+   "name": "High Roller Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-19",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "MELI",
+   "name": "MercadoLibre, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-08",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "PINS",
+   "name": "Pinterest, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "SBUX",
+   "name": "Starbucks Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "NZAC",
+   "name": "State Street SPDR MSCI ACWI Climate Paris Aligned ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "SYK",
+   "name": "Stryker Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "VONG",
+   "name": "Vanguard Russell 1000 Growth ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "YEXT",
+   "name": "Yext, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Google)",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "BT.A",
+   "name": "BT Group plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "BUYB",
+   "name": "BUYB ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "PRFG",
+   "name": "Brompton Flaherty & Crumrine Investment Grade Preferred ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "CDW",
+   "name": "CDW Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "CNK",
+   "name": "Cinemark Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "CRUS",
+   "name": "Cirrus Logic, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "CMCSA",
+   "name": "Comcast Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "CHAI",
+   "name": "Core AI Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-12",
+   "last_seen": "2026-06-12"
+  }
+ ]
+}

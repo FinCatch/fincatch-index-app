@@ -1,0 +1,103 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "DG",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "WMT",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "WBA",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "DLTR",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "LTH",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "FDX",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "LOW",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-27",
+   "last_seen": "2026-06-27"
+  },
+  {
+   "ticker": "HD",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "AMZN",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "APO",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "BJ",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "CVS",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-06",
+   "last_seen": "2026-06-06"
+  },
+  {
+   "ticker": "SBUX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "WYNN",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  }
+ ]
+}

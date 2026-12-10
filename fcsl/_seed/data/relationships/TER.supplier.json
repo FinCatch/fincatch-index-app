@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "FLEX",
+   "name": "Flex Ltd",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "TOELY",
+   "name": "Tokyo Electron Limited",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "IFNNY",
+   "name": "Infineon Technologies AG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-30",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "EXEL",
+   "name": "Exelixis, Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "ALLO",
+   "name": "Allogene Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-02",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "ETON",
+   "name": "Eton Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "INCY",
+   "name": "Incyte Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "CDNA",
+   "name": "CareDx, Inc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "ELDN",
+   "name": "Eledon Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-17",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "ROG",
+   "name": "Rogers Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "RNAZ",
+   "name": "TransCode Therapeutics Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-13",
+   "last_seen": "2026-10-13"
+  }
+ ]
+}

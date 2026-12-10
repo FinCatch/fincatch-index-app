@@ -1,0 +1,173 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "EXEL",
+   "name": "Exelixis, Inc.",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "OGN",
+   "name": "Organon & Co.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "SCHD",
+   "name": "Schwab U.S. Dividend Equity ETF",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-08-16"
+  },
+  {
+   "ticker": "300122",
+   "name": "Chongqing Zhifei Biological Products Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-09-08"
+  },
+  {
+   "ticker": "ERAS",
+   "name": "Erasca, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "BCAX",
+   "name": "Bicara Therapeutics Inc. Common Stock",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "AZN",
+   "name": "AstraZeneca PLC",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "BINV",
+   "name": "BioInvent International AB",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-04-21"
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "GILD",
+   "name": "Gilead Sciences, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-08",
+   "last_seen": "2026-09-15"
+  },
+  {
+   "ticker": "ADAG",
+   "name": "Adagene Inc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "AUROPHARMA",
+   "name": "Aurobindo Pharma",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "CADL",
+   "name": "Candel Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": null,
+   "name": "Cipla",
+   "kind": "private",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "IMCR",
+   "name": "Immunocore Holdings plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-31",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "KRYS",
+   "name": "Krystal Biotech, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "LGND",
+   "name": "Ligand Pharmaceuticals Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "PPH",
+   "name": "PPHE Hotel Group Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "VHT",
+   "name": "Vanguard Health Care ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "VTRS",
+   "name": "Viatris Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AZAD",
+   "name": "Azad Engineering Ltd",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "GTLS",
+   "name": "Chart Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-13",
+   "last_seen": "2026-09-13"
+  },
+  {
+   "ticker": "HWM",
+   "name": "Howmet Aerospace Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "HLX",
+   "name": "Helix Energy Solutions Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "HP",
+   "name": "Helmerich & Payne, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  }
+ ]
+}

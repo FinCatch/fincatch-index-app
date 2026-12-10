@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "HXL",
+   "name": "Hexcel Corporation",
+   "kind": "public",
+   "relationship_count": 62,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-11-21"
+  },
+  {
+   "ticker": "GE",
+   "name": "General Electric Company",
+   "kind": "public",
+   "relationship_count": 46,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "ATRO",
+   "name": "Astronics Corporation",
+   "kind": "public",
+   "relationship_count": 45,
+   "first_seen": "2026-01-02",
+   "last_seen": "2026-10-20"
+  },
+  {
+   "ticker": "ATI",
+   "name": "ATI Inc.",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "HWM",
+   "name": "Howmet Aerospace Inc.",
+   "kind": "public",
+   "relationship_count": 21,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-10-23"
+  },
+  {
+   "ticker": "SPR",
+   "name": "Spirit AeroSystems Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "AIN",
+   "name": "Albany International Corp.",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX Corporation",
+   "kind": "public",
+   "relationship_count": 16,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-09-15"
+  },
+  {
+   "ticker": "DCO",
+   "name": "Ducommun Incorporated",
+   "kind": "public",
+   "relationship_count": 13,
+   "first_seen": "2026-05-02",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "CRS",
+   "name": "Carpenter Technology Corporation",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-10-22"
+  },
+  {
+   "ticker": "TDG",
+   "name": "TransDigm Group Incorporated",
+   "kind": "public",
+   "relationship_count": 10,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "KTOS",
+   "name": "Kratos Defense & Security Solutions, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "GXO",
+   "name": "GXO Logistics, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "WWD",
+   "name": "Woodward, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-02-11",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "GNTX",
+   "name": "Gentex Corporation",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-24",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "LOAR",
+   "name": "Loar Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-02",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "RR.",
+   "name": "Rolls-Royce Holdings plc",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "FTAI",
+   "name": "FTAI Aviation Ltd.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-09-15"
+  },
+  {
+   "ticker": "IA",
+   "name": "Innovative Aerosystems",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "AADX",
+   "name": "Applied Aerospace & Defense, Inc",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "CW",
+   "name": "Curtiss-Wright Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-26",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "PH",
+   "name": "Parker-Hannifin Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "RBC",
+   "name": "RBC Bearings Incorporated",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "GILT",
+   "name": "Gilat Satellite Networks Ltd.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-10-17"
+  },
+  {
+   "ticker": "MTRN",
+   "name": "Materion Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "MOG.A",
+   "name": "Moog Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "APEMY",
+   "name": "Aperam",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "ESE",
+   "name": "ESCO Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-08",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "HON",
+   "name": "Honeywell International Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "ITT",
+   "name": "ITT Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-05-06"
+  },
+  {
+   "ticker": "KALU",
+   "name": "Kaiser Aluminum Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "LAT",
+   "name": "Latecoere",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "MPTI",
+   "name": "M-Tron Industries Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-29",
+   "last_seen": "2026-08-29"
+  },
+  {
+   "ticker": "MAL",
+   "name": "Magellan Aerospace Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "ODYS",
+   "name": "Odysight.ai Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "RDW",
+   "name": "Redwire Space",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "S63",
+   "name": "ST Engineering",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "AET",
+   "name": "Aetna Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-09",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "ARNC",
+   "name": "Arconic Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "BAESY",
+   "name": "BAE Systems",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "CSTM",
+   "name": "Constellium SE",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "ESAB",
+   "name": "ESAB Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "IRM",
+   "name": "Iron Mountain Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-04-27"
+  },
+  {
+   "ticker": "MOBX",
+   "name": "Mobix Labs, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-12",
+   "last_seen": "2026-05-12"
+  },
+  {
+   "ticker": "PKE",
+   "name": "Park Aerospace Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "ALOY",
+   "name": "REalloys Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "SAFRY",
+   "name": "Safran SA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "SEYE",
+   "name": "Smart Eye AB",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-26",
+   "last_seen": "2026-11-26"
+  }
+ ]
+}

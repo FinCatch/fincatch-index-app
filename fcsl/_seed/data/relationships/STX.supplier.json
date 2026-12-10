@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "FRSH",
+   "name": "Freshworks Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "6762",
+   "name": "TDK Corporation",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-16"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-04",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-13",
+   "last_seen": "2026-05-13"
+  },
+  {
+   "ticker": "6502",
+   "name": "Toshiba Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-05",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "WDC",
+   "name": "Western Digital Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-08"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CP",
+   "name": "Canadian Pacific Kansas City",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-21",
+   "last_seen": "2026-08-08"
+  },
+  {
+   "ticker": "UNP",
+   "name": "Union Pacific Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "VALE",
+   "name": "Vale S.A.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "CSX",
+   "name": "CSX Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "NSC",
+   "name": "Norfolk Southern Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "BHP",
+   "name": "BHP Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  },
+  {
+   "ticker": "7012",
+   "name": "Kawasaki Heavy Industries, Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "RIO",
+   "name": "Rio Tinto",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-06-08"
+  }
+ ]
+}

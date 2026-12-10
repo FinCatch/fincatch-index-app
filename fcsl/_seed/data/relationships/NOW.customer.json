@@ -1,0 +1,181 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "KORE",
+   "name": "KORE Group Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "KEYS",
+   "name": "Keysight Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "NSEI:LTM",
+   "name": "LTM Limited",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "STGW",
+   "name": "Stagwell Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "BWLK",
+   "name": "Boardwalktech Software Corp",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "EXPN",
+   "name": "Experian plc",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-09",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "6501",
+   "name": "Hitachi, Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "HON",
+   "name": "Honeywell International Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "IHG",
+   "name": "InterContinental Hotels Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "KD",
+   "name": "Kyndryl Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "9613",
+   "name": "NTT Data",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "NESN",
+   "name": "Nestl\u00e9 S.A.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-28",
+   "last_seen": "2026-10-28"
+  },
+  {
+   "ticker": "PYPL",
+   "name": "PayPal Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "RMNI",
+   "name": "Rimini Street, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-01-22"
+  },
+  {
+   "ticker": "TECHM",
+   "name": "Tech Mahindra",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "ULTA",
+   "name": "Ulta Beauty, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-05-05"
+  },
+  {
+   "ticker": "UIS",
+   "name": "Unisys Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  }
+ ]
+}

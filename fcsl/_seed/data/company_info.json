@@ -1,0 +1,2728 @@
+{
+ "A": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Agilent Technologies, Inc.",
+  "market_cap": 49439887360,
+  "type": "EQUITY"
+ },
+ "AA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Alcoa Corporation",
+  "market_cap": 9307577344,
+  "type": "EQUITY"
+ },
+ "AAL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "American Airlines Group Inc.",
+  "market_cap": 8428506624,
+  "type": "EQUITY"
+ },
+ "AAOI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Applied Optoelectronics, Inc.",
+  "market_cap": 3581813248,
+  "type": "EQUITY"
+ },
+ "AAPL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Apple Inc.",
+  "market_cap": 5074783305728,
+  "type": "EQUITY"
+ },
+ "ABBV": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "AbbVie Inc.",
+  "market_cap": 501189935104,
+  "type": "EQUITY"
+ },
+ "ABNB": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Airbnb, Inc.",
+  "market_cap": 103111081984,
+  "type": "EQUITY"
+ },
+ "ABT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Abbott Laboratories",
+  "market_cap": 179896778752,
+  "type": "EQUITY"
+ },
+ "ACN": {
+  "fetched": "2026-11-20",
+  "country": "Ireland",
+  "name": "Accenture plc",
+  "market_cap": 129123401728,
+  "type": "EQUITY"
+ },
+ "ADBE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Adobe Inc.",
+  "market_cap": 86277849088,
+  "type": "EQUITY"
+ },
+ "ADI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Analog Devices, Inc.",
+  "market_cap": 182894395392,
+  "type": "EQUITY"
+ },
+ "ADM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Archer-Daniels-Midland Company",
+  "market_cap": 31948453888,
+  "type": "EQUITY"
+ },
+ "ADP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Automatic Data Processing, Inc.",
+  "market_cap": 118897590272,
+  "type": "EQUITY"
+ },
+ "AEIS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Advanced Energy Industries, Inc.",
+  "market_cap": 8591898624,
+  "type": "EQUITY"
+ },
+ "AEM": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "Agnico Eagle Mines Limited",
+  "market_cap": 79997681664,
+  "type": "EQUITY"
+ },
+ "AEP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "American Electric Power Company, Inc.",
+  "market_cap": 68049457152,
+  "type": "EQUITY"
+ },
+ "AFRM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Affirm Holdings, Inc.",
+  "market_cap": 19293284352,
+  "type": "EQUITY"
+ },
+ "AG": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "First Majestic Silver Corp.",
+  "market_cap": 5581348352,
+  "type": "EQUITY"
+ },
+ "AKAM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Akamai Technologies, Inc.",
+  "market_cap": 13227256832,
+  "type": "EQUITY"
+ },
+ "ALAB": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Astera Labs, Inc.",
+  "market_cap": 36983889920,
+  "type": "EQUITY"
+ },
+ "ALB": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Albemarle Corporation",
+  "market_cap": 9786556416,
+  "type": "EQUITY"
+ },
+ "AMAT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Applied Materials, Inc.",
+  "market_cap": 268973981696,
+  "type": "EQUITY"
+ },
+ "AMD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Advanced Micro Devices, Inc.",
+  "market_cap": 809641574400,
+  "type": "EQUITY"
+ },
+ "AME": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "AMETEK, Inc.",
+  "market_cap": 53006856192,
+  "type": "EQUITY"
+ },
+ "AMGN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Amgen Inc.",
+  "market_cap": 237362790400,
+  "type": "EQUITY"
+ },
+ "AMKR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Amkor Technology, Inc.",
+  "market_cap": 8457762304,
+  "type": "EQUITY"
+ },
+ "AMZN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Amazon.com, Inc.",
+  "market_cap": 2782977327104,
+  "type": "EQUITY"
+ },
+ "ANET": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Arista Networks, Inc.",
+  "market_cap": 239528443904,
+  "type": "EQUITY"
+ },
+ "APA": {
+  "fetched": "2026-12-09",
+  "country": "United States",
+  "name": "APA Corporation",
+  "market_cap": 15004935168,
+  "type": "EQUITY"
+ },
+ "APH": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Amphenol Corporation",
+  "market_cap": 186700857344,
+  "type": "EQUITY"
+ },
+ "APLD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Applied Digital Corporation",
+  "market_cap": 4227372032,
+  "type": "EQUITY"
+ },
+ "APP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "AppLovin Corporation",
+  "market_cap": 125577658368,
+  "type": "EQUITY"
+ },
+ "ARES": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Ares Management Corporation",
+  "market_cap": 41301991424,
+  "type": "EQUITY"
+ },
+ "ARGX": {
+  "fetched": "2026-11-20",
+  "country": "Netherlands",
+  "name": "argenx SE",
+  "market_cap": 59241193472,
+  "type": "EQUITY"
+ },
+ "ARM": {
+  "fetched": "2026-11-20",
+  "country": "United Kingdom",
+  "name": "Arm Holdings plc",
+  "market_cap": 189571891200,
+  "type": "EQUITY"
+ },
+ "ASML": {
+  "fetched": "2026-11-20",
+  "country": "Netherlands",
+  "name": "ASML Holding N.V.",
+  "market_cap": 522703503360,
+  "type": "EQUITY"
+ },
+ "ASX": {
+  "fetched": "2026-11-20",
+  "country": "Taiwan",
+  "name": "ASE Technology Holding Co., Ltd.",
+  "market_cap": 67308924928,
+  "type": "EQUITY"
+ },
+ "ATI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "ATI Inc.",
+  "market_cap": 23679330304,
+  "type": "EQUITY"
+ },
+ "AVAV": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "AeroVironment, Inc.",
+  "market_cap": 4874213888,
+  "type": "EQUITY"
+ },
+ "AVGO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Broadcom Inc.",
+  "market_cap": 1654778757120,
+  "type": "EQUITY"
+ },
+ "AXON": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Axon Enterprise, Inc.",
+  "market_cap": 24998215680,
+  "type": "EQUITY"
+ },
+ "AXP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "American Express Company",
+  "market_cap": 208615424000,
+  "type": "EQUITY"
+ },
+ "AXTI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "AXT, Inc.",
+  "market_cap": 2289766656,
+  "type": "EQUITY"
+ },
+ "AZN": {
+  "fetched": "2026-11-20",
+  "country": "United Kingdom",
+  "name": "AstraZeneca PLC",
+  "market_cap": 272046473216,
+  "type": "EQUITY"
+ },
+ "BA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Boeing Company",
+  "market_cap": 127196135424,
+  "type": "EQUITY"
+ },
+ "BABA": {
+  "fetched": "2026-11-20",
+  "country": "China",
+  "name": "Alibaba Group Holding Limited",
+  "market_cap": 207254028288,
+  "type": "EQUITY"
+ },
+ "BAC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Bank of America Corporation",
+  "market_cap": 335143141376,
+  "type": "EQUITY"
+ },
+ "BDX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Becton, Dickinson and Company",
+  "market_cap": 57931227136,
+  "type": "EQUITY"
+ },
+ "BE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Bloom Energy Corporation",
+  "market_cap": 49702850560,
+  "type": "EQUITY"
+ },
+ "BIDU": {
+  "fetched": "2026-11-20",
+  "country": "China",
+  "name": "Baidu, Inc.",
+  "market_cap": 22604978176,
+  "type": "EQUITY"
+ },
+ "BIIB": {
+  "fetched": "2026-12-09",
+  "country": "United States",
+  "name": "Biogen Inc.",
+  "market_cap": 44354936832,
+  "type": "EQUITY"
+ },
+ "BKH": {
+  "fetched": "2026-11-20"
+ },
+ "BKNG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Booking Holdings Inc.",
+  "market_cap": 109562077184,
+  "type": "EQUITY"
+ },
+ "BKR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Baker Hughes Company",
+  "market_cap": 46346969088,
+  "type": "EQUITY"
+ },
+ "BLK": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "BlackRock, Inc.",
+  "market_cap": 175395684352,
+  "type": "EQUITY"
+ },
+ "BMNR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Bitmine Immersion Technologies, Inc.",
+  "market_cap": 9440616448,
+  "type": "EQUITY"
+ },
+ "BMY": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Bristol-Myers Squibb Company",
+  "market_cap": 119251968000,
+  "type": "EQUITY"
+ },
+ "BN": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "Brookfield Corporation",
+  "market_cap": 86677880832,
+  "type": "EQUITY"
+ },
+ "BP": {
+  "fetched": "2026-11-20",
+  "country": "United Kingdom",
+  "name": "BP p.l.c.",
+  "market_cap": 111293923328,
+  "type": "EQUITY"
+ },
+ "BRK-B": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Berkshire Hathaway Inc.",
+  "market_cap": 1215309938688,
+  "type": "EQUITY"
+ },
+ "BSX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Boston Scientific Corporation",
+  "market_cap": 62312857600,
+  "type": "EQUITY"
+ },
+ "BX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Blackstone Inc.",
+  "market_cap": 143174975488,
+  "type": "EQUITY"
+ },
+ "C": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Citigroup Inc.",
+  "market_cap": 190811963392,
+  "type": "EQUITY"
+ },
+ "CAH": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cardinal Health, Inc.",
+  "market_cap": 62947758080,
+  "type": "EQUITY"
+ },
+ "CASY": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Casey's General Stores, Inc.",
+  "market_cap": 25336195072,
+  "type": "EQUITY"
+ },
+ "CAT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Caterpillar Inc.",
+  "market_cap": 245897379840,
+  "type": "EQUITY"
+ },
+ "CB": {
+  "fetched": "2026-11-20",
+  "country": "Switzerland",
+  "name": "Chubb Limited",
+  "market_cap": 141411336192,
+  "type": "EQUITY"
+ },
+ "CBOE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cboe Global Markets, Inc.",
+  "market_cap": 37317881856,
+  "type": "EQUITY"
+ },
+ "CBRS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cerebras Systems Inc.",
+  "market_cap": 21131571200,
+  "type": "EQUITY"
+ },
+ "CCJ": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "Cameco Corporation",
+  "market_cap": 26750435328,
+  "type": "EQUITY"
+ },
+ "CCL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Carnival Corporation Ltd.",
+  "market_cap": 37070901248,
+  "type": "EQUITY"
+ },
+ "CDE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Coeur Mining, Inc.",
+  "market_cap": 11792765952,
+  "type": "EQUITY"
+ },
+ "CDNS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cadence Design Systems, Inc.",
+  "market_cap": 83652673536,
+  "type": "EQUITY"
+ },
+ "CEG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Constellation Energy Corporation",
+  "market_cap": 88615895040,
+  "type": "EQUITY"
+ },
+ "CELH": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Celsius Holdings, Inc.",
+  "market_cap": 7697089536,
+  "type": "EQUITY"
+ },
+ "CF": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "CF Industries Holdings, Inc.",
+  "market_cap": 16933941248,
+  "type": "EQUITY"
+ },
+ "CFG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Citizens Financial Group, Inc.",
+  "market_cap": 25365491712,
+  "type": "EQUITY"
+ },
+ "CHTR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Charter Communications, Inc.",
+  "market_cap": 23846084608,
+  "type": "EQUITY"
+ },
+ "CIEN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Ciena Corporation",
+  "market_cap": 37243174912,
+  "type": "EQUITY"
+ },
+ "CIFR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cipher Digital Inc.",
+  "market_cap": 2957245952,
+  "type": "EQUITY"
+ },
+ "CLS": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "Celestica Inc.",
+  "market_cap": 30295838720,
+  "type": "EQUITY"
+ },
+ "CMCSA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Comcast Corporation",
+  "market_cap": 88278016000,
+  "type": "EQUITY"
+ },
+ "CME": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "CME Group Inc.",
+  "market_cap": 109638729728,
+  "type": "EQUITY"
+ },
+ "CMG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Chipotle Mexican Grill, Inc.",
+  "market_cap": 45918588928,
+  "type": "EQUITY"
+ },
+ "CMI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cummins Inc.",
+  "market_cap": 57703030784,
+  "type": "EQUITY"
+ },
+ "CNC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Centene Corporation",
+  "market_cap": 32466561024,
+  "type": "EQUITY"
+ },
+ "CNP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "CenterPoint Energy, Inc.",
+  "market_cap": 25931849728,
+  "type": "EQUITY"
+ },
+ "CNQ": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "Canadian Natural Resources Limited",
+  "market_cap": 90970308608,
+  "type": "EQUITY"
+ },
+ "COF": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Capital One Financial Corporation",
+  "market_cap": 109334667264,
+  "type": "EQUITY"
+ },
+ "COHR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Coherent Corp.",
+  "market_cap": 42334298112,
+  "type": "EQUITY"
+ },
+ "COIN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Coinbase Global, Inc.",
+  "market_cap": 28824795136,
+  "type": "EQUITY"
+ },
+ "COP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "ConocoPhillips",
+  "market_cap": 159603425280,
+  "type": "EQUITY"
+ },
+ "CORZ": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Core Scientific, Inc.",
+  "market_cap": 4305075200,
+  "type": "EQUITY"
+ },
+ "COST": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Costco Wholesale Corporation",
+  "market_cap": 484708155392,
+  "type": "EQUITY"
+ },
+ "CRDO": {
+  "fetched": "2026-11-20",
+  "country": "Cayman Islands",
+  "name": "Credo Technology Group Holding Ltd",
+  "market_cap": 22133219328,
+  "type": "EQUITY"
+ },
+ "CRM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Salesforce, Inc.",
+  "market_cap": 150864134144,
+  "type": "EQUITY"
+ },
+ "CRS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Carpenter Technology Corporation",
+  "market_cap": 13268989952,
+  "type": "EQUITY"
+ },
+ "CRWD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "CrowdStrike Holdings, Inc.",
+  "market_cap": 249287180288,
+  "type": "EQUITY"
+ },
+ "CRWV": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "CoreWeave, Inc.",
+  "market_cap": 24975605760,
+  "type": "EQUITY"
+ },
+ "CSCO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cisco Systems, Inc.",
+  "market_cap": 373349810176,
+  "type": "EQUITY"
+ },
+ "CSX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "CSX Corporation",
+  "market_cap": 92133048320,
+  "type": "EQUITY"
+ },
+ "CTAS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cintas Corporation",
+  "market_cap": 86927679488,
+  "type": "EQUITY"
+ },
+ "CVE": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "Cenovus Energy Inc.",
+  "market_cap": 49086873600,
+  "type": "EQUITY"
+ },
+ "CVNA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Carvana Co.",
+  "market_cap": 170772529152,
+  "type": "EQUITY"
+ },
+ "CVS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "CVS Health Corporation",
+  "market_cap": 102409117696,
+  "type": "EQUITY"
+ },
+ "CVX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Chevron Corporation",
+  "market_cap": 402933874688,
+  "type": "EQUITY"
+ },
+ "D": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Dominion Energy, Inc.",
+  "market_cap": 58623082496,
+  "type": "EQUITY"
+ },
+ "DAL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Delta Air Lines, Inc.",
+  "market_cap": 54718570496,
+  "type": "EQUITY"
+ },
+ "DDOG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Datadog, Inc.",
+  "market_cap": 60099145728,
+  "type": "EQUITY"
+ },
+ "DE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Deere & Company",
+  "market_cap": 168486223872,
+  "type": "EQUITY"
+ },
+ "DELL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Dell Technologies Inc.",
+  "market_cap": 198716915712,
+  "type": "EQUITY"
+ },
+ "DG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Dollar General Corporation",
+  "market_cap": 29454544896,
+  "type": "EQUITY"
+ },
+ "DHI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "D.R. Horton, Inc.",
+  "market_cap": 38717575168,
+  "type": "EQUITY"
+ },
+ "DHR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Danaher Corporation",
+  "market_cap": 160095469568,
+  "type": "EQUITY"
+ },
+ "DINO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "HF Sinclair Corporation",
+  "market_cap": 15187009536,
+  "type": "EQUITY"
+ },
+ "DIS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Walt Disney Company",
+  "market_cap": 205390577664,
+  "type": "EQUITY"
+ },
+ "DLR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Digital Realty Trust, Inc.",
+  "market_cap": 66996113408,
+  "type": "EQUITY"
+ },
+ "DOCN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "DigitalOcean Holdings, Inc.",
+  "market_cap": 9096374272,
+  "type": "EQUITY"
+ },
+ "DOW": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Dow Inc.",
+  "market_cap": 21897428992,
+  "type": "EQUITY"
+ },
+ "DPZ": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Domino's Pizza, Inc.",
+  "market_cap": 11588622336,
+  "type": "EQUITY"
+ },
+ "DRI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Darden Restaurants, Inc.",
+  "market_cap": 26181341184,
+  "type": "EQUITY"
+ },
+ "DUK": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Duke Energy Corporation",
+  "market_cap": 100473208832,
+  "type": "EQUITY"
+ },
+ "DVN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Devon Energy Corporation",
+  "market_cap": 47924985856,
+  "type": "EQUITY"
+ },
+ "DXCM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "DexCom, Inc.",
+  "market_cap": 29906933760,
+  "type": "EQUITY"
+ },
+ "ECL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Ecolab Inc.",
+  "market_cap": 83388678144,
+  "type": "EQUITY"
+ },
+ "EL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Est\u00e9e Lauder Companies Inc.",
+  "market_cap": 36874371072,
+  "type": "EQUITY"
+ },
+ "ELV": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Elevance Health, Inc.",
+  "market_cap": 84296368128,
+  "type": "EQUITY"
+ },
+ "EME": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "EMCOR Group, Inc.",
+  "market_cap": 27848857600,
+  "type": "EQUITY"
+ },
+ "ENTG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Entegris, Inc.",
+  "market_cap": 21107791872,
+  "type": "EQUITY"
+ },
+ "EOG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "EOG Resources, Inc.",
+  "market_cap": 77508206592,
+  "type": "EQUITY"
+ },
+ "EQIX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Equinix, Inc.",
+  "market_cap": 100775059456,
+  "type": "EQUITY"
+ },
+ "EQT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "EQT Corporation",
+  "market_cap": 30839586816,
+  "type": "EQUITY"
+ },
+ "ET": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Energy Transfer LP",
+  "market_cap": 65819660288,
+  "type": "EQUITY"
+ },
+ "ETN": {
+  "fetched": "2026-11-20",
+  "country": "Ireland",
+  "name": "Eaton Corporation plc",
+  "market_cap": 128426450944,
+  "type": "EQUITY"
+ },
+ "EW": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Edwards Lifesciences Corporation",
+  "market_cap": 59730997248,
+  "type": "EQUITY"
+ },
+ "EXC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Exelon Corporation",
+  "market_cap": 47005007872,
+  "type": "EQUITY"
+ },
+ "EXE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Expand Energy Corporation",
+  "market_cap": 19040124928,
+  "type": "EQUITY"
+ },
+ "EXPE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Expedia Group, Inc.",
+  "market_cap": 28361787392,
+  "type": "EQUITY"
+ },
+ "F": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Ford Motor Company",
+  "market_cap": 44883763200,
+  "type": "EQUITY"
+ },
+ "FANG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Diamondback Energy, Inc.",
+  "market_cap": 49348501504,
+  "type": "EQUITY"
+ },
+ "FCX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Freeport-McMoRan Inc.",
+  "market_cap": 70484058112,
+  "type": "EQUITY"
+ },
+ "FICO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Fair Isaac Corporation",
+  "market_cap": 14488571904,
+  "type": "EQUITY"
+ },
+ "FIS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Fidelity National Information Services, Inc.",
+  "market_cap": 13371297792,
+  "type": "EQUITY"
+ },
+ "FITB": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Fifth Third Bancorp",
+  "market_cap": 45950386176,
+  "type": "EQUITY"
+ },
+ "FIX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Comfort Systems USA, Inc.",
+  "market_cap": 38974996480,
+  "type": "EQUITY"
+ },
+ "FLEX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Flex Ltd.",
+  "market_cap": 27421380608,
+  "type": "EQUITY"
+ },
+ "FLY": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Firefly Aerospace Inc.",
+  "market_cap": 3352674048,
+  "type": "EQUITY"
+ },
+ "FSLR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "First Solar, Inc.",
+  "market_cap": 16331760640,
+  "type": "EQUITY"
+ },
+ "FTAI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "FTAI Aviation Ltd.",
+  "market_cap": 17198352384,
+  "type": "EQUITY"
+ },
+ "FTI": {
+  "fetched": "2026-11-20",
+  "country": "United Kingdom",
+  "name": "TechnipFMC plc",
+  "market_cap": 23835484160,
+  "type": "EQUITY"
+ },
+ "FTNT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Fortinet, Inc.",
+  "market_cap": 96584949760,
+  "type": "EQUITY"
+ },
+ "GD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "General Dynamics Corporation",
+  "market_cap": 93859504128,
+  "type": "EQUITY"
+ },
+ "GE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "GE Aerospace",
+  "market_cap": 329515270144,
+  "type": "EQUITY"
+ },
+ "GEV": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "GE Vernova Inc.",
+  "market_cap": 200169979904,
+  "type": "EQUITY"
+ },
+ "GFS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "GLOBALFOUNDRIES Inc.",
+  "market_cap": 21707055104,
+  "type": "EQUITY"
+ },
+ "GH": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Guardant Health, Inc.",
+  "market_cap": 19696283648,
+  "type": "EQUITY"
+ },
+ "GILD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Gilead Sciences, Inc.",
+  "market_cap": 206553579520,
+  "type": "EQUITY"
+ },
+ "GLW": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Corning Incorporated",
+  "market_cap": 91282677760,
+  "type": "EQUITY"
+ },
+ "GM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "General Motors Company",
+  "market_cap": 68960165888,
+  "type": "EQUITY"
+ },
+ "GOOG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Alphabet Inc.",
+  "market_cap": 3331919708160,
+  "type": "EQUITY"
+ },
+ "GOOGL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Alphabet Inc.",
+  "market_cap": 3352081989632,
+  "type": "EQUITY"
+ },
+ "GPN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Global Payments Inc.",
+  "market_cap": 22102382592,
+  "type": "EQUITY"
+ },
+ "GS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Goldman Sachs Group, Inc.",
+  "market_cap": 244456980480,
+  "type": "EQUITY"
+ },
+ "HAL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Halliburton Company",
+  "market_cap": 26244718592,
+  "type": "EQUITY"
+ },
+ "HCA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "HCA Healthcare, Inc.",
+  "market_cap": 96159481856,
+  "type": "EQUITY"
+ },
+ "HD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Home Depot, Inc.",
+  "market_cap": 335902113792,
+  "type": "EQUITY"
+ },
+ "HL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Hecla Mining Company",
+  "market_cap": 7490317312,
+  "type": "EQUITY"
+ },
+ "HON": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Honeywell International Inc.",
+  "market_cap": 69133377536,
+  "type": "EQUITY"
+ },
+ "HOOD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Robinhood Markets, Inc.",
+  "market_cap": 61818728448,
+  "type": "EQUITY"
+ },
+ "HPE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Hewlett Packard Enterprise Company",
+  "market_cap": 60386377728,
+  "type": "EQUITY"
+ },
+ "HUM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Humana Inc.",
+  "market_cap": 45639233536,
+  "type": "EQUITY"
+ },
+ "HUT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Hut 8 Corp.",
+  "market_cap": 6698095104,
+  "type": "EQUITY"
+ },
+ "HWM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Howmet Aerospace Inc.",
+  "market_cap": 86757588992,
+  "type": "EQUITY"
+ },
+ "IBKR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Interactive Brokers Group, Inc.",
+  "market_cap": 128895582208,
+  "type": "EQUITY"
+ },
+ "IBM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "International Business Machines Corporation",
+  "market_cap": 211593658368,
+  "type": "EQUITY"
+ },
+ "ICE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Intercontinental Exchange, Inc.",
+  "market_cap": 95497732096,
+  "type": "EQUITY"
+ },
+ "ILMN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Illumina, Inc.",
+  "market_cap": 30339035136,
+  "type": "EQUITY"
+ },
+ "INSM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Insmed Incorporated",
+  "market_cap": 31691679744,
+  "type": "EQUITY"
+ },
+ "INTC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Intel Corporation",
+  "market_cap": 296151810048,
+  "type": "EQUITY"
+ },
+ "INTU": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Intuit Inc.",
+  "market_cap": 82848505856,
+  "type": "EQUITY"
+ },
+ "IONQ": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "IonQ, Inc.",
+  "market_cap": 10512047104,
+  "type": "EQUITY"
+ },
+ "IQV": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "IQVIA Holdings Inc.",
+  "market_cap": 41290641408,
+  "type": "EQUITY"
+ },
+ "IREN": {
+  "fetched": "2026-11-20",
+  "country": "Australia",
+  "name": "IREN Limited",
+  "market_cap": 6114989568,
+  "type": "EQUITY"
+ },
+ "ISRG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Intuitive Surgical, Inc.",
+  "market_cap": 141167181824,
+  "type": "EQUITY"
+ },
+ "JBL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Jabil Inc.",
+  "market_cap": 25377030144,
+  "type": "EQUITY"
+ },
+ "JCI": {
+  "fetched": "2026-11-20",
+  "country": "Ireland",
+  "name": "Johnson Controls International plc",
+  "market_cap": 81627168768,
+  "type": "EQUITY"
+ },
+ "JNJ": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Johnson & Johnson",
+  "market_cap": 643088908288,
+  "type": "EQUITY"
+ },
+ "JOBY": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Joby Aviation, Inc.",
+  "market_cap": 3995404032,
+  "type": "EQUITY"
+ },
+ "JPM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "JPMorgan Chase & Co.",
+  "market_cap": 850379341824,
+  "type": "EQUITY"
+ },
+ "KDP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Keurig Dr Pepper Inc.",
+  "market_cap": 48825016320,
+  "type": "EQUITY"
+ },
+ "KEY": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "KeyCorp",
+  "market_cap": 21151275008,
+  "type": "EQUITY"
+ },
+ "KEYS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Keysight Technologies, Inc.",
+  "market_cap": 47910281216,
+  "type": "EQUITY"
+ },
+ "KGC": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "Kinross Gold Corporation",
+  "market_cap": 21499195392,
+  "type": "EQUITY"
+ },
+ "KKR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "KKR & Co. Inc.",
+  "market_cap": 84584038400,
+  "type": "EQUITY"
+ },
+ "KLAC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "KLA Corporation",
+  "market_cap": 184343117824,
+  "type": "EQUITY"
+ },
+ "KMI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Kinder Morgan, Inc.",
+  "market_cap": 69259673600,
+  "type": "EQUITY"
+ },
+ "KO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Coca-Cola Company",
+  "market_cap": 413369794560,
+  "type": "EQUITY"
+ },
+ "KTOS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Kratos Defense & Security Solutions, Inc.",
+  "market_cap": 5582309376,
+  "type": "EQUITY"
+ },
+ "LEU": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Centrus Energy Corp.",
+  "market_cap": 1849474944,
+  "type": "EQUITY"
+ },
+ "LHX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "L3Harris Technologies, Inc.",
+  "market_cap": 47767937024,
+  "type": "EQUITY"
+ },
+ "LIN": {
+  "fetched": "2026-11-20",
+  "country": "United Kingdom",
+  "name": "Linde plc",
+  "market_cap": 234229137408,
+  "type": "EQUITY"
+ },
+ "LITE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Lumentum Holdings Inc.",
+  "market_cap": 48530034688,
+  "type": "EQUITY"
+ },
+ "LLY": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Eli Lilly and Company",
+  "market_cap": 1203503366144,
+  "type": "EQUITY"
+ },
+ "LMT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Lockheed Martin Corporation",
+  "market_cap": 132099997696,
+  "type": "EQUITY"
+ },
+ "LNG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cheniere Energy, Inc.",
+  "market_cap": 60315709440,
+  "type": "EQUITY"
+ },
+ "LOW": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Lowe's Companies, Inc.",
+  "market_cap": 122949378048,
+  "type": "EQUITY"
+ },
+ "LRCX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Lam Research Corporation",
+  "market_cap": 254431133696,
+  "type": "EQUITY"
+ },
+ "LSCC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Lattice Semiconductor Corporation",
+  "market_cap": 15775674368,
+  "type": "EQUITY"
+ },
+ "LULU": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "lululemon athletica inc.",
+  "market_cap": 12223116288,
+  "type": "EQUITY"
+ },
+ "LUNR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Intuitive Machines, Inc.",
+  "market_cap": 1734919168,
+  "type": "EQUITY"
+ },
+ "LUV": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Southwest Airlines Co.",
+  "market_cap": 22330765312,
+  "type": "EQUITY"
+ },
+ "MA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Mastercard Incorporated",
+  "market_cap": 545791836160,
+  "type": "EQUITY"
+ },
+ "MCD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "McDonald's Corporation",
+  "market_cap": 192220479488,
+  "type": "EQUITY"
+ },
+ "MCHP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Microchip Technology Incorporated",
+  "market_cap": 31820754944,
+  "type": "EQUITY"
+ },
+ "MCK": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "McKesson Corporation",
+  "market_cap": 122633453568,
+  "type": "EQUITY"
+ },
+ "MDB": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "MongoDB, Inc.",
+  "market_cap": 23889088512,
+  "type": "EQUITY"
+ },
+ "MDT": {
+  "fetched": "2026-11-20",
+  "country": "Ireland",
+  "name": "Medtronic plc",
+  "market_cap": 128694067200,
+  "type": "EQUITY"
+ },
+ "META": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Meta Platforms, Inc.",
+  "market_cap": 1524082016256,
+  "type": "EQUITY"
+ },
+ "MMM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "3M Company",
+  "market_cap": 92220727296,
+  "type": "EQUITY"
+ },
+ "MNST": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Monster Beverage Corporation",
+  "market_cap": 86013075456,
+  "type": "EQUITY"
+ },
+ "MO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Altria Group, Inc.",
+  "market_cap": 124225470464,
+  "type": "EQUITY"
+ },
+ "MOD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Modexus Solutions, Inc.",
+  "market_cap": 7158177280,
+  "type": "EQUITY"
+ },
+ "MP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "MP Materials Corp.",
+  "market_cap": 6535303680,
+  "type": "EQUITY"
+ },
+ "MPC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Marathon Petroleum Corporation",
+  "market_cap": 100180811776,
+  "type": "EQUITY"
+ },
+ "MPWR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Monolithic Power Systems, Inc.",
+  "market_cap": 63196499968,
+  "type": "EQUITY"
+ },
+ "MRK": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Merck & Co., Inc.",
+  "market_cap": 327409270784,
+  "type": "EQUITY"
+ },
+ "MRNA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Moderna, Inc.",
+  "market_cap": 80653099008,
+  "type": "EQUITY"
+ },
+ "MRVL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Marvell Technology, Inc.",
+  "market_cap": 124590579712,
+  "type": "EQUITY"
+ },
+ "MS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Morgan Stanley",
+  "market_cap": 273501405184,
+  "type": "EQUITY"
+ },
+ "MSFT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Microsoft Corporation",
+  "market_cap": 3700472676352,
+  "type": "EQUITY"
+ },
+ "MTSI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "MACOM Technology Solutions Holdings, Inc.",
+  "market_cap": 16781921280,
+  "type": "EQUITY"
+ },
+ "MTZ": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "MasTec, Inc.",
+  "market_cap": 13231042560,
+  "type": "EQUITY"
+ },
+ "MU": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Micron Technology, Inc.",
+  "market_cap": 781179879424,
+  "type": "EQUITY"
+ },
+ "MXL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "MaxLinear, Inc.",
+  "market_cap": 4379830272,
+  "type": "EQUITY"
+ },
+ "NBIS": {
+  "fetched": "2026-11-20",
+  "country": "Netherlands",
+  "name": null,
+  "market_cap": 28388100096,
+  "type": "EQUITY"
+ },
+ "NDAQ": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Nasdaq, Inc.",
+  "market_cap": 57688375296,
+  "type": "EQUITY"
+ },
+ "NEE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "NextEra Energy, Inc.",
+  "market_cap": 175733276672,
+  "type": "EQUITY"
+ },
+ "NEM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Newmont Corporation",
+  "market_cap": 103971282944,
+  "type": "EQUITY"
+ },
+ "NET": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Cloudflare, Inc.",
+  "market_cap": 108836560896,
+  "type": "EQUITY"
+ },
+ "NFLX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Netflix, Inc.",
+  "market_cap": 240055812096,
+  "type": "EQUITY"
+ },
+ "NKE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "NIKE, Inc.",
+  "market_cap": 50990653440,
+  "type": "EQUITY"
+ },
+ "NOC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Northrop Grumman Corporation",
+  "market_cap": 77042999296,
+  "type": "EQUITY"
+ },
+ "NOK": {
+  "fetched": "2026-11-20",
+  "country": "Finland",
+  "name": "Nokia Oyj",
+  "market_cap": 42442018816,
+  "type": "EQUITY"
+ },
+ "NOW": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "ServiceNow, Inc.",
+  "market_cap": 92239683584,
+  "type": "EQUITY"
+ },
+ "NTAP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "NetApp, Inc.",
+  "market_cap": 33426585600,
+  "type": "EQUITY"
+ },
+ "NTRA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Natera, Inc.",
+  "market_cap": 42039713792,
+  "type": "EQUITY"
+ },
+ "NU": {
+  "fetched": "2026-11-20",
+  "country": "Brazil",
+  "name": "Nu Holdings Ltd.",
+  "market_cap": 57191473152,
+  "type": "EQUITY"
+ },
+ "NUE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Nucor Corporation",
+  "market_cap": 55657934848,
+  "type": "EQUITY"
+ },
+ "NVDA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "NVIDIA Corporation",
+  "market_cap": 3524978802688,
+  "type": "EQUITY"
+ },
+ "NVO": {
+  "fetched": "2026-11-20",
+  "country": "Denmark",
+  "name": "Novo Nordisk A/S",
+  "market_cap": 171313872896,
+  "type": "EQUITY"
+ },
+ "NVS": {
+  "fetched": "2026-11-20",
+  "country": "Switzerland",
+  "name": "Novartis AG",
+  "market_cap": 285597663232,
+  "type": "EQUITY"
+ },
+ "NXPI": {
+  "fetched": "2026-11-20",
+  "country": "Netherlands",
+  "name": "NXP Semiconductors N.V.",
+  "market_cap": 63456858112,
+  "type": "EQUITY"
+ },
+ "NXT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Nextpower Inc.",
+  "market_cap": 11581187072,
+  "type": "EQUITY"
+ },
+ "O": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Realty Income Corporation",
+  "market_cap": 54989123584,
+  "type": "EQUITY"
+ },
+ "ODFL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Old Dominion Freight Line, Inc.",
+  "market_cap": 35815915520,
+  "type": "EQUITY"
+ },
+ "OKE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "ONEOK, Inc.",
+  "market_cap": 54546571264,
+  "type": "EQUITY"
+ },
+ "OKLO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Oklo Inc.",
+  "market_cap": 4069835264,
+  "type": "EQUITY"
+ },
+ "OKTA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Okta, Inc.",
+  "market_cap": 36161708032,
+  "type": "EQUITY"
+ },
+ "ON": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "ON Semiconductor Corporation",
+  "market_cap": 25583775744,
+  "type": "EQUITY"
+ },
+ "ONDS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Ondas Inc.",
+  "market_cap": 2501801472,
+  "type": "EQUITY"
+ },
+ "ONTO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Onto Innovation Inc.",
+  "market_cap": 9617091584,
+  "type": "EQUITY"
+ },
+ "ORCL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Oracle Corporation",
+  "market_cap": 344724963328,
+  "type": "EQUITY"
+ },
+ "OTIS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Otis Worldwide Corporation",
+  "market_cap": 28914962432,
+  "type": "EQUITY"
+ },
+ "OXY": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Occidental Petroleum Corporation",
+  "market_cap": 53804335104,
+  "type": "EQUITY"
+ },
+ "P": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Everpure, Inc.",
+  "market_cap": 35155476480,
+  "type": "EQUITY"
+ },
+ "PAAS": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "Pan American Silver Corp.",
+  "market_cap": 13355108352,
+  "type": "EQUITY"
+ },
+ "PANW": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Palo Alto Networks, Inc.",
+  "market_cap": 296174288896,
+  "type": "EQUITY"
+ },
+ "PATH": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "UiPath, Inc.",
+  "market_cap": 5852575232,
+  "type": "EQUITY"
+ },
+ "PAYX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Paychex, Inc.",
+  "market_cap": 39656226816,
+  "type": "EQUITY"
+ },
+ "PBR": {
+  "fetched": "2026-11-20",
+  "country": "Brazil",
+  "name": "Petr\u00f3leo Brasileiro S.A. - Petrobras",
+  "market_cap": 104978735104,
+  "type": "EQUITY"
+ },
+ "PCG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "PG&E Corporation",
+  "market_cap": 30701869056,
+  "type": "EQUITY"
+ },
+ "PEN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Penumbra, Inc.",
+  "market_cap": 12612997120,
+  "type": "EQUITY"
+ },
+ "PEP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "PepsiCo, Inc.",
+  "market_cap": 189421010944,
+  "type": "EQUITY"
+ },
+ "PFE": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Pfizer Inc.",
+  "market_cap": 156973973504,
+  "type": "EQUITY"
+ },
+ "PG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Procter & Gamble Company",
+  "market_cap": 389039882240,
+  "type": "EQUITY"
+ },
+ "PGR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Progressive Corporation",
+  "market_cap": 133230133248,
+  "type": "EQUITY"
+ },
+ "PH": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Parker-Hannifin Corporation",
+  "market_cap": 114260082688,
+  "type": "EQUITY"
+ },
+ "PL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Planet Labs PBC",
+  "market_cap": 4231552256,
+  "type": "EQUITY"
+ },
+ "PLD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Prologis, Inc.",
+  "market_cap": 119939350528,
+  "type": "EQUITY"
+ },
+ "PLTR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Palantir Technologies Inc.",
+  "market_cap": 370291572736,
+  "type": "EQUITY"
+ },
+ "PM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Philip Morris International Inc.",
+  "market_cap": 290580168704,
+  "type": "EQUITY"
+ },
+ "PNC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The PNC Financial Services Group, Inc.",
+  "market_cap": 86497607680,
+  "type": "EQUITY"
+ },
+ "PSX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Phillips 66",
+  "market_cap": 94674460672,
+  "type": "EQUITY"
+ },
+ "PTC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "PTC Inc.",
+  "market_cap": 21251903488,
+  "type": "EQUITY"
+ },
+ "PWR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Quanta Services, Inc.",
+  "market_cap": 88512274432,
+  "type": "EQUITY"
+ },
+ "PYPL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "PayPal Holdings, Inc.",
+  "market_cap": 46824206336,
+  "type": "EQUITY"
+ },
+ "QBTS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "D-Wave Quantum Inc.",
+  "market_cap": 2778260480,
+  "type": "EQUITY"
+ },
+ "QCOM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "QUALCOMM Incorporated",
+  "market_cap": 173350699008,
+  "type": "EQUITY"
+ },
+ "QXO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "QXO, Inc.",
+  "market_cap": 11460344832,
+  "type": "EQUITY"
+ },
+ "RBRK": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": null,
+  "market_cap": 23579719680,
+  "type": "EQUITY"
+ },
+ "RCL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Royal Caribbean Cruises Ltd.",
+  "market_cap": 81083809792,
+  "type": "EQUITY"
+ },
+ "RDDT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Reddit, Inc.",
+  "market_cap": 17355264000,
+  "type": "EQUITY"
+ },
+ "RDW": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Redwire Corporation",
+  "market_cap": 1628927744,
+  "type": "EQUITY"
+ },
+ "REGN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Regeneron Pharmaceuticals, Inc.",
+  "market_cap": 95517548544,
+  "type": "EQUITY"
+ },
+ "RIOT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Riot Platforms, Inc.",
+  "market_cap": 6652011520,
+  "type": "EQUITY"
+ },
+ "RIVN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Rivian Automotive, Inc.",
+  "market_cap": 16482119680,
+  "type": "EQUITY"
+ },
+ "RKLB": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Rocket Lab Corporation",
+  "market_cap": 34314852352,
+  "type": "EQUITY"
+ },
+ "RKT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Rocket Companies, Inc.",
+  "market_cap": 37431853056,
+  "type": "EQUITY"
+ },
+ "ROK": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Rockwell Automation, Inc.",
+  "market_cap": 42048548864,
+  "type": "EQUITY"
+ },
+ "ROKU": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Roku, Inc.",
+  "market_cap": 23933745152,
+  "type": "EQUITY"
+ },
+ "ROP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Roper Technologies, Inc.",
+  "market_cap": 45849907200,
+  "type": "EQUITY"
+ },
+ "ROST": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Ross Stores, Inc.",
+  "market_cap": 70533349376,
+  "type": "EQUITY"
+ },
+ "RTX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "RTX Corporation",
+  "market_cap": 261035769856,
+  "type": "EQUITY"
+ },
+ "RVMD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Revolution Medicines, Inc.",
+  "market_cap": 34483482624,
+  "type": "EQUITY"
+ },
+ "RVTY": {
+  "fetched": "2026-12-09",
+  "country": "United States",
+  "name": "Revvity, Inc.",
+  "market_cap": 17310705664,
+  "type": "EQUITY"
+ },
+ "SAP": {
+  "fetched": "2026-11-20",
+  "country": "Germany",
+  "name": "SAP SE",
+  "market_cap": 234568925184,
+  "type": "EQUITY"
+ },
+ "SBUX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Starbucks Corporation",
+  "market_cap": 119106248704,
+  "type": "EQUITY"
+ },
+ "SCHW": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Charles Schwab Corporation",
+  "market_cap": 158999838720,
+  "type": "EQUITY"
+ },
+ "SE": {
+  "fetched": "2026-11-20",
+  "country": "Singapore",
+  "name": "Sea Limited",
+  "market_cap": 40387231744,
+  "type": "EQUITY"
+ },
+ "SIMO": {
+  "fetched": "2026-11-20",
+  "country": "Hong Kong",
+  "name": "Silicon Motion Technology Corporation",
+  "market_cap": 4874309120,
+  "type": "EQUITY"
+ },
+ "SKHY": {
+  "fetched": "2026-11-20",
+  "country": "South Korea",
+  "name": "SK hynix Inc.",
+  "market_cap": 840566571008,
+  "type": "EQUITY"
+ },
+ "SMCI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Super Micro Computer, Inc.",
+  "market_cap": 15715981312,
+  "type": "EQUITY"
+ },
+ "SMTC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Semtech Corporation",
+  "market_cap": 9501481984,
+  "type": "EQUITY"
+ },
+ "SN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "SharkNinja, Inc.",
+  "market_cap": 30549614592,
+  "type": "EQUITY"
+ },
+ "SNDK": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Sandisk Corporation",
+  "market_cap": 107451228160,
+  "type": "EQUITY"
+ },
+ "SNOW": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Snowflake Inc.",
+  "market_cap": 94758551552,
+  "type": "EQUITY"
+ },
+ "SNPS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Synopsys, Inc.",
+  "market_cap": 82578145280,
+  "type": "EQUITY"
+ },
+ "SO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Southern Company",
+  "market_cap": 108613910528,
+  "type": "EQUITY"
+ },
+ "SOFI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "SoFi Technologies, Inc.",
+  "market_cap": 17559779328,
+  "type": "EQUITY"
+ },
+ "SOUN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "SoundHound AI, Inc.",
+  "market_cap": 1421224832,
+  "type": "EQUITY"
+ },
+ "SPCX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Space Exploration Technologies Corp.",
+  "market_cap": 1880026644480,
+  "type": "EQUITY"
+ },
+ "SPG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Simon Property Group, Inc.",
+  "market_cap": 85253464064,
+  "type": "EQUITY"
+ },
+ "SPGI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "S&P Global Inc.",
+  "market_cap": 128327131136,
+  "type": "EQUITY"
+ },
+ "SPOT": {
+  "fetched": "2026-11-20",
+  "country": "Sweden",
+  "name": "Spotify Technology S.A.",
+  "market_cap": 119996030976,
+  "type": "EQUITY"
+ },
+ "STLD": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Steel Dynamics, Inc.",
+  "market_cap": 31040389120,
+  "type": "EQUITY"
+ },
+ "STM": {
+  "fetched": "2026-11-20",
+  "country": "Switzerland",
+  "name": "STMicroelectronics N.V.",
+  "market_cap": 39092076544,
+  "type": "EQUITY"
+ },
+ "STRL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Sterling Infrastructure, Inc.",
+  "market_cap": 8334817792,
+  "type": "EQUITY"
+ },
+ "STX": {
+  "fetched": "2026-11-20",
+  "country": "Singapore",
+  "name": "Seagate Technology Holdings plc",
+  "market_cap": 119690870784,
+  "type": "EQUITY"
+ },
+ "STZ": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Constellation Brands, Inc.",
+  "market_cap": 23935074304,
+  "type": "EQUITY"
+ },
+ "SU": {
+  "fetched": "2026-11-20",
+  "country": "Canada",
+  "name": "Suncor Energy Inc.",
+  "market_cap": 73632301056,
+  "type": "EQUITY"
+ },
+ "SYK": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Stryker Corporation",
+  "market_cap": 119186735104,
+  "type": "EQUITY"
+ },
+ "T": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "AT&T Inc.",
+  "market_cap": 147191955456,
+  "type": "EQUITY"
+ },
+ "TEAM": {
+  "fetched": "2026-11-20",
+  "country": "Australia",
+  "name": "Atlassian Corporation",
+  "market_cap": 33498963968,
+  "type": "EQUITY"
+ },
+ "TEL": {
+  "fetched": "2026-11-20",
+  "country": "Ireland",
+  "name": "TE Connectivity plc",
+  "market_cap": 60552876032,
+  "type": "EQUITY"
+ },
+ "TEM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Tempus AI, Inc.",
+  "market_cap": 10872961024,
+  "type": "EQUITY"
+ },
+ "TER": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Teradyne, Inc.",
+  "market_cap": 35507449856,
+  "type": "EQUITY"
+ },
+ "TEVA": {
+  "fetched": "2026-11-20",
+  "country": "Israel",
+  "name": "Teva Pharmaceutical Industries Limited",
+  "market_cap": 44969504768,
+  "type": "EQUITY"
+ },
+ "TGT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Target Corporation",
+  "market_cap": 76076531712,
+  "type": "EQUITY"
+ },
+ "TJX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The TJX Companies, Inc.",
+  "market_cap": 153347375104,
+  "type": "EQUITY"
+ },
+ "TLN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Talen Energy Corporation",
+  "market_cap": 15483975680,
+  "type": "EQUITY"
+ },
+ "TMO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Thermo Fisher Scientific Inc.",
+  "market_cap": 255192809472,
+  "type": "EQUITY"
+ },
+ "TMUS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "T-Mobile US, Inc.",
+  "market_cap": 172163563520,
+  "type": "EQUITY"
+ },
+ "TOST": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Toast, Inc.",
+  "market_cap": 18504849408,
+  "type": "EQUITY"
+ },
+ "TPR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Tapestry, Inc.",
+  "market_cap": 24305160192,
+  "type": "EQUITY"
+ },
+ "TRGP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Targa Resources Corp.",
+  "market_cap": 61238009856,
+  "type": "EQUITY"
+ },
+ "TRV": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Travelers Companies, Inc.",
+  "market_cap": 80054091776,
+  "type": "EQUITY"
+ },
+ "TSEM": {
+  "fetched": "2026-11-20",
+  "country": "Israel",
+  "name": "Tower Semiconductor Ltd.",
+  "market_cap": 14504151040,
+  "type": "EQUITY"
+ },
+ "TSLA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Tesla, Inc.",
+  "market_cap": 1479952171008,
+  "type": "EQUITY"
+ },
+ "TSM": {
+  "fetched": "2026-11-20",
+  "country": "Taiwan",
+  "name": "Taiwan Semiconductor Manufacturing Company Limited",
+  "market_cap": 1826105196544,
+  "type": "EQUITY"
+ },
+ "TTMI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "TTM Technologies, Inc.",
+  "market_cap": 7165535232,
+  "type": "EQUITY"
+ },
+ "TTWO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Take-Two Interactive Software, Inc.",
+  "market_cap": 39062093824,
+  "type": "EQUITY"
+ },
+ "TWLO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Twilio Inc.",
+  "market_cap": 27663349760,
+  "type": "EQUITY"
+ },
+ "TXN": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Texas Instruments Incorporated",
+  "market_cap": 261109858304,
+  "type": "EQUITY"
+ },
+ "TYL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Tyler Technologies, Inc.",
+  "market_cap": 16069209088,
+  "type": "EQUITY"
+ },
+ "U": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Unity Software Inc.",
+  "market_cap": 20726800384,
+  "type": "EQUITY"
+ },
+ "UAL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "United Airlines Holdings, Inc.",
+  "market_cap": 34286102528,
+  "type": "EQUITY"
+ },
+ "UBER": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Uber Technologies, Inc.",
+  "market_cap": 133948514304,
+  "type": "EQUITY"
+ },
+ "ULTA": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Ulta Beauty, Inc.",
+  "market_cap": 26908989440,
+  "type": "EQUITY"
+ },
+ "UNH": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "UnitedHealth Group Incorporated",
+  "market_cap": 296117567488,
+  "type": "EQUITY"
+ },
+ "UNP": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Union Pacific Corporation",
+  "market_cap": 172707004416,
+  "type": "EQUITY"
+ },
+ "UPS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "United Parcel Service, Inc.",
+  "market_cap": 92903825408,
+  "type": "EQUITY"
+ },
+ "URI": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "United Rentals, Inc.",
+  "market_cap": 65604341760,
+  "type": "EQUITY"
+ },
+ "USAR": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "USA Rare Earth, Inc.",
+  "market_cap": 2578447872,
+  "type": "EQUITY"
+ },
+ "V": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Visa Inc.",
+  "market_cap": 750518075392,
+  "type": "EQUITY"
+ },
+ "VALE": {
+  "fetched": "2026-11-20",
+  "country": "Brazil",
+  "name": "Vale S.A.",
+  "market_cap": 41834156032,
+  "type": "EQUITY"
+ },
+ "VEEV": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Veeva Systems Inc.",
+  "market_cap": 42569076736,
+  "type": "EQUITY"
+ },
+ "VG": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Venture Global, Inc.",
+  "market_cap": 30539083776,
+  "type": "EQUITY"
+ },
+ "VIK": {
+  "fetched": "2026-11-20",
+  "country": "Bermuda",
+  "name": "Viking Holdings Ltd",
+  "market_cap": 42030100480,
+  "type": "EQUITY"
+ },
+ "VLO": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Valero Energy Corporation",
+  "market_cap": 94391214080,
+  "type": "EQUITY"
+ },
+ "VRT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Vertiv Holdings Co",
+  "market_cap": 71232331776,
+  "type": "EQUITY"
+ },
+ "VRTX": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Vertex Pharmaceuticals Incorporated",
+  "market_cap": 132006920192,
+  "type": "EQUITY"
+ },
+ "VSH": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Vishay Intertechnology, Inc.",
+  "market_cap": 3842281216,
+  "type": "EQUITY"
+ },
+ "VST": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Vistra Corp.",
+  "market_cap": 42135851008,
+  "type": "EQUITY"
+ },
+ "VZ": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Verizon Communications Inc.",
+  "market_cap": 189573939200,
+  "type": "EQUITY"
+ },
+ "W": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Wayfair Inc.",
+  "market_cap": 13849570304,
+  "type": "EQUITY"
+ },
+ "WAT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Waters Corporation",
+  "market_cap": 89713729536,
+  "type": "EQUITY"
+ },
+ "WDAY": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Workday, Inc.",
+  "market_cap": 41779761152,
+  "type": "EQUITY"
+ },
+ "WDC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Western Digital Corporation",
+  "market_cap": 111091654656,
+  "type": "EQUITY"
+ },
+ "WEC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "WEC Energy Group, Inc.",
+  "market_cap": 38199300096,
+  "type": "EQUITY"
+ },
+ "WFC": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Wells Fargo & Company",
+  "market_cap": 241979162624,
+  "type": "EQUITY"
+ },
+ "WMB": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "The Williams Companies, Inc.",
+  "market_cap": 82675884032,
+  "type": "EQUITY"
+ },
+ "WMT": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Walmart Inc.",
+  "market_cap": 1003036278784,
+  "type": "EQUITY"
+ },
+ "WSM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Williams-Sonoma, Inc.",
+  "market_cap": 25989152768,
+  "type": "EQUITY"
+ },
+ "WULF": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "TeraWulf Inc.",
+  "market_cap": 5807620096,
+  "type": "EQUITY"
+ },
+ "XEL": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Xcel Energy Inc.",
+  "market_cap": 51003342848,
+  "type": "EQUITY"
+ },
+ "XOM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "ExxonMobil Holdings Corporation",
+  "market_cap": 648310816768,
+  "type": "EQUITY"
+ },
+ "XYZ": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Block, Inc.",
+  "market_cap": 44873670656,
+  "type": "EQUITY"
+ },
+ "YUM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Yum! Brands, Inc.",
+  "market_cap": 42741653504,
+  "type": "EQUITY"
+ },
+ "ZM": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Zoom Communications, Inc.",
+  "market_cap": 24457310208,
+  "type": "EQUITY"
+ },
+ "ZS": {
+  "fetched": "2026-11-20",
+  "country": "United States",
+  "name": "Zscaler, Inc.",
+  "market_cap": 33541984256,
+  "type": "EQUITY"
+ }
+}

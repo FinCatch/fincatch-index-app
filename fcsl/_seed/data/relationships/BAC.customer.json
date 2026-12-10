@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "IYF",
+   "name": "iShares U.S. Financials ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "FTXO",
+   "name": "First Trust Nasdaq Bank ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "VRTX",
+   "name": "Vertex Pharmaceuticals Incorporated",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "ACM",
+   "name": "AECOM",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "ALG",
+   "name": "Alamo Group Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "CPAY",
+   "name": "Corpay, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "FFN",
+   "name": "FFN",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "HALO",
+   "name": "Halozyme Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "KRC",
+   "name": "Kilroy Realty Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "MASI",
+   "name": "Masimo Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "NAF",
+   "name": "North American Financial 15 Split Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "PSKY",
+   "name": "Paramount Skydance",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-20",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "PBI",
+   "name": "Pitney Bowes Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "PAA",
+   "name": "Plains All American Pipeline, L.P.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "TRN",
+   "name": "Trinity Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "UFN",
+   "name": "US Financial 15 Split Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "VCSH",
+   "name": "Vanguard Short-Term Corporate Bond Index ETF Shares",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "VCTR",
+   "name": "Victory Capital Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-08-26"
+  },
+  {
+   "ticker": "PFFA",
+   "name": "Virtus InfraCap U.S. Preferred Stock ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "OMAH",
+   "name": "VistaShares Target 15 Berkshire Select Income ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "WBD",
+   "name": "Warner Bros. Discovery, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "ABBNY",
+   "name": "ABB Ltd",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-26",
+   "last_seen": "2026-11-26"
+  },
+  {
+   "ticker": "ACIW",
+   "name": "ACI Worldwide, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "AYI",
+   "name": "Acuity Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-10-26"
+  },
+  {
+   "ticker": "AGYS",
+   "name": "Agilysys, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-21"
+  },
+  {
+   "ticker": "ALK",
+   "name": "Alaska Air Group, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "ALGT",
+   "name": "Allegiant Travel Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-25",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "CHRW",
+   "name": "C.H. Robinson Worldwide, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "CAH",
+   "name": "Cardinal Health, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "CNXC",
+   "name": "Concentrix Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "DRI",
+   "name": "Darden Restaurants, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "EEFT",
+   "name": "Euronet Worldwide, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "FCN",
+   "name": "FTI Consulting, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "XLF",
+   "name": "Financial Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "FND",
+   "name": "Floor & Decor Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-25",
+   "last_seen": "2026-06-25"
+  },
+  {
+   "ticker": "FLS",
+   "name": "Flowserve Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "THRM",
+   "name": "Gentherm Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "ROCK",
+   "name": "Gibraltar Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "GSBD",
+   "name": "Goldman Sachs BDC, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "GGG",
+   "name": "Graco Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-10"
+  },
+  {
+   "ticker": "GWRE",
+   "name": "Guidewire Software, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "HAS",
+   "name": "Hasbro, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "HAYW",
+   "name": "Hayward Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "HELE",
+   "name": "Helen of Troy Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-04"
+  },
+  {
+   "ticker": "IPGP",
+   "name": "IPG Photonics Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "ITGR",
+   "name": "Integer Holdings Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "KBWB",
+   "name": "Invesco KBW Bank ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "MTZ",
+   "name": "MasTec, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-20",
+   "last_seen": "2026-07-20"
+  }
+ ]
+}

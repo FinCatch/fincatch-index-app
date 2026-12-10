@@ -1,0 +1,85 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "IDEA",
+   "name": "Vodafone Idea Limited",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "CCOI",
+   "name": "Cogent Communications Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-10",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-26",
+   "last_seen": "2026-06-26"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-09",
+   "last_seen": "2026-05-09"
+  }
+ ]
+}

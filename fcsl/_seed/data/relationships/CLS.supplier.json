@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-13",
+   "last_seen": "2026-04-22"
+  }
+ ]
+}

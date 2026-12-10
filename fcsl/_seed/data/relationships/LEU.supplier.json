@@ -1,0 +1,21 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "FLR",
+   "name": "Fluor Corporation",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-15"
+  }
+ ]
+}

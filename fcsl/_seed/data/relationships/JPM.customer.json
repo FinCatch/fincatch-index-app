@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "JEPI",
+   "name": "JPMorgan Equity Premium Income ETF",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "UAL",
+   "name": "United Airlines Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "VYM",
+   "name": "Vanguard High Dividend Yield ETF",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-06-30"
+  },
+  {
+   "ticker": "XLF",
+   "name": "Financial Select Sector SPDR Fund",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-07-18"
+  },
+  {
+   "ticker": "VTV",
+   "name": "Vanguard Value ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "VIRD",
+   "name": "Viridien",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-26",
+   "last_seen": "2026-07-04"
+  },
+  {
+   "ticker": "WBD",
+   "name": "Warner Bros. Discovery, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "IYF",
+   "name": "iShares U.S. Financials ETF",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-08",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "CDLX",
+   "name": "Cardlytics, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "FTXO",
+   "name": "First Trust Nasdaq Bank ETF",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-09-17"
+  },
+  {
+   "ticker": "GDS",
+   "name": "GDS Holdings Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "GPMT",
+   "name": "Granite Point Mortgage Trust Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "INGR",
+   "name": "Ingredion Incorporated",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-09"
+  },
+  {
+   "ticker": "VITL",
+   "name": "Vital Farms, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "XTIA",
+   "name": "XTI Aerospace",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "ZBH",
+   "name": "Zimmer Biomet Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-06-29"
+  },
+  {
+   "ticker": "SLV",
+   "name": "iShares Silver Trust",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-01",
+   "last_seen": "2026-06-19"
+  },
+  {
+   "ticker": "ADMA",
+   "name": "ADMA Biologics, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "ASH",
+   "name": "Ashland Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "DBX",
+   "name": "Dropbox, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "GBDC",
+   "name": "Golub Capital BDC, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "105560",
+   "name": "KB Kookmin Bank",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-26",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "KRC",
+   "name": "Kilroy Realty Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-17",
+   "last_seen": "2026-06-17"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "NWL",
+   "name": "Newell Brands Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "NAF",
+   "name": "North American Financial 15 Split Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "PAYX",
+   "name": "Paychex, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-17",
+   "last_seen": "2026-07-17"
+  },
+  {
+   "ticker": "UYG",
+   "name": "ProShares Ultra Financials",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-18",
+   "last_seen": "2026-07-18"
+  },
+  {
+   "ticker": "MAC",
+   "name": "The Macerich Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "TRN",
+   "name": "Trinity Industries, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-16",
+   "last_seen": "2026-06-16"
+  },
+  {
+   "ticker": "UFN",
+   "name": "US Financial 15 Split Corp.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-18",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "VFH",
+   "name": "Vanguard Financials ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "PFFA",
+   "name": "Virtus InfraCap U.S. Preferred Stock ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "WIT",
+   "name": "Wipro",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "PPLT",
+   "name": "abrdn Physical Platinum Shares ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-30",
+   "last_seen": "2026-05-30"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-14",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "ATEC",
+   "name": "Alphatec Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-04",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "ATUS",
+   "name": "Altice USA, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-10",
+   "last_seen": "2026-06-10"
+  },
+  {
+   "ticker": "ABR",
+   "name": "Arbor Realty Trust",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "BCPC",
+   "name": "Balchem Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "LUMI",
+   "name": "Bank Leumi",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "BAX",
+   "name": "Baxter International Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-18",
+   "last_seen": "2026-08-18"
+  },
+  {
+   "ticker": "BDC",
+   "name": "Belden Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-07-01"
+  },
+  {
+   "ticker": "BLK",
+   "name": "BlackRock, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "BSX",
+   "name": "Boston Scientific Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "CLMS",
+   "name": "Calamos Investments",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-26",
+   "last_seen": "2026-01-26"
+  },
+  {
+   "ticker": "CAH",
+   "name": "Cardinal Health, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-11"
+  }
+ ]
+}

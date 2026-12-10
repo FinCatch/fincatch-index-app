@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-20",
+ "rows": [
+  {
+   "ticker": "BL",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "NTAP",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-29",
+   "last_seen": "2026-09-30"
+  },
+  {
+   "ticker": "PLTR",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-05",
+   "last_seen": "2026-07-05"
+  },
+  {
+   "ticker": "TEAM",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-09",
+   "last_seen": "2026-11-09"
+  },
+  {
+   "ticker": "MSFT",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "NVDA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "BA",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "V",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  }
+ ]
+}

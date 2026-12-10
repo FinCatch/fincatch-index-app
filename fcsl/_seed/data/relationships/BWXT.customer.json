@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-17",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "IMSR",
+   "name": "Terrestrial Energy",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-05-27"
+  },
+  {
+   "ticker": "NLR",
+   "name": "VanEck Uranium and Nuclear ETF",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-09",
+   "last_seen": "2026-06-18"
+  },
+  {
+   "ticker": "CEG",
+   "name": "Constellation Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  }
+ ]
+}

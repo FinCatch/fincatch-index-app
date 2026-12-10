@@ -1,0 +1,85 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MTEK",
+   "name": "Maris-Tech Ltd.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-10-06",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "NOC",
+   "name": "Northrop Grumman Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-10-16"
+  },
+  {
+   "ticker": "RHM",
+   "name": "Rheinmetall AG",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "FJET",
+   "name": "Starfighters Space, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-11",
+   "last_seen": "2026-09-11"
+  },
+  {
+   "ticker": "ATH",
+   "name": "Athene Holding Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-13",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "GM",
+   "name": "General Motors Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-19",
+   "last_seen": "2026-10-19"
+  },
+  {
+   "ticker": "ROKT",
+   "name": "SPDR S&P Kensho Final Frontiers ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "SCHD",
+   "name": "Schwab U.S. Dividend Equity ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "BA",
+   "name": "The Boeing Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-04-27"
+  }
+ ]
+}

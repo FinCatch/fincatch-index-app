@@ -1,0 +1,125 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "BRKR",
+   "name": "Bruker Corporation",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "ICHR",
+   "name": "Ichor Holdings, Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "PRLB",
+   "name": "Protolabs",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-03"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "KLIC",
+   "name": "Kulicke & Soffa",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "6920",
+   "name": "Lasertec Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-01-28"
+  },
+  {
+   "ticker": "MKSI",
+   "name": "MKS Instruments, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-28",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "PHIA",
+   "name": "Royal Philips",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-27",
+   "last_seen": "2026-11-27"
+  },
+  {
+   "ticker": "7735",
+   "name": "SCREEN Holdings Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-01-28"
+  },
+  {
+   "ticker": "000660",
+   "name": "SK hynix",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "005930",
+   "name": "Samsung Electronics",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "4063",
+   "name": "Shin-Etsu Chemical Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "TOELY",
+   "name": "Tokyo Electron Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-01-28"
+  }
+ ]
+}

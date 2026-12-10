@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "ASTS",
+   "name": "AST SpaceMobile, Inc.",
+   "kind": "public",
+   "relationship_count": 28,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin Corporation",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-03-12",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-29",
+   "last_seen": "2026-07-29"
+  },
+  {
+   "ticker": "PL",
+   "name": "Planet Labs PBC",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-05",
+   "last_seen": "2026-06-05"
+  }
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "MAMA",
+   "name": "Mama's Creations, Inc.",
+   "kind": "public",
+   "relationship_count": 17,
+   "first_seen": "2026-04-14",
+   "last_seen": "2026-09-12"
+  },
+  {
+   "ticker": "GENK",
+   "name": "GEN Restaurant Group, Inc.",
+   "kind": "public",
+   "relationship_count": 11,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-11-11"
+  },
+  {
+   "ticker": "CART",
+   "name": "Instacart (Maplebear Inc.)",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "DASH",
+   "name": "DoorDash, Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "FRPT",
+   "name": "Freshpet, Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "ZVIA",
+   "name": "Zevia",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "SPSC",
+   "name": "SPS Commerce, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "AFRM",
+   "name": "Affirm Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-24",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "ELAN",
+   "name": "Elanco Animal Health Incorporated",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "SUJA",
+   "name": "SUJA",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-27",
+   "last_seen": "2026-05-08"
+  },
+  {
+   "ticker": "A278470",
+   "name": "APR Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "BARK",
+   "name": "BARK, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "BOF",
+   "name": "BranchOut Food Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-17",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "BUDA",
+   "name": "Buda Juice, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "CELH",
+   "name": "Celsius Holdings, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "FPT",
+   "name": "FPT Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "KDP",
+   "name": "Keurig Dr Pepper Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-04",
+   "last_seen": "2026-06-04"
+  },
+  {
+   "ticker": "KIM",
+   "name": "Kimco Realty",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-18",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "OOMA",
+   "name": "Ooma, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "PTON",
+   "name": "Peloton Interactive, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-18",
+   "last_seen": "2026-05-18"
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-28",
+   "last_seen": "2026-08-28"
+  },
+  {
+   "ticker": "SBDS",
+   "name": "Solo Brands",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-14",
+   "last_seen": "2026-05-14"
+  },
+  {
+   "ticker": "MIDD",
+   "name": "The Middleby Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-07",
+   "last_seen": "2026-07-07"
+  },
+  {
+   "ticker": "USPH",
+   "name": "U.S. Physical Therapy, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "V",
+   "name": "Visa Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "APR",
+   "name": "APRIL Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "BRBR",
+   "name": "BellRing Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-06",
+   "last_seen": "2026-07-06"
+  },
+  {
+   "ticker": "BBY",
+   "name": "Best Buy Co., Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-28",
+   "last_seen": "2026-05-28"
+  },
+  {
+   "ticker": "BRLS",
+   "name": "Borealis Foods Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-15",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "097950",
+   "name": "CJ CheilJedang Corp",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  },
+  {
+   "ticker": "C",
+   "name": "Citigroup Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-14",
+   "last_seen": "2026-09-14"
+  },
+  {
+   "ticker": "FDX",
+   "name": "FedEx Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "FTLF",
+   "name": "FitLife Brands Inc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "FLXS",
+   "name": "Flexsteel Industries",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-30",
+   "last_seen": "2026-08-30"
+  },
+  {
+   "ticker": "GNRC",
+   "name": "Generac Holdings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-18",
+   "last_seen": "2026-09-18"
+  },
+  {
+   "ticker": "GLGI",
+   "name": "Greystone Logistics Inc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-12",
+   "last_seen": "2026-09-12"
+  },
+  {
+   "ticker": "KMB",
+   "name": "Kimberly-Clark Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-01-27"
+  },
+  {
+   "ticker": "DNUT",
+   "name": "Krispy Kreme, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-09",
+   "last_seen": "2026-05-09"
+  },
+  {
+   "ticker": "LANC",
+   "name": "Lancaster Colony Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  },
+  {
+   "ticker": "MDLZ",
+   "name": "Mondelez International, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-04-28"
+  },
+  {
+   "ticker": "PEP",
+   "name": "PepsiCo, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-17",
+   "last_seen": "2026-01-17"
+  },
+  {
+   "ticker": "PRPL",
+   "name": "Purple Innovation, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-23",
+   "last_seen": "2026-05-23"
+  },
+  {
+   "ticker": "RKT",
+   "name": "Reckitt",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-15",
+   "last_seen": "2026-09-15"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-02",
+   "last_seen": "2026-07-02"
+  },
+  {
+   "ticker": "SN",
+   "name": "SharkNinja, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "SOON",
+   "name": "Sonova Holding AG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-08",
+   "last_seen": "2026-10-08"
+  },
+  {
+   "ticker": "KO",
+   "name": "The Coca-Cola Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-17",
+   "last_seen": "2026-01-17"
+  },
+  {
+   "ticker": "PG",
+   "name": "The Procter & Gamble Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-13",
+   "last_seen": "2026-08-13"
+  }
+ ]
+}

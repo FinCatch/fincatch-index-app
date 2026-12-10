@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "T",
+   "name": "AT&T Inc.",
+   "kind": "public",
+   "relationship_count": 8,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "VZ",
+   "name": "Verizon Communications Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-08",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "LUMN",
+   "name": "Lumen Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-05-26"
+  },
+  {
+   "ticker": "NTIC",
+   "name": "Northern Technologies International Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-07-06"
+  }
+ ]
+}

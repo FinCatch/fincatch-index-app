@@ -1,0 +1,405 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "CRI",
+   "name": "Carter's, Inc.",
+   "kind": "public",
+   "relationship_count": 23,
+   "first_seen": "2026-04-29",
+   "last_seen": "2026-11-19"
+  },
+  {
+   "ticker": "MAMA",
+   "name": "Mama's Creations, Inc.",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-01-27",
+   "last_seen": "2026-09-09"
+  },
+  {
+   "ticker": "ELF",
+   "name": "e.l.f. Beauty, Inc.",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-05-20",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "EDBL",
+   "name": "Edible Garden AG Incorporated",
+   "kind": "public",
+   "relationship_count": 14,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-11-20"
+  },
+  {
+   "ticker": "HELE",
+   "name": "Helen of Troy Limited",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-07-08"
+  },
+  {
+   "ticker": "USNA",
+   "name": "USANA Health Sciences",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "ANF",
+   "name": "Abercrombie & Fitch Co.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-08-26",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "GMCR",
+   "name": "Green Mountain Coffee Roasters",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-09-12",
+   "last_seen": "2026-09-26"
+  },
+  {
+   "ticker": "SYM",
+   "name": "Symbotic Inc.",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-01-21",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "HCP",
+   "name": "HashiCorp",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "DNUT",
+   "name": "Krispy Kreme, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "A278470",
+   "name": "APR Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "ROKU",
+   "name": "Roku, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "TOY",
+   "name": "Spin Master Corp.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-01",
+   "last_seen": "2026-09-04"
+  },
+  {
+   "ticker": "HSY",
+   "name": "The Hershey Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-15",
+   "last_seen": "2026-10-29"
+  },
+  {
+   "ticker": "PG",
+   "name": "The Procter & Gamble Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-23",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "DIS",
+   "name": "The Walt Disney Company",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-10-01",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "VITL",
+   "name": "Vital Farms, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-11-03"
+  },
+  {
+   "ticker": "ALX",
+   "name": "Alexander's, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-29",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "BARK",
+   "name": "BARK, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-14",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "BLCO",
+   "name": "Bausch + Lomb Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-06-01"
+  },
+  {
+   "ticker": "BOF",
+   "name": "BranchOut Food Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-17",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "EPC",
+   "name": "Edgewell Personal Care Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "LWAY",
+   "name": "Lifeway Foods",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-16",
+   "last_seen": "2026-08-16"
+  },
+  {
+   "ticker": "LOCL",
+   "name": "Local Bounti Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-23",
+   "last_seen": "2026-06-23"
+  },
+  {
+   "ticker": "MAT",
+   "name": "Mattel, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-10-05"
+  },
+  {
+   "ticker": "NTDOY",
+   "name": "Nintendo Co., Ltd.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-05",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "OOMA",
+   "name": "Ooma, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "RZLV",
+   "name": "Rezolve AI",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "SUJA",
+   "name": "SUJA",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "SN",
+   "name": "SharkNinja, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-11-05"
+  },
+  {
+   "ticker": "SJM",
+   "name": "The J. M. Smucker Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  },
+  {
+   "ticker": "ULTA",
+   "name": "Ulta Beauty, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-22"
+  },
+  {
+   "ticker": "APR",
+   "name": "APRIL Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "ABT",
+   "name": "Abbott Laboratories",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-08-31"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "ESCA",
+   "name": "Escalade, Incorporated",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-30",
+   "last_seen": "2026-04-30"
+  },
+  {
+   "ticker": "GALD",
+   "name": "Galderma Group AG",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "GIS",
+   "name": "General Mills, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-06",
+   "last_seen": "2026-05-06"
+  },
+  {
+   "ticker": "HAS",
+   "name": "Hasbro, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-07-09"
+  },
+  {
+   "ticker": "KTB",
+   "name": "Kontoor Brands, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-06",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "LSF",
+   "name": "LSF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-17",
+   "last_seen": "2026-08-17"
+  },
+  {
+   "ticker": "NATL",
+   "name": "NCR Atleos Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-11-07",
+   "last_seen": "2026-11-07"
+  },
+  {
+   "ticker": "NTGR",
+   "name": "NETGEAR, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "PDSL.NSEI",
+   "name": "PDS Limited",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "PENGU",
+   "name": "Pudgy Penguins",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-24",
+   "last_seen": "2026-08-24"
+  },
+  {
+   "ticker": "QXO",
+   "name": "QXO Inc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-19",
+   "last_seen": "2026-05-19"
+  },
+  {
+   "ticker": "RUSHA",
+   "name": "Rush Enterprises",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "RYM",
+   "name": "Rythm",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "SKYX",
+   "name": "SKYX Platforms Corp.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  }
+ ]
+}

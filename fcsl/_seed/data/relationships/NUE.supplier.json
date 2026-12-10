@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-01-09",
+   "last_seen": "2026-10-02"
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-09-21",
+   "last_seen": "2026-10-30"
+  },
+  {
+   "ticker": "ASUR",
+   "name": "Asure Software",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "OTCM",
+   "name": "OTC Markets Group Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-11-25",
+   "last_seen": "2026-11-25"
+  },
+  {
+   "ticker": "AZZ",
+   "name": "AZZ Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "AEP",
+   "name": "American Electric Power Company, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-28",
+   "last_seen": "2026-01-28"
+  },
+  {
+   "ticker": "FRSH",
+   "name": "Freshworks Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-07",
+   "last_seen": "2026-01-07"
+  }
+ ]
+}

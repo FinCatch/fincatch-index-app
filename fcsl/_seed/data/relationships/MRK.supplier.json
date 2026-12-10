@@ -1,0 +1,277 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "GILD",
+   "name": "Gilead Sciences, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-06-08",
+   "last_seen": "2026-07-15"
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-09-02"
+  },
+  {
+   "ticker": "6990.HK",
+   "name": "Kelun-Biotech",
+   "kind": "public",
+   "relationship_count": 5,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-31"
+  },
+  {
+   "ticker": "PFE",
+   "name": "Pfizer Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-07-13"
+  },
+  {
+   "ticker": "TEM",
+   "name": "Tempus AI, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-01-11",
+   "last_seen": "2026-10-12"
+  },
+  {
+   "ticker": "TERN",
+   "name": "Terns Pharmaceuticals, Inc.",
+   "kind": "public",
+   "relationship_count": 4,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "AZN",
+   "name": "AstraZeneca PLC",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-05-27",
+   "last_seen": "2026-07-28"
+  },
+  {
+   "ticker": "CDTX",
+   "name": "Cidara Therapeutics",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-08-04"
+  },
+  {
+   "ticker": "4568",
+   "name": "Daiichi Sankyo Company, Limited",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-09-25"
+  },
+  {
+   "ticker": "VRNA",
+   "name": "Verona Pharma plc",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-08",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "196170",
+   "name": "Alteogen Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-09-21",
+   "last_seen": "2026-09-21"
+  },
+  {
+   "ticker": "AUROPHARMA",
+   "name": "Aurobindo Pharma",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-08-01"
+  },
+  {
+   "ticker": "BCAX",
+   "name": "Bicara Therapeutics Inc. Common Stock",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-21",
+   "last_seen": "2026-08-11"
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "CDXS",
+   "name": "Codexis, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-07",
+   "last_seen": "2026-05-07"
+  },
+  {
+   "ticker": "G1A",
+   "name": "G1A",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-06-22"
+  },
+  {
+   "ticker": "OMC",
+   "name": "Omnicom Group Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-28",
+   "last_seen": "2026-04-28"
+  },
+  {
+   "ticker": "OGN",
+   "name": "Organon & Co.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-31",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "RHHBY",
+   "name": "RHHBY",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-11",
+   "last_seen": "2026-06-11"
+  },
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-05-01",
+   "last_seen": "2026-05-25"
+  },
+  {
+   "ticker": "WDAY",
+   "name": "Workday, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "AAPG",
+   "name": "Ascentage Pharma Group International",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-26",
+   "last_seen": "2026-07-26"
+  },
+  {
+   "ticker": null,
+   "name": "Cipla",
+   "kind": "private",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "EVAX",
+   "name": "Evaxion A/S",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-20",
+   "last_seen": "2026-08-20"
+  },
+  {
+   "ticker": "EXEL",
+   "name": "Exelixis, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-29",
+   "last_seen": "2026-05-29"
+  },
+  {
+   "ticker": "JANX",
+   "name": "Janux Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "MODX",
+   "name": "ModeX Therapeutics Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "NMRA",
+   "name": "Neumora Therapeutics, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-15",
+   "last_seen": "2026-05-15"
+  },
+  {
+   "ticker": "OPK",
+   "name": "OPKO Health, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-27",
+   "last_seen": "2026-07-27"
+  },
+  {
+   "ticker": "PSNL",
+   "name": "Personalis, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-27",
+   "last_seen": "2026-08-27"
+  },
+  {
+   "ticker": "ROP",
+   "name": "Roper Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-24",
+   "last_seen": "2026-06-24"
+  },
+  {
+   "ticker": "207260",
+   "name": "SK bioscience",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-22",
+   "last_seen": "2026-01-22"
+  },
+  {
+   "ticker": "VTRS",
+   "name": "Viatris Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-24",
+   "last_seen": "2026-07-24"
+  },
+  {
+   "ticker": "2268.HK",
+   "name": "WuXi XDC Cayman Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-25",
+   "last_seen": "2026-08-25"
+  }
+ ]
+}

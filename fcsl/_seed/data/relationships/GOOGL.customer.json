@@ -1,0 +1,373 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "kind": "public",
+   "relationship_count": 19,
+   "first_seen": "2026-04-17",
+   "last_seen": "2026-09-29"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc.",
+   "kind": "public",
+   "relationship_count": 9,
+   "first_seen": "2026-03-13",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "CTSH",
+   "name": "Cognizant Technology Solutions Corporation",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-07-14"
+  },
+  {
+   "ticker": "SHOP",
+   "name": "Shopify",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-04-21",
+   "last_seen": "2026-07-31"
+  },
+  {
+   "ticker": "ABNB",
+   "name": "Airbnb, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "CALX",
+   "name": "Calix, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-07-21"
+  },
+  {
+   "ticker": "C",
+   "name": "Citigroup Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-24"
+  },
+  {
+   "ticker": "DBX",
+   "name": "Dropbox, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "FDS",
+   "name": "FactSet Research Systems Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-03",
+   "last_seen": "2026-08-19"
+  },
+  {
+   "ticker": "FSLY",
+   "name": "Fastly, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "GRND",
+   "name": "Grindr Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "HUBS",
+   "name": "HubSpot, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "NWS",
+   "name": "News Corp",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "OPTU",
+   "name": "Optimum Communications",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "ticker": "RYAAY",
+   "name": "Ryanair Holdings PLC",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-11",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-07-01",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "TTD",
+   "name": "The Trade Desk, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "WEAV",
+   "name": "Weave Communications, Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-08-06"
+  },
+  {
+   "ticker": "APP",
+   "name": "AppLovin Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "TEAM",
+   "name": "Atlassian Corporation Plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "AZO",
+   "name": "AutoZone, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "BNPP",
+   "name": "BNP Paribas",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-24"
+  },
+  {
+   "ticker": "BL",
+   "name": "BlackLine, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-25",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "CXAI",
+   "name": "CXApp Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-16",
+   "last_seen": "2026-05-16"
+  },
+  {
+   "ticker": "DOCU",
+   "name": "DocuSign, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-02",
+   "last_seen": "2026-06-02"
+  },
+  {
+   "ticker": "DASH",
+   "name": "DoorDash, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "DKNG",
+   "name": "DraftKings Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "HSBC",
+   "name": "HSBC Holdings plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-20",
+   "last_seen": "2026-10-20"
+  },
+  {
+   "ticker": "IONQ",
+   "name": "IonQ, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "LZ",
+   "name": "LegalZoom.com, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-14",
+   "last_seen": "2026-08-14"
+  },
+  {
+   "ticker": "NWG",
+   "name": "NatWest Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-10-20",
+   "last_seen": "2026-10-20"
+  },
+  {
+   "ticker": "RNSDF",
+   "name": "Renault Group",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-22",
+   "last_seen": "2026-06-22"
+  },
+  {
+   "ticker": "RNG",
+   "name": "RingCentral, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-23",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "TTWO",
+   "name": "Take-Two Interactive Software, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-07",
+   "last_seen": "2026-08-07"
+  },
+  {
+   "ticker": "HD",
+   "name": "The Home Depot, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "NYT",
+   "name": "The New York Times Company",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-05",
+   "last_seen": "2026-08-05"
+  },
+  {
+   "ticker": "PATH",
+   "name": "UiPath Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "UPWK",
+   "name": "Upwork Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-10",
+   "last_seen": "2026-08-10"
+  },
+  {
+   "ticker": "VVX",
+   "name": "V2X, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-04",
+   "last_seen": "2026-05-04"
+  },
+  {
+   "ticker": "VZ",
+   "name": "Verizon Communications Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-12",
+   "last_seen": "2026-08-12"
+  },
+  {
+   "ticker": "WBTN",
+   "name": "WEBTOON Entertainment Inc. Common stock",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-10",
+   "last_seen": "2026-08-10"
+  },
+  {
+   "ticker": "WPP",
+   "name": "WPP plc",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-04-22",
+   "last_seen": "2026-04-22"
+  },
+  {
+   "ticker": "WW",
+   "name": "WW International, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-09-29",
+   "last_seen": "2026-09-29"
+  }
+ ]
+}

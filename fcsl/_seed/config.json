@@ -1,0 +1,41 @@
+{
+  "signal": {
+    "min_events": 50,
+    "min_polarity": 0.0,
+    "screen_limit": 40,
+    "min_eligible_warn": 20
+  },
+  "universe": {
+    "min_price": 5.0,
+    "min_adv_usd": 20000000,
+    "adv_lookback_days": 20,
+    "exclude": ["CXMT", "REP", "PUB", "TLX", "USDT"]
+  },
+  "selection": {
+    "top_n": 20,
+    "entry_rank": 20,
+    "exit_rank": 30,
+    "max_sector_weight": 0.35
+  },
+  "portfolio": {
+    "max_weight": 0.10,
+    "no_trade_band": 0.005,
+    "cost_bps": 10
+  },
+  "review": {
+    "lookback_days": 7,
+    "min_events": 5,
+    "exit_polarity": -0.20,
+    "min_relevance": 0.6,
+    "hard_exit_event_types": ["guidance_cut", "accounting_irregularity", "bankruptcy", "delisting", "fraud", "regulatory_action"]
+  },
+  "benchmarks": {
+    "SPY": "S&P 500",
+    "QQQ": "Nasdaq-100",
+    "RSP": "S&P 500 Equal Weight",
+    "IWM": "Russell 2000",
+    "DIA": "Dow Jones Industrial Avg",
+    "ACWI": "MSCI ACWI",
+    "SMH": "Semiconductors"
+  }
+}

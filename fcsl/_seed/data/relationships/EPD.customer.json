@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil Corporation",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-04-28"
+  },
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "AMLP",
+   "name": "Alerian MLP ETF",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-16",
+   "last_seen": "2026-07-16"
+  },
+  {
+   "ticker": "CVX",
+   "name": "Chevron Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  },
+  {
+   "ticker": "KYN",
+   "name": "Kayne Anderson Energy Infrastructure Fund",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-08-03"
+  },
+  {
+   "ticker": "OXY",
+   "name": "Occidental Petroleum Corporation",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-01-04",
+   "last_seen": "2026-01-04"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SPCX",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-25",
+   "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "VIVK",
+   "name": "Vivakor, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-21",
+   "last_seen": "2026-07-21"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "fetched": "2026-11-27",
+ "rows": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation",
+   "kind": "public",
+   "relationship_count": 22,
+   "first_seen": "2026-06-01",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "kind": "public",
+   "relationship_count": 12,
+   "first_seen": "2026-05-05",
+   "last_seen": "2026-09-22"
+  },
+  {
+   "ticker": "AKAM",
+   "name": "Akamai Technologies, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-08-06",
+   "last_seen": "2026-11-12"
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "kind": "public",
+   "relationship_count": 6,
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-11-02"
+  },
+  {
+   "ticker": "CBRS",
+   "name": "Cerebrus",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-07-22",
+   "last_seen": "2026-07-23"
+  },
+  {
+   "ticker": "DT",
+   "name": "Dynatrace, Inc.",
+   "kind": "public",
+   "relationship_count": 3,
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-06"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-08-31",
+   "last_seen": "2026-09-01"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies Inc.",
+   "kind": "public",
+   "relationship_count": 2,
+   "first_seen": "2026-06-03",
+   "last_seen": "2026-06-03"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-05-22",
+   "last_seen": "2026-05-22"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet, Inc.",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-07-30",
+   "last_seen": "2026-07-30"
+  },
+  {
+   "ticker": "KLTR",
+   "name": "Kaltura",
+   "kind": "public",
+   "relationship_count": 1,
+   "first_seen": "2026-06-15",
+   "last_seen": "2026-06-15"
+  }
+ ]
+}
