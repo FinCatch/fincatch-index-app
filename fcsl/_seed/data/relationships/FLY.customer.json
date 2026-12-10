@@ -1,13 +1,13 @@
 {
- "fetched": "2026-11-27",
+ "fetched": "2026-12-08",
  "rows": [
   {
    "ticker": "ASTS",
    "name": "AST SpaceMobile, Inc.",
    "kind": "public",
-   "relationship_count": 28,
+   "relationship_count": 34,
    "first_seen": "2026-11-06",
-   "last_seen": "2026-11-25"
+   "last_seen": "2026-12-08"
   },
   {
    "ticker": "LMT",

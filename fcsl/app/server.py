@@ -281,8 +281,34 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, b"not found", "text/plain")
 
 
+def _running_home(port: int) -> str | None:
+    """The app folder of an fci server already on this port, or None if the port holds something else."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/state", timeout=2) as r:
+            return json.loads(r.read()).get("home")
+    except Exception:  # noqa: BLE001 — anything else on the port
+        return None
+
+
 def serve(port: int = 8765, open_browser: bool = True) -> None:
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    import errno
+    for p in range(port, port + 20):
+        try:
+            srv = ThreadingHTTPServer(("127.0.0.1", p), Handler)
+            break
+        except OSError as e:
+            if e.errno != errno.EADDRINUSE:
+                raise
+            if _running_home(p) == str(HOME):      # this app is already open: just show it
+                url = f"http://127.0.0.1:{p}/"
+                print(f"FinCatch Index app is already running on {url}", flush=True)
+                if open_browser:
+                    webbrowser.open(url)
+                return
+    else:
+        raise SystemExit(f"ports {port}-{port + 19} are all in use; pass --port")
+    port = p
     url = f"http://127.0.0.1:{port}/"
     print(f"FinCatch Index app on {url}  (data: {HOME})  Ctrl+C to stop", flush=True)
     if open_browser:

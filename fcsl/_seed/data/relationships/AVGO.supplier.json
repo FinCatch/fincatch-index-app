@@ -1,13 +1,13 @@
 {
- "fetched": "2026-11-27",
+ "fetched": "2026-12-08",
  "rows": [
   {
    "ticker": "TSM",
    "name": "Taiwan Semiconductor Manufacturing Company",
    "kind": "public",
-   "relationship_count": 234,
+   "relationship_count": 237,
    "first_seen": "2026-01-02",
-   "last_seen": "2026-11-25"
+   "last_seen": "2026-12-04"
   },
   {
    "ticker": "005930",
@@ -48,6 +48,14 @@
    "relationship_count": 8,
    "first_seen": "2026-01-13",
    "last_seen": "2026-07-25"
+  },
+  {
+   "ticker": "CLS",
+   "name": "Celestica Inc.",
+   "kind": "public",
+   "relationship_count": 7,
+   "first_seen": "2026-01-21",
+   "last_seen": "2026-11-30"
   },
   {
    "ticker": "AMAT",
@@ -96,14 +104,6 @@
    "relationship_count": 4,
    "first_seen": "2026-06-04",
    "last_seen": "2026-11-02"
-  },
-  {
-   "ticker": "CLS",
-   "name": "Celestica Inc.",
-   "kind": "public",
-   "relationship_count": 4,
-   "first_seen": "2026-01-21",
-   "last_seen": "2026-08-01"
   },
   {
    "ticker": "META",

@@ -1,45 +1,45 @@
 {
- "fetched": "2026-11-27",
+ "fetched": "2026-12-08",
  "rows": [
   {
    "ticker": "GOOG",
    "name": "Alphabet Inc.",
    "kind": "public",
-   "relationship_count": 520,
+   "relationship_count": 530,
    "first_seen": "2026-01-07",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-09"
   },
   {
    "ticker": "META",
    "name": "Meta Platforms, Inc.",
    "kind": "public",
-   "relationship_count": 473,
+   "relationship_count": 480,
    "first_seen": "2026-01-01",
-   "last_seen": "2026-11-27"
+   "last_seen": "2026-12-09"
   },
   {
    "ticker": "AAPL",
    "name": "Apple Inc.",
    "kind": "public",
-   "relationship_count": 209,
+   "relationship_count": 211,
    "first_seen": "2026-01-16",
-   "last_seen": "2026-10-22"
+   "last_seen": "2026-12-01"
   },
   {
    "ticker": "GOOGL",
    "name": "Alphabet Inc. (Google)",
    "kind": "public",
-   "relationship_count": 119,
+   "relationship_count": 121,
    "first_seen": "2026-03-13",
-   "last_seen": "2026-10-02"
+   "last_seen": "2026-12-07"
   },
   {
    "ticker": "MSFT",
    "name": "Microsoft Corporation",
    "kind": "public",
-   "relationship_count": 53,
+   "relationship_count": 54,
    "first_seen": "2026-02-01",
-   "last_seen": "2026-10-08"
+   "last_seen": "2026-12-01"
   },
   {
    "ticker": "AMZN",
