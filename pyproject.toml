@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fincatch-index"
-version = "0.6.0"
+version = "0.7.0"
 description = "Build and run your own stock index on FinCatch data, with an optional LLM agent analyst"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -40,7 +40,8 @@ from .llm import LLM, LLMError
 BOOKS: dict[str, Settings] = {"bigcap": RISK_CTL["v4-bigcap"], "lenses": RISK_CTL["v3"], "news": LIVE}
 DEFAULT_BOOKS = ["bigcap", "lenses"]
 START_NAV = 100_000.0
-START: dict[str, float] = {}                 # per-book starting capital (user books)
+START: dict[str, float] = {}
+COST: dict[str, float] = {}                  # per-book trading cost in bps (user books; house books use config.json)                 # per-book starting capital (user books)
 BASES = {"bigcap": RISK_CTL["v4-bigcap"], "lenses": RISK_CTL["v3"], "screen": LIVE,
          "watchlist": replace(RISK_CTL["v4-bigcap"], universe="watchlist")}
 
@@ -61,6 +62,7 @@ def user_books(spec: dict) -> dict[str, Settings]:
             over["tickers"] = tuple(str(t).strip().upper() for t in over["tickers"] if str(t).strip())
         out[bid] = replace(base, version=f"user-{bid}", **over)
         START[bid] = float(b.get("start_nav", START_NAV))
+        COST[bid] = float(b.get("cost_bps", 0.0))
     return out
 
 
@@ -96,6 +98,11 @@ def _journal(book: Path, day, kind: str, **data) -> None:
 
 def _nav(state: dict, prices: pd.Series) -> float:
     return state["cash"] + sum(sh * prices[t] for t, sh in state["positions"].items())
+
+
+def _cost(book: Path, cfg: dict) -> float:
+    """Trading cost in bps for this book: the owner's setting for app books, config.json for the house books."""
+    return COST.get(book.name, cfg["portfolio"]["cost_bps"])
 
 
 def _trade_to(state: dict, weights: pd.Series, prices: pd.Series, cost_bps: float) -> float:
@@ -286,13 +293,13 @@ def _rebalance(book: Path, state: dict, s: Settings, signal_month: str, day, cfg
     shadow_held = [t for sh in state.get("shadows", {}).values() for t in sh["positions"]]
     px = _prices(list(w.index) + held + pool + shadow_held + list(market.SECTOR_ETF.values()) + ["SPY"], day)
     prices = px.loc[:day].iloc[-1]
-    turnover = _trade_to(state, w, prices, cfg["portfolio"]["cost_bps"])
+    turnover = _trade_to(state, w, prices, _cost(book, cfg))
     # live checks: the same month's candidates with no LLM, and the same sector bets with no stock picking
     pool = [t for t in pool if pd.notna(prices.get(t))]
     shadows = state.setdefault("shadows", {k: {"cash": START.get(book.name, START_NAV), "positions": {}}
                                           for k in ("pool", "twin")})
-    _trade_to(shadows["pool"], pd.Series(1 / len(pool), index=pool), prices, cfg["portfolio"]["cost_bps"])
-    _trade_to(shadows["twin"], market.sector_twin(w, sector_of), prices, cfg["portfolio"]["cost_bps"])
+    _trade_to(shadows["pool"], pd.Series(1 / len(pool), index=pool), prices, _cost(book, cfg))
+    _trade_to(shadows["twin"], market.sector_twin(w, sector_of), prices, _cost(book, cfg))
     hist = px.loc[:day].pct_change().tail(120)
     state["beta"] = round(float((hist[w.index].fillna(0) @ w).cov(hist["SPY"]) / hist["SPY"].var()), 3)
     state["signal_month"] = signal_month
@@ -391,11 +398,11 @@ def _replace(book: Path, state: dict, exits: dict[str, str], day, cfg) -> list[s
     for t in picks:
         w[t] = freed / len(picks)
     w = fit_weights(w, Settings(), [], group_caps(market.sectors(list(w.index)), Settings()))
-    _trade_to(state, w, prices, cfg["portfolio"]["cost_bps"])
+    _trade_to(state, w, prices, _cost(book, cfg))
     if "twin" in state.get("shadows", {}):
         etf_px = _prices(list(market.SECTOR_ETF.values()) + ["SPY"], day).loc[:day].iloc[-1]
         twin = market.sector_twin(w, market.sectors(list(w.index)))
-        _trade_to(state["shadows"]["twin"], twin, etf_px, cfg["portfolio"]["cost_bps"])
+        _trade_to(state["shadows"]["twin"], twin, etf_px, _cost(book, cfg))
     how = "committee rank {r:.1f}" if avg_rank else "conviction {c}/5"
     trades = [{"ticker": t, "action": "SELL", "reason": r} for t, r in exits.items()] + \
              [{"ticker": t, "action": "BUY", "reason": f"Replacement from this month's memos (overweight, "

@@ -9,7 +9,7 @@ from . import PORTFOLIO
 
 UNIVERSES = ("bigcap", "lenses", "screen", "watchlist")
 TUNABLE = ("target_n", "shortlist_n", "max_weight", "min_weight", "max_sector_weight", "risk_controlled",
-           "hold_buffer", "instructions", "tickers")
+           "hold_buffer", "instructions", "tickers")   # plus start_nav and cost_bps, read by fcsl.daily
 _TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,9}$")
 _ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 
@@ -42,6 +42,8 @@ def validate(books: list[dict]) -> None:
                 raise ValueError(f"{bid}: a watchlist needs 2 to 100 tickers")
             if n > len(set(tk)):
                 raise ValueError(f"{bid}: holdings ({n}) can't exceed the watchlist ({len(set(tk))} tickers)")
+        if not 0 <= float(b.get("cost_bps", 0) or 0) <= 200:
+            raise ValueError(f"{bid}: trading cost must be between 0% and 2% per trade")
         if not 1 <= n <= 60:
             raise ValueError(f"{bid}: holdings must be between 1 and 60")
         if not 0.01 <= w <= 1 or not 0.05 <= sec <= 1:

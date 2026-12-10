@@ -68,9 +68,9 @@
   /* segmented control with a sliding indicator */
   .seg { position: relative; display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--track); }
   .seg.glass { background: var(--glass); }
-  .seg .ind { position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 999px; background: var(--glass-strong);
+  .seg .ind { position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: 999px; background: var(--glass-strong);
     box-shadow: 0 1px 3px rgba(0,0,0,.12), inset 0 .5px 0 rgba(255,255,255,.5); pointer-events: none;
-    transition: transform .42s var(--ease), width .42s var(--ease); }
+    transition: transform .42s var(--ease), width .42s var(--ease), height .42s var(--ease); }
   .seg button { all: unset; position: relative; z-index: 1; cursor: pointer; padding: 6px 16px; border-radius: 999px; font-size: 13px;
     font-weight: 500; color: var(--text-2); transition: color .25s ease; }
   .seg button:hover, .seg button[aria-selected="true"] { color: var(--text-1); }
@@ -270,8 +270,28 @@
   .ico.bad::after { content: "×"; color: #fff; font-size: 17px; font-weight: 700; line-height: 1; }
   .prov-fields { margin-top: 16px; display: grid; gap: 14px; }
 
+
+  /* settings: rows, not cards */
+  #v-settings { max-width: 820px; margin: 0 auto; }
+  .sp { padding: 6px 0 0; overflow: hidden; }
+  .sgroup { padding: 6px 26px; } .sgroup + .sgroup { border-top: 1px solid var(--hair); }
+  .srow { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: center; padding: 14px 0; }
+  .srow + .srow { border-top: 1px solid var(--hair); }
+  .sl { font-size: 13.5px; font-weight: 600; } .sl small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .kc { display: flex; align-items: center; gap: 10px; } .kc input { flex: 1; }
+  .pseg { flex-wrap: wrap; } .pseg button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; }
+  .pi { width: 16px; height: 16px; display: inline-grid; place-items: center; } .pi svg, .pi img { width: 16px; height: 16px; }
+  .pdesc { margin: 8px 2px 0; font-size: 12.5px; color: var(--muted); }
+  .sfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 26px; border-top: 1px solid var(--hair);
+    background: color-mix(in srgb, var(--glass-strong) 60%, transparent); }
+  .results { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; min-height: 26px; }
+  .res { display: flex; align-items: center; gap: 8px; font-size: 13px; animation: rise .35s var(--ease) both; }
+  .res:nth-child(2) { animation-delay: .06s; }
+  .res .ico { width: 20px; height: 20px; } .res .ico.ok::after { width: 4px; height: 8px; border-width: 0 2px 2px 0; } .res .ico.bad::after { font-size: 14px; }
+  .res .ri { width: 16px; height: 16px; display: inline-grid; } .res .ri svg, .res .ri img { width: 16px; height: 16px; }
+  .res .rt { color: var(--muted); } .res.bad .rt { color: var(--neg); }
   @media (max-width: 880px) {
-    .shell, .cfg, .cols, .settings, .fields, .cards { grid-template-columns: 1fr; } .side { position: static; } .rail { display: none; }
+    .shell, .cfg, .cols, .settings, .fields, .cards, .srow { grid-template-columns: 1fr; } .srow { gap: 8px; } .side { position: static; } .rail { display: none; }
     .cols > .rule, .settings > .rule { display: none; } .topbar { grid-template-columns: 1fr auto; } .status { display: none; }
     .hold > button { grid-template-columns: 52px minmax(0, 1fr) 46px; } .hold .bar { display: none; } .why > div { padding-left: 0; }
   }
@@ -362,7 +382,7 @@ function seg(el) {                               // slide a segmented control's 
   let ind = $(".ind", el); if (!ind) { ind = document.createElement("span"); ind.className = "ind"; el.prepend(ind); }
   const s = $('button[aria-selected="true"]', el); if (!s) return;
   if (!segAt[el.id]) { ind.style.transition = "none"; requestAnimationFrame(() => ind.style.transition = ""); }
-  ind.style.transform = `translateX(${s.offsetLeft - 3}px)`; ind.style.width = `${s.offsetWidth}px`; segAt[el.id] = 1;
+  ind.style.transform = `translate(${s.offsetLeft}px, ${s.offsetTop}px)`; ind.style.width = `${s.offsetWidth}px`; ind.style.height = `${s.offsetHeight}px`; segAt[el.id] = 1;
 }
 function listInd() {
   const ind = $(".list-ind"), it = $(`.item[aria-current="true"]`);
@@ -422,7 +442,7 @@ function select(id) {
 }
 $("#new").onclick = () => {
   const u = "bigcap", b = { id: `index${Date.now().toString(36)}`, name: nameFor(u, drafts), universe: u, ...DEFAULTS,
-    start_nav: 1000000, risk_controlled: true, enabled: true, instructions: "", tickers: [] };
+    start_nav: 1000000, cost_bps: 0, risk_controlled: true, enabled: true, instructions: "", tickers: [] };
   drafts.push(b); markDirty(); renderList(); cur = null; select(b.id); setMode("configure");
 };
 const curBook = () => drafts.find(b => b.id === cur);
@@ -463,7 +483,7 @@ function overviewHtml(b, d) {
         <div class="delta">${day1 ? `Started ${fmtDate(s.since)} with ${money(start)}` : `<b class="${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</b> since ${fmtDate(s.since)}${vs("SPY", s.SPY)}${vs("QQQ", s.QQQ)}`}</div></div>
         <div class="stats"><div class="stat"><span>Holdings</span><b>${d.positions.length}</b></div>
           <div class="stat"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div><div class="stat"><span>Updated</span><b>${fmtDate(d.as_of)}</b></div></div></div>
-      ${day1 ? `<div class="note" style="margin-top:18px">Performance tracking begins after the next market close. The ${money(start - s.nav)} below the starting capital is the one-off cost of building the portfolio.</div>` : `<div class="chart" id="chart"></div>`}
+      ${day1 ? `<div class="note" style="margin-top:18px">Performance tracking begins after the next market close.</div>` : `<div class="chart" id="chart"></div>`}
     </div>
     <div class="section"><div class="cols">
       <div><h4>Holdings<span class="count">${d.positions.length}</span></h4><div id="sectors"></div><div id="rows"></div></div>
@@ -564,6 +584,9 @@ function configureHtml(b) {
         <div class="fields">${SLIDERS.map(s0 => { const s = sliderFor(s0, b), v = Math.min((b[s.k] ?? DEFAULTS[s.k]) * (s.scale || 1), s.max);
           return `<label><span class="lab">${s.label}<b data-out="${s.k}">${s.fmt(+v.toFixed(1))}</b></span>
             <input type="range" data-k="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" style="--p:${(v - s.min) / Math.max(1, s.max - s.min) * 100}%"><small>${s.hint}</small></label>`; }).join("")}
+          <label>Trading cost per trade (%)<input type="number" id="fee" min="0" max="2" step="0.01" value="${+((b.cost_bps || 0) / 100).toFixed(2)}">
+            <small>Charged on the amount bought and sold at each rebalance or exit. 0 for none; 0.05 is 5 basis points.</small></label>
+          <div></div>
           <label class="switch wide">Market and semis limits: beta to the S&amp;P 500 between 0.9 and 1.1, semiconductor beta at most 0.3<input type="checkbox" id="rc" ${b.risk_controlled !== false ? "checked" : ""}></label></div></div>
       <div class="savebar ${dirty ? "" : "clean"}" id="savebar"><span class="msg" id="msg">Unsaved changes</span>
         <div style="display:flex;gap:8px"><button class="btn ghost" id="discard">Discard</button><button class="btn primary" id="save">Save</button></div></div>
@@ -595,11 +618,9 @@ function wireConfigure(b) {
   };
   // universe cards: toggle in place; the watchlist box expands
   $$(".opt[data-u]").forEach(o => o.onclick = () => {
-    const u = o.dataset.u; if (u === b.universe) return;
-    const isDefault = !b.name || Object.values(NAMES).some(n => ROMAN.some(r => norm(b.name) === norm(n + r)));
+    const u = o.dataset.u; if (u === b.universe) return;           // the name is the user's: never changed here
     b.universe = u; $$(".opt[data-u]").forEach(x => x.setAttribute("aria-pressed", x.dataset.u === u));
     $("#wl").classList.toggle("open", u === "watchlist");
-    if (isDefault) { b.name = nameFor(u, drafts.filter(x => x !== b)); nm.value = b.name; checkName(); $("#head h1").textContent = b.name; }
     $("#head .sub").textContent = UNIV[u].d; capHoldings(); touch();
   });
   // tickers: chips added and removed individually
@@ -647,6 +668,7 @@ function wireConfigure(b) {
     }
   }
   $("#rc").onchange = () => { b.risk_controlled = $("#rc").checked; touch(); };
+  $("#fee").oninput = () => { b.cost_bps = Math.max(0, Math.min(200, Math.round((+$("#fee").value || 0) * 10000) / 100)); touch(); };
   $("#save").onclick = save;
   $("#discard").onclick = () => { drafts = clone(S.books); dirty = false; if (!curBook()) cur = drafts[0]?.id ?? null; renderList(); renderHead(true); renderBody(); };
   // rail: follows the section in view, click to jump
@@ -717,50 +739,64 @@ function watchJob() {
   }, 1200);
 }
 
-/* ---------- settings: one panel, two columns, in-place updates ---------- */
-function keyField(id, label, saved, placeholder) {
-  return `<div class="keyf"><span class="lab">${label}</span>
-    ${saved ? `<div class="saved" id="${id}-saved"><span class="ok-badge"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>Saved</span>
-      <span class="dots">••••••••••••</span><button class="btn ghost sm" data-replace="${id}">Replace</button></div>` : ""}
-    <input id="${id}" type="password" autocomplete="off" placeholder="${esc(placeholder)}" ${saved ? "hidden" : ""}></div>`;
+/* ---------- settings: one panel of rows; test results appear below only when asked ---------- */
+const ICONS = {
+  none: `<img src="/logo.png" alt="">`,
+  gemini: `<svg viewBox="0 0 24 24"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1c7df2"/><stop offset=".55" stop-color="#7b6cf6"/><stop offset="1" stop-color="#e06fb1"/></linearGradient></defs>
+    <path fill="url(#gm)" d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10z"/></svg>`,
+  anthropic: `<svg viewBox="0 0 24 24"><g stroke="#d97757" stroke-width="2.4" stroke-linecap="round">${[0, 30, 60, 90, 120, 150].map(a => `<line x1="12" y1="3.5" x2="12" y2="20.5" transform="rotate(${a} 12 12)"/>`).join("")}</g></svg>`,
+  openai: `<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6">${[0, 60, 120, 180, 240, 300].map(a => `<rect x="9.2" y="3.2" width="5.6" height="10" rx="2.8" transform="rotate(${a} 12 12)"/>`).join("")}</g></svg>`,
+};
+const PNAME = { none: "None", gemini: "Gemini", anthropic: "Claude", openai: "OpenAI-compatible" };
+const PDESC = { none: "Indices use their universe's own order: size for large caps, FinCatch's signal for news, your order for a watchlist.",
+  gemini: "Google's models. Fast and low cost for the ~40 memos a monthly rebalance needs.", anthropic: "Anthropic's Claude. Careful, well-reasoned memos.",
+  openai: "Any OpenAI-style endpoint: OpenAI, OpenRouter, DeepSeek, Groq, or a local Ollama or LM Studio." };
+function keyCtl(id, saved, placeholder) {
+  return saved ? `<div class="kc"><span class="ok-badge"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>Saved</span>
+      <button class="btn text" data-replace="${id}">Replace</button><input id="${id}" type="password" autocomplete="off" placeholder="${esc(placeholder)}" hidden></div>`
+    : `<input id="${id}" type="password" autocomplete="off" placeholder="${esc(placeholder)}">`;
 }
 let prov = null;
-function provFields() {
-  if (prov === "none") return `<div class="note">Indices use their universe's own order: size for large caps, FinCatch's signal for the news universes, your order for a watchlist.</div>`;
-  return `${keyField("key", "API key", S.keys[API_KEY[prov]], prov === "openai" ? "Optional for a local server" : "Paste your API key")}
-    <label>Model<input id="model" type="text" value="${esc(S.settings[MODEL_KEY[prov]] || DEFAULT_MODEL[prov])}"></label>
-    ${prov === "openai" ? `<label>Base URL<input id="url" type="text" value="${esc(S.settings.OPENAI_BASE_URL || "")}" placeholder="https://api.openai.com/v1"></label>` : ""}`;
+function provRows() {
+  if (prov === "none") return "";
+  return `<div class="srow"><div class="sl">API key</div><div class="sc">${keyCtl("key", S.keys[API_KEY[prov]], prov === "openai" ? "Optional for a local server" : "Paste your API key")}</div></div>
+    <div class="srow"><div class="sl">Model</div><div class="sc"><input id="model" type="text" value="${esc(S.settings[MODEL_KEY[prov]] || DEFAULT_MODEL[prov])}"></div></div>
+    ${prov === "openai" ? `<div class="srow"><div class="sl">Base URL</div><div class="sc"><input id="url" type="text" value="${esc(S.settings.OPENAI_BASE_URL || "")}" placeholder="https://api.openai.com/v1"></div></div>` : ""}`;
 }
 function renderSettings() {
   prov = S.settings.LLM_PROVIDER || "none";
-  $("#v-settings").innerHTML = `<section class="glass"><div class="settings">
-      <div><div class="block"><h3>FinCatch</h3><p class="lead">Events, earnings calls and company data behind every index. Required.</p>
-          ${keyField("fc", "API key", S.keys.FINCATCH_API_KEY, "Paste your FinCatch API key")}</div>
-        <div class="block"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Connection</h3><button class="btn sm" id="check">Test keys</button></div>
-          <div class="tests"><div class="test" id="t-fc"><span class="ico idle"></span><div><b>FinCatch</b><small>Not tested yet</small></div></div>
-            <div class="test" id="t-llm"><span class="ico idle"></span><div><b>Agent analyst</b><small>${prov === "none" ? "No LLM selected" : "Not tested yet"}</small></div></div></div></div></div>
-      <div class="rule"></div>
-      <div><div class="block"><h3>Agent analyst <span class="muted" style="font-weight:400">· optional</span></h3>
-          <p class="lead">With an LLM, an agent reads each company's FinCatch evidence, writes a memo and ranks the candidates.</p>
-          <div class="cards">${Object.entries(PROV).map(([k, p]) => `<button class="opt" data-p="${k}" aria-pressed="${prov === k}"><b>${p.t}</b><small>${p.d}</small></button>`).join("")}</div>
-          <div class="prov-fields fade" id="pf">${provFields()}</div></div></div>
-    </div>
-    <div class="savebar clean" id="sbar" style="margin:0;border-radius:0 0 22px 22px"><span class="msg" id="smsg">Unsaved changes</span>
-      <div style="display:flex;gap:8px"><button class="btn ghost" id="sdiscard">Discard</button><button class="btn primary" id="ssave">Save</button></div></div></section>
-    <p class="muted" style="text-align:center;margin-top:14px">Keys are stored only on this computer and are never shown again.</p>`;
+  $("#v-settings").innerHTML = `<section class="glass sp">
+      <div class="sgroup">
+        <div class="srow"><div class="sl">FinCatch API key<small>Required · events, earnings calls and company data</small></div>
+          <div class="sc">${keyCtl("fc", S.keys.FINCATCH_API_KEY, "Paste your FinCatch API key")}</div></div>
+      </div>
+      <div class="sgroup">
+        <div class="srow"><div class="sl">Agent analyst<small>Optional · writes and ranks a memo per company</small></div>
+          <div class="sc"><div class="seg pseg" id="provseg">${Object.keys(PNAME).map(k => `<button data-p="${k}" aria-selected="${prov === k}"><span class="pi">${ICONS[k]}</span>${PNAME[k]}</button>`).join("")}</div>
+            <p class="pdesc fade" id="pdesc">${PDESC[prov]}</p></div></div>
+        <div class="fade" id="prows">${provRows()}</div>
+      </div>
+      <div class="sfoot"><button class="btn ghost" id="check">Test connection</button>
+        <div style="display:flex;gap:8px;align-items:center"><span class="msg" id="smsg"></span><button class="btn ghost" id="sdiscard" hidden>Discard</button><button class="btn primary" id="ssave" disabled>Save</button></div></div>
+    </section>
+    <div class="results" id="results"></div>
+    <p class="muted" style="text-align:center;margin-top:10px">Keys stay on this computer and are never shown again.</p>`;
+  requestAnimationFrame(() => seg($("#provseg")));
   wireSettings();
 }
 function wireSettings() {
-  const v = $("#v-settings"), dirtyS = () => { $("#sbar").classList.remove("clean"); $("#smsg").className = "msg"; $("#smsg").textContent = "Unsaved changes"; };
+  const v = $("#v-settings");
+  const dirtyS = () => { $("#ssave").disabled = false; $("#sdiscard").hidden = false; $("#smsg").className = "msg"; $("#smsg").textContent = "Unsaved changes"; };
   const wireKeys = () => {
-    $$("[data-replace]", v).forEach(b => b.onclick = () => { const inp = $("#" + b.dataset.replace); $("#" + b.dataset.replace + "-saved").hidden = true; inp.hidden = false; inp.focus(); });
+    $$("[data-replace]", v).forEach(b => b.onclick = () => { const inp = $("#" + b.dataset.replace), kc = b.closest(".kc");
+      $$(".ok-badge, [data-replace]", kc).forEach(x => x.hidden = true); inp.hidden = false; inp.focus(); });
     $$("input", v).forEach(i => i.oninput = dirtyS);
   };
   wireKeys();
-  $$(".opt[data-p]", v).forEach(o => o.onclick = () => {
+  $$("#provseg button").forEach(o => o.onclick = () => {
     if (o.dataset.p === prov) return; prov = o.dataset.p;
-    $$(".opt[data-p]", v).forEach(x => x.setAttribute("aria-pressed", x.dataset.p === prov));
-    swap($("#pf"), provFields(), wireKeys); dirtyS();
+    $$("#provseg button").forEach(x => x.setAttribute("aria-selected", x.dataset.p === prov)); seg($("#provseg"));
+    swap($("#pdesc"), PDESC[prov]); swap($("#prows"), provRows(), wireKeys); dirtyS();
   });
   $("#sdiscard").onclick = () => renderSettings();
   $("#ssave").onclick = async () => {
@@ -773,20 +809,29 @@ function wireSettings() {
     }
     try {
       const job = S.job; S = await api("/api/settings", body); S.job = job; statusBar(); runBox();
-      $("#smsg").className = "msg ok"; $("#smsg").textContent = "Saved";
-      await wait(900); renderSettings();
-      if (curBook() && mode === "configure") renderBody();           // the agent section depends on the provider
+      renderSettings(); $("#smsg").className = "msg ok"; $("#smsg").textContent = "Saved";
+      setTimeout(() => $("#smsg") && $("#smsg").textContent === "Saved" && ($("#smsg").textContent = ""), 1800);
+      if (curBook() && mode === "configure") renderBody();
     } catch (e) { $("#smsg").className = "msg err"; $("#smsg").textContent = e.message; }
   };
   $("#check").onclick = async () => {
-    const set = (id, state, text) => { const t = $("#" + id); $(".ico", t).className = `ico ${state}`; $("small", t).textContent = text; };
-    set("t-fc", "spin", "Checking…"); set("t-llm", prov === "none" ? "idle" : "spin", prov === "none" ? "No LLM selected" : "Checking…");
+    const saved = prov, box = $("#results");
+    const row = (id, icon, name) => `<div class="res" id="${id}"><span class="ico spin"></span><span class="ri">${icon}</span><b>${name}</b><span class="rt">Checking…</span></div>`;
+    box.innerHTML = row("r-fc", ICONS.none, "FinCatch") + (saved === "none" ? "" : row("r-llm", ICONS[saved], PNAME[saved]));
     $("#check").disabled = true;
+    const set = (id, ok, text) => { const r = $("#" + id); if (!r) return; $(".ico", r).className = `ico ${ok ? "ok" : "bad"}`; $(".rt", r).textContent = text; r.classList.toggle("bad", !ok); };
+    const form = { LLM_PROVIDER: prov };                 // test what's on screen, saved or not
+    if ($("#fc")?.value.trim()) form.FINCATCH_API_KEY = $("#fc").value.trim();
+    if (prov !== "none") {
+      if ($("#key")?.value.trim()) form[API_KEY[prov]] = $("#key").value.trim();
+      if ($("#model")) form[MODEL_KEY[prov]] = $("#model").value.trim() || DEFAULT_MODEL[prov];
+      if (prov === "openai" && $("#url")) form.OPENAI_BASE_URL = $("#url").value.trim() || "https://api.openai.com/v1";
+    }
     try {
-      const r = await api("/api/check", {});
-      set("t-fc", r.fincatch.ok ? "ok" : "bad", r.fincatch.ok ? "Key accepted" : r.fincatch.detail);
-      if (prov !== "none") set("t-llm", r.llm.ok ? "ok" : "bad", r.llm.ok ? `Responding · ${r.llm.detail.split(":").slice(1).join(":")}` : r.llm.detail);
-    } catch (e) { set("t-fc", "bad", e.message); }
+      const r = await api("/api/check", form);
+      set("r-fc", r.fincatch.ok, r.fincatch.ok ? "Connected" : r.fincatch.detail);
+      if (saved !== "none") set("r-llm", r.llm.ok, r.llm.ok ? `Connected · ${r.llm.detail.split(":").slice(1).join(":")}` : r.llm.detail);
+    } catch (e) { set("r-fc", false, e.message); }
     $("#check").disabled = false;
   };
 }

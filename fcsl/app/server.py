@@ -243,7 +243,7 @@ def save_books(books: list[dict]) -> None:
         for k in ("target_n", "hold_buffer"):
             if k in b:
                 b[k] = int(b[k])
-        for k in ("max_weight", "max_sector_weight", "start_nav"):
+        for k in ("max_weight", "max_sector_weight", "start_nav", "cost_bps"):
             if k in b:
                 b[k] = float(b[k])
     validate(books)
@@ -268,7 +268,7 @@ def _plain(detail: str, service: str) -> str:
     return detail.split(";")[0][:140]
 
 
-def check_keys() -> dict:
+def check_keys(form: dict | None = None) -> dict:
     """Cheap live checks: FinCatch health + quota, and one tiny structured call to the chosen LLM."""
     import os
     from pydantic import BaseModel
@@ -276,6 +276,10 @@ def check_keys() -> dict:
     env = _child_env()
     old = dict(os.environ)
     os.environ.update({k: v for k, v in env.items() if k in ("FCI_HOME", "LLM_PROVIDER")})
+    # unsaved values from the Settings form win for this check only; nothing is written
+    os.environ.update({k: str(v) for k, v in (form or {}).items() if k in KEYS and str(v).strip()})
+    if (form or {}).get("LLM_PROVIDER") == "none":
+        os.environ["LLM_PROVIDER"] = "none"
     try:
         from .. import env as fenv
         fenv._dotenv.cache_clear()
@@ -364,7 +368,7 @@ class Handler(BaseHTTPRequestHandler):
                 err = Job.start(body["action"])
                 return self._json({"error": err} if err else Job.status(), 409 if err else 200)
             if p == "/api/check":
-                return self._json(check_keys())
+                return self._json(check_keys(body))
         except (ValueError, KeyError, TypeError) as e:
             return self._json({"error": str(e)}, 400)
         self._send(404, b"not found", "text/plain")
