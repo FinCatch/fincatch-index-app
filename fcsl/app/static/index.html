@@ -86,6 +86,8 @@
   .toggle input { width: auto; }
   .msg { font-size: 13px; } .msg.err { color: var(--neg); } .msg.ok { color: var(--pos); }
   .empty { color: var(--text-2); padding: 24px 0; }
+  .notice { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 13.5px; }
+  .notice a, .empty a { color: var(--accent); }
   code { font: 12.5px var(--mono); background: var(--surface); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
   .log-list li > div > .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
   .log-list li > div > .clamp.open { -webkit-line-clamp: unset; }
@@ -135,11 +137,17 @@ function chips() {
     <span class="chip ${p !== "none" && S.keys[API_KEY[p]] ? "ok" : "no"}">${p === "none" ? "No LLM" : esc(PROVIDERS[p].split(" (")[0])}</span>`;
 }
 
-async function load() { S = await api("/api/state"); chips(); render(); if (S.job.running) watchJob(); }
+async function load() {
+  S = await api("/api/state"); chips();
+  if (!S.keys.FINCATCH_API_KEY && !location.hash) view = "settings";   // first run: start where the key goes
+  render(); if (S.job.running) watchJob();
+}
+const needKey = () => S.keys.FINCATCH_API_KEY ? "" : `<div class="notice">Add your FinCatch API key in <a href="#settings" data-go="settings">Settings</a> to build and run indices.</div>`;
+function wireGo(el) { el.querySelectorAll("[data-go]").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.go); }); }
+function go(v) { view = v; history.replaceState(null, "", `#${v}`); render(); }
 
 function render() {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
-  if (!S.keys.FINCATCH_API_KEY && view !== "settings") view = "settings";
   ({ indices: renderIndices, build: renderBuild, settings: renderSettings })[view]();
 }
 
@@ -147,7 +155,8 @@ function render() {
 async function renderIndices() {
   const books = S.books.filter(b => b.enabled !== false);
   const v = $("#view");
-  if (!books.length) { v.innerHTML = `<p class="empty">No indices yet. Create one under <b>Build</b>.</p>`; return; }
+  if (!S.keys.FINCATCH_API_KEY) { v.innerHTML = needKey(); wireGo(v); return; }
+  if (!books.length) { v.innerHTML = `<p class="empty">No indices yet. Create one under <a href="#build" data-go="build">Build</a>.</p>`; wireGo(v); return; }
   if (!books.some(b => b.id === cur)) cur = books[0].id;
   v.innerHTML = `<div class="tabs" role="tablist">${books.map(b => `<button role="tab" data-id="${esc(b.id)}" aria-selected="${b.id === cur}">${esc(b.name || b.id)}</button>`).join("")}</div>
     <div class="bar-actions"><button class="btn primary" id="run">Update now</button>
@@ -258,7 +267,7 @@ function watchJob() {
 function renderBuild() {
   const books = S.books.map(b => ({ ...b }));
   const draw = () => {
-    $("#view").innerHTML = `<p class="hint" style="margin-top:0">Each index picks its candidates from FinCatch, ${(S.settings.LLM_PROVIDER || "none") === "none" ? "ranks them by the universe's own order: size for Big-Cap, FinCatch's signal for the news universes (add an LLM key in Settings for agent reasoning)" : "has the agent analyst read the evidence and rank them"}, then sizes the top names within your limits.</p>
+    $("#view").innerHTML = `${needKey()}<p class="hint" style="margin-top:0">Each index picks its candidates from FinCatch, ${(S.settings.LLM_PROVIDER || "none") === "none" ? "ranks them by the universe's own order: size for Big-Cap, FinCatch's signal for the news universes (add an LLM key in Settings for agent reasoning)" : "has the agent analyst read the evidence and rank them"}, then sizes the top names within your limits.</p>
       ${books.map((b, i) => `<div class="card" data-i="${i}">
         <div class="card-head"><b>${esc(b.name || b.id)}</b><button class="btn" data-del="${i}">Remove</button></div>
         <div class="grid">
@@ -276,6 +285,7 @@ function renderBuild() {
             <textarea data-k="instructions" maxlength="2000" placeholder="e.g. Favour companies with net cash and rising free cash flow; be sceptical of guidance that depends on one customer.">${esc(b.instructions || "")}</textarea></label>
         </div></div>`).join("")}
       <div class="bar-actions" style="margin-top:16px"><button class="btn" id="add">Add index</button><button class="btn primary" id="save">Save</button><span class="msg" id="msg"></span></div>`;
+    wireGo($("#view"));
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { collect(); books.splice(+b.dataset.del, 1); draw(); });
     $("#add").onclick = () => { collect(); books.push({ id: `index${books.length + 1}`, name: `Index ${books.length + 1}`, universe: "bigcap", target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10, start_nav: 1000000, risk_controlled: true, enabled: true, instructions: "" }); draw(); };
     $("#save").onclick = async () => {
@@ -344,7 +354,7 @@ function renderSettings() {
   };
 }
 
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => { view = b.dataset.view; history.replaceState(null, "", `#${view}`); render(); });
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.view));
 if (["indices", "build", "settings"].includes(location.hash.slice(1))) view = location.hash.slice(1);
 load().catch(e => $("#view").innerHTML = `<p class="msg err">${esc(e.message)}</p>`);
 </script>

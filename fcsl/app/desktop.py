@@ -6,9 +6,11 @@ Without pywebview (e.g. on Linux) `fci app` falls back to the browser.
 from __future__ import annotations
 
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
+import sysconfig
 import threading
 import webbrowser
 from pathlib import Path
@@ -85,7 +87,7 @@ def install_app(dest: Path | None = None) -> Path:
     (app / "Contents" / "Resources").mkdir()
     shutil.copy(ICON, app / "Contents" / "Resources" / "AppIcon.icns")
     launcher = app / "Contents" / "MacOS" / NAME
-    launcher.write_text(f'#!/bin/sh\n# {NAME}: opens the app window (fci app)\nexec "{fci}" app "$@"\n')
+    launcher.write_text(_launcher(fci))
     launcher.chmod(0o755)
     with (app / "Contents" / "Info.plist").open("wb") as f:
         plistlib.dump({"CFBundleName": NAME, "CFBundleDisplayName": NAME, "CFBundleIdentifier": BUNDLE_ID,
@@ -97,6 +99,33 @@ def install_app(dest: Path | None = None) -> Path:
     if Path(lsregister).exists():                          # refresh Launchpad / Spotlight / icon cache
         subprocess.run([lsregister, "-f", str(app)], capture_output=True)
     return app
+
+
+def _stable(path: str) -> str:
+    """Homebrew's versioned Cellar path -> its stable opt/ path, which survives upgrades."""
+    return re.sub(r"/Cellar/([^/]+)/[^/]+/", r"/opt/\1/", path)
+
+
+def _launcher(fci: str) -> str:
+    """The bundle's executable. It runs a copy of the Python interpreter placed inside this .app, so macOS
+    attributes the process to FinCatch Index (name and icon in the Dock, app switcher and Stage Manager)
+    rather than to Python.app. The copy is refreshed when Homebrew's Python changes; if anything is
+    missing it falls back to plain `fci app`."""
+    py = _stable(str(Path(sys.base_prefix) / "Resources" / "Python.app" / "Contents" / "MacOS" / "Python"))
+    site = _stable(sysconfig.get_paths()["purelib"])
+    boot = (f"import site,sys; s={site!r}; site.addsitedir(s); sys.path.remove(s); sys.path.insert(0, s); "
+            "sys.argv=['fci','app',*sys.argv[1:]]; from fcsl.app.cli import main; main()")
+    return f"""#!/bin/sh
+# {NAME}: runs the app from inside this bundle (see fcsl/app/desktop.py)
+dir="$(cd "$(dirname "$0")" && pwd)"
+py="{py}"
+rt="$dir/{NAME} Runtime"
+if [ -x "$py" ] && [ -d "{site}" ]; then
+  cmp -s "$py" "$rt" || cp -f "$py" "$rt"
+  exec "$rt" -s -c "{boot}" "$@"
+fi
+exec "{fci}" app "$@"
+"""
 
 
 def _version() -> str:

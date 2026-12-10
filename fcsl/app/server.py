@@ -15,9 +15,10 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import pandas as pd
+import csv
 
-from .. import DATA, HOME, PORTFOLIO, SEED
+from .. import DATA, HOME, OUTPUT, PORTFOLIO, SEED
+from ..books import memos_path, validate
 from .cli import KEYS, _child_env, read_env, write_env
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -85,21 +86,25 @@ def state() -> dict:
             "job": Job.status()}
 
 
-def _nav(bid: str) -> pd.DataFrame | None:
+def _nav(bid: str) -> list[dict] | None:
     f = PORTFOLIO / bid / "nav.csv"
-    return pd.read_csv(f) if f.exists() else None
+    if not f.exists():
+        return None
+    with f.open() as fh:
+        rows = list(csv.DictReader(fh))
+    num = lambda v: float(v) if v not in (None, "") else None  # noqa: E731
+    return [{k: (v if k == "date" else num(v)) for k, v in r.items()} for r in rows]
 
 
 def _summary(bid: str) -> dict | None:
     nav = _nav(bid)
-    if nav is None or nav.empty:
+    if not nav:
         return None
-    first, last = nav.iloc[0], nav.iloc[-1]
-    out = {"as_of": last["date"], "nav": round(float(last["nav"]), 2), "since": first["date"],
-           "ret": float(last["nav"] / first["nav"] - 1)}
+    first, last = nav[0], nav[-1]
+    out = {"as_of": last["date"], "nav": round(last["nav"], 2), "since": first["date"], "ret": last["nav"] / first["nav"] - 1}
     for b in ("SPY", "QQQ"):
-        if b in nav:
-            out[b] = float(last[b] / first[b] - 1)
+        if first.get(b) and last.get(b):
+            out[b] = last[b] / first[b] - 1
     return out
 
 
@@ -134,18 +139,10 @@ def book(bid: str) -> dict | None:
     nav = _nav(bid)
     marks = st.get("marks") or {}
     if st["positions"] and not set(st["positions"]) <= set(marks):   # books from before marks were saved
-        try:
-            from .. import market
-            day = pd.Timestamp(st.get("last_run") or pd.Timestamp.today().date())
-            px = market.prices_volumes(sorted(st["positions"]), market.HISTORY_START,
-                                       (day + pd.Timedelta(days=1)).strftime("%Y-%m-%d"))[0].ffill().loc[:day]
-            marks = {**{t: float(px[t].iloc[-1]) for t in px.columns if pd.notna(px[t].iloc[-1])}, **marks}
-        except Exception:  # noqa: BLE001 — show what we can
-            pass
+        marks = {**_cached_closes(sorted(st["positions"]), st.get("last_run")), **marks}
     vals = {t: sh * marks[t] for t, sh in st["positions"].items() if t in marks}
     total = sum(vals.values()) + st["cash"]
     memos = {}
-    from ..daily import memos_path
     mf = memos_path(st)
     if mf and mf.exists():
         memos = json.loads(mf.read_text())
@@ -161,18 +158,32 @@ def book(bid: str) -> dict | None:
                     "drivers": (m.get("drivers") or [])[:3], "risks": (m.get("risks") or [])[:3],
                     "red_flags": (m.get("red_flags") or [])[:2]})
     series = []
-    if nav is not None and not nav.empty:
-        base = nav.iloc[0]
-        for _, r in nav.iterrows():
-            series.append({"date": r["date"], "nav": float(r["nav"]),
-                           **{b: float(r[b] / base[b] * base["nav"]) for b in ("SPY", "QQQ") if b in nav}})
+    if nav:
+        base = nav[0]
+        for r in nav:
+            series.append({"date": r["date"], "nav": r["nav"],
+                           **{b: r[b] / base[b] * base["nav"] for b in ("SPY", "QQQ") if r.get(b) and base.get(b)}})
     return {"id": bid, "as_of": st.get("last_run"), "cash": st["cash"] / total if total else 1,
             "signal_month": st.get("signal_month"), "positions": pos, "nav": series, "journal": _journal(bid),
             "summary": _summary(bid)}
 
 
+def _cached_closes(tickers: list[str], day: str | None) -> dict[str, float]:
+    """Last close on or before `day` from the engine's price cache, without loading the engine."""
+    f = OUTPUT / "prices.parquet"
+    if not f.exists():
+        return {}
+    try:
+        import pandas as pd                          # only for books from before marks were saved
+        px = pd.read_parquet(f)
+        px = px[[t for t in tickers if t in px.columns]]
+        px = px.loc[:day] if day else px
+        return {t: float(px[t].dropna().iloc[-1]) for t in px.columns if px[t].notna().any()}
+    except Exception:  # noqa: BLE001 — show what we can
+        return {}
+
+
 def save_books(books: list[dict]) -> None:
-    from ..daily import user_books
     for b in books:
         b["id"] = str(b.get("id", "")).strip().lower()
         for k in ("target_n", "hold_buffer"):
@@ -181,15 +192,7 @@ def save_books(books: list[dict]) -> None:
         for k in ("max_weight", "max_sector_weight", "start_nav"):
             if k in b:
                 b[k] = float(b[k])
-        if not 1 <= b.get("target_n", 15) <= 60:
-            raise ValueError("holdings must be between 1 and 60")
-        if not 0.01 <= b.get("max_weight", 0.1) <= 1 or not 0.05 <= b.get("max_sector_weight", 0.35) <= 1:
-            raise ValueError("caps must be fractions: per name 0.01-1, per sector 0.05-1")
-        if b.get("target_n", 15) * b.get("max_weight", 0.1) < 1:
-            raise ValueError(f"{b['id']}: {b.get('target_n')} names at most {b.get('max_weight'):.0%} each can't be fully invested")
-    if len({b["id"] for b in books}) != len(books):
-        raise ValueError("index ids must be unique")
-    user_books({"books": books})                     # raises on an unknown universe or a bad id
+    validate(books)
     (HOME / "books.json").write_text(json.dumps({"books": books}, indent=1))
 
 

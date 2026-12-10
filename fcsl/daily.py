@@ -30,6 +30,7 @@ import pandas as pd
 from dataclasses import replace
 
 from . import APP_MODE, HOME, PORTFOLIO, chain, market, signals
+from .books import TUNABLE, memos_path, validate
 from .analyst import ANALYST_SYSTEM, LIVE, RISK_CTL, Settings, StockMemo, _memo_prompt, run as llm_select
 from .capture import capture
 from .evidence import gather
@@ -41,14 +42,13 @@ DEFAULT_BOOKS = ["bigcap", "lenses"]
 START_NAV = 100_000.0
 START: dict[str, float] = {}                 # per-book starting capital (user books)
 BASES = {"bigcap": RISK_CTL["v4-bigcap"], "lenses": RISK_CTL["v3"], "screen": LIVE}
-TUNABLE = ("target_n", "shortlist_n", "max_weight", "min_weight", "max_sector_weight", "risk_controlled",
-           "hold_buffer", "instructions")
 
 
 def user_books(spec: dict) -> dict[str, Settings]:
     """Books from FCI_HOME/books.json (the fci app): each starts from one of the three universes and
     overrides the tunable settings. Validation keeps a typo from silently running the defaults."""
     out = {}
+    validate(spec.get("books", []))
     for b in spec.get("books", []):
         if not b.get("enabled", True):
             continue
@@ -84,20 +84,6 @@ def _load(book: Path) -> dict:
 def _save(book: Path, state: dict) -> None:
     book.mkdir(parents=True, exist_ok=True)
     (book / "paper.json").write_text(json.dumps(state, indent=1))
-
-
-def memos_path(state: dict) -> Path | None:
-    """The memos behind the current holdings. Older books stored an absolute path from the machine that
-    ran them; it is re-rooted at this PORTFOLIO."""
-    if not state.get("memos"):
-        return None
-    p = Path(state["memos"])
-    if not p.is_absolute():
-        return PORTFOLIO / p
-    if p.exists():
-        return p
-    parts = p.parts
-    return PORTFOLIO.joinpath(*parts[len(parts) - 1 - parts[::-1].index("portfolio") + 1:]) if "portfolio" in parts else p
 
 
 def _journal(book: Path, day, kind: str, **data) -> None:
