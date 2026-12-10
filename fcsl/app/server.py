@@ -230,6 +230,24 @@ def save_books(books: list[dict]) -> None:
     (HOME / "books.json").write_text(json.dumps({"books": books}, indent=1))
 
 
+def _plain(detail: str, service: str) -> str:
+    """API errors as one plain sentence for the Settings page."""
+    d = detail.lower()
+    if "must be set" in d or "not found" in d and "key" in d:
+        return "Add an API key and model, then save"
+    if "location is not supported" in d:
+        return "Gemini isn't available from your network location"
+    if any(x in d for x in ("401", "403", "invalid_api_key", "api key not valid", "invalid x-api-key", "authentication", "permission")):
+        return f"Key not accepted by {service}"
+    if any(x in d for x in ("connecterror", "connection refused", "network", "timed out", "nodename")):
+        return f"Can't reach {service}"
+    if "404" in d or "model" in d and "not" in d:
+        return "Model not found; check the model name"
+    if "429" in d or "quota" in d or "rate" in d:
+        return f"{service} is rate-limiting this key; try again shortly"
+    return detail.split(";")[0][:140]
+
+
 def check_keys() -> dict:
     """Cheap live checks: FinCatch health + quota, and one tiny structured call to the chosen LLM."""
     import os
@@ -247,7 +265,7 @@ def check_keys() -> dict:
             c.usage()                                  # needs a valid key (/health does not)
             out["fincatch"] = {"ok": True, "detail": f"key accepted; events fresh as of {c._req('GET', '/health').get('events_fresh_as_of')}"}
         except Exception as e:  # noqa: BLE001 — reported to the page
-            out["fincatch"] = {"ok": False, "detail": str(e)[:300]}
+            out["fincatch"] = {"ok": False, "detail": _plain(str(e), "FinCatch")}
         try:
             from ..llm import LLM
 
@@ -258,7 +276,7 @@ def check_keys() -> dict:
             _, label = llm.generate_json('Reply with {"ok": true}.', Ping, max_output_tokens=200)
             out["llm"] = {"ok": True, "detail": label}
         except Exception as e:  # noqa: BLE001
-            out["llm"] = {"ok": False, "detail": str(e)[:300]}
+            out["llm"] = {"ok": False, "detail": _plain(str(e), "the LLM provider")}
     finally:
         os.environ.clear()
         os.environ.update(old)

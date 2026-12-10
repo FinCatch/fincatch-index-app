@@ -14,10 +14,11 @@ Then open **FinCatch Index** from Launchpad, Spotlight or the Dock. The first sc
 
 ## What it does
 Each index you build:
-1. **Picks candidates** from FinCatch each month. Choose one of three universes:
+1. **Picks candidates** from FinCatch each month. Choose one of four universes:
    - **Big-Cap:** the 40 largest US companies
    - **News lenses:** tone leaders, tone improvers and the most covered companies
    - **News screen:** the top FinCatch event sentiment
+   - **Your watchlist:** your own 2 to 100 tickers, ranked and sized by the agent
 2. **Ranks them.**
    - Without an LLM, it uses the universe's own order: size for Big-Cap, FinCatch's signal for the news universes.
    - With one, an agent analyst reads each company's FinCatch evidence (events, earnings calls, KPIs) and writes a memo, and an agent committee ranks the candidates.

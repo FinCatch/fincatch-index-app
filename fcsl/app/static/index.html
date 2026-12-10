@@ -181,10 +181,83 @@
   code { font: 12px var(--mono); padding: 1px 6px; border-radius: 6px; background: var(--track); overflow-wrap: anywhere; }
   .empty { padding: 40px 24px; text-align: center; color: var(--text-2); line-height: 1.8; }
 
+
+  /* build + settings */
+  .steps { list-style: none; margin: 0; padding: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; border-radius: 18px; }
+  .steps li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; transition: background .3s ease, opacity .3s ease; }
+  .steps li b { display: block; font-size: 13px; font-weight: 600; } .steps li small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  .steps li.on { background: var(--glass-strong); } .steps:has(li.on) li:not(.on) { opacity: .5; }
+  .num { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700;
+    background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+  h3 .num { margin-right: 8px; vertical-align: 1px; }
+  .split { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .split.even { grid-template-columns: 1fr 1fr; } .col { display: grid; gap: 16px; align-content: start; }
+  .list { padding: 10px; display: grid; gap: 2px; position: sticky; top: 76px; }
+  .list-h { font-size: 12px; font-weight: 600; color: var(--muted); padding: 6px 10px 8px; }
+  .item { all: unset; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; padding: 10px 12px; border-radius: 12px;
+    transition: background .25s ease; }
+  .item:hover { background: var(--glass-hover); } .item[aria-current="true"] { background: var(--glass-strong); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .item .name { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .sub { grid-column: 1; font-size: 12px; color: var(--muted); }
+  .item .state { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 8px; height: 8px; border-radius: 50%; background: var(--track); transition: background .3s; }
+  .item .state.on { background: var(--pos); }
+  .item:focus-visible { outline: 2px solid var(--accent); }
+  .add { margin-top: 6px; justify-self: stretch; text-align: center; }
+  .editor { display: grid; gap: 16px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt { all: unset; cursor: pointer; display: grid; gap: 3px; padding: 14px 16px; border-radius: 14px; background: var(--glass-strong);
+    border: 1.5px solid transparent; transition: border-color .25s ease, background .25s ease, transform .25s var(--ease), box-shadow .25s ease; }
+  .opt:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .opt b { font-size: 13.5px; font-weight: 600; } .opt small { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .opt[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--glass-strong)); }
+  .opt[aria-pressed="true"] b::after { content: " ✓"; color: var(--accent); }
+  .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chips-in { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding: 8px; border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--edge); }
+  .chips-in input { all: unset; flex: 1; min-width: 160px; padding: 4px 6px; font-size: 13.5px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: color-mix(in srgb, var(--accent) 14%, transparent); animation: rise .25s var(--ease) both; }
+  .chip button { all: unset; cursor: pointer; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); }
+  .chip button:hover { background: var(--track); }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .ex { all: unset; cursor: pointer; font-size: 12px; padding: 5px 11px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--edge);
+    color: var(--text-2); transition: background .2s, color .2s, transform .2s var(--ease); }
+  .ex:hover { color: var(--text-1); transform: translateY(-1px); } .ex.used { color: var(--pos); } .ex[disabled] { opacity: .4; pointer-events: none; }
+  .hint-box { padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 13px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .hint-box a { color: var(--accent); font-weight: 500; text-decoration: none; }
+  .fields.two { grid-template-columns: 1fr 1fr; margin-bottom: 10px; } .fields small { font-size: 11.5px; margin-top: -4px; }
+  .savebar { background: var(--glass-strong); -webkit-backdrop-filter: blur(40px) saturate(180%); backdrop-filter: blur(40px) saturate(180%); }
+  .savebar { position: sticky; bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-radius: 999px; }
+  main > .savebar { margin-top: 0; }
+  .btn.ghost { background: transparent; border-color: var(--hair); } .btn.sm { padding: 4px 12px; font-size: 12px; }
+  .switch.inline { gap: 10px; font-size: 13px; color: var(--text-2); }
+  .keyf { display: grid; gap: 6px; } .keyf .lab { font-size: 12.5px; color: var(--text-2); }
+  .saved { display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 10px; border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--edge); }
+  .saved .dots { flex: 1; color: var(--muted); letter-spacing: .1em; }
+  .ok-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--pos); padding: 2px 9px 2px 6px;
+    border-radius: 999px; background: color-mix(in srgb, var(--pos) 14%, transparent); }
+  .ok-badge svg, .ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tests { display: grid; gap: 10px; }
+  .test { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--glass-strong); }
+  .test b { display: block; font-size: 13px; } .test small { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .ico { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; position: relative; transition: background .3s ease; }
+  .ico.idle { background: var(--track); }
+  .ico.spin { background: transparent; } .ico.spin::before { content: ""; position: absolute; inset: 2px; border-radius: 50%;
+    border: 2.5px solid var(--track); border-top-color: var(--accent); animation: turn .8s linear infinite; }
+  .ico.ok { background: var(--pos); color: #fff; animation: pop .45s var(--ease) both; }
+  .ico.bad { background: var(--neg); color: #fff; animation: pop .45s var(--ease) both; }
+  .ico.ok::after, .ico.bad::after { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; }
+  .ico.ok::after { background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .ico.bad::after { background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .test small { transition: color .3s; } .test:has(.ico.bad) small { color: var(--neg); }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+  textarea:disabled { opacity: .5; }
   @media (max-width: 820px) {
     .grid2 { grid-template-columns: 1fr; }
     .topbar { grid-template-columns: 1fr auto; } .status { display: none; }
     .hold > button { grid-template-columns: 52px minmax(0, 1fr) 46px; } .hold .bar { display: none; } .why { padding-left: 8px; }
+    .split, .split.even, .cards, .fields.two { grid-template-columns: 1fr; } .list { position: static; }
+    .steps { grid-template-columns: 1fr 1fr; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -207,11 +280,14 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "
 const pct = (v, d = 1, sign = true) => { if (v == null || isNaN(v)) return "–"; if (Math.abs(v) < 0.5 * 10 ** -(d + 2)) v = 0; return `${sign && v > 0 ? "+" : ""}${(v * 100).toFixed(d)}%`; };
 const money = v => v == null ? "–" : "$" + Math.round(v).toLocaleString("en-US");
 const fmtDate = d => { if (!d) return "–"; const t = new Date(d + "T12:00:00"); return isNaN(t) ? d : t.toLocaleDateString("en-US", { month: "short", day: "numeric", year: t.getFullYear() === new Date().getFullYear() ? undefined : "numeric" }); };
-const UNIVERSES = { bigcap: "US large caps · the 40 largest companies, ranked on FinCatch evidence",
-                    lenses: "US news catalysts · companies in focus across three FinCatch news lenses",
-                    screen: "US sentiment leaders · strongest FinCatch event sentiment" };
-const SHORT = { bigcap: "US large caps (40 largest)", lenses: "US news catalysts (FinCatch lenses)", screen: "US sentiment leaders" };
-const NAMES = { bigcap: "Large-Cap Catalyst", lenses: "News Catalyst", screen: "Sentiment Leaders" };
+const UNIV = {
+  bigcap: { t: "US large caps", d: "The 40 largest US companies, ranked on FinCatch evidence" },
+  lenses: { t: "News catalysts", d: "Companies in focus across FinCatch's three news lenses" },
+  screen: { t: "Sentiment leaders", d: "Strongest FinCatch event sentiment this month" },
+  watchlist: { t: "Your watchlist", d: "Your own tickers, ranked and sized by the agent" },
+};
+const UNIVERSES = Object.fromEntries(Object.entries(UNIV).map(([k, u]) => [k, `${u.t} · ${u.d}`]));
+const NAMES = { bigcap: "Large-Cap Catalyst", lenses: "News Catalyst", screen: "Sentiment Leaders", watchlist: "Watchlist Select" };
 const ROMAN = ["", " II", " III", " IV", " V", " VI"];
 const nameFor = (u, books) => { const base = NAMES[u]; for (const r of ROMAN) if (!books.some(b => b.name === base + r)) return base + r; return base; };
 const PROVIDERS = { none: "None (FinCatch data only)", gemini: "Google Gemini", anthropic: "Anthropic Claude", openai: "OpenAI-compatible" };
@@ -418,109 +494,202 @@ function watchJob() {
 }
 
 /* ------------------------------------------------------------ build */
+const STEPS = [
+  { n: 1, t: "Candidates", d: "Pick where names come from" },
+  { n: 2, t: "Evidence", d: "FinCatch events, calls and KPIs", auto: true },
+  { n: 3, t: "Agent analyst", d: "Memo and ranking per name" },
+  { n: 4, t: "Sizing", d: "Optimizer within your limits" },
+  { n: 5, t: "Daily review", d: "New events, exits, monthly rebalance", auto: true },
+];
+const EXAMPLES = ["Favour net cash balance sheets", "Prefer recurring revenue", "Be sceptical of guidance that depends on one customer",
+  "Penalise pending litigation or regulatory probes", "Avoid companies diluting shareholders", "Weigh management commentary over headlines"];
 const SLIDERS = [
-  { k: "target_n", label: "Holdings", min: 1, max: 60, step: 1, fmt: v => v },
-  { k: "max_weight", label: "Max per name", min: 1, max: 30, step: 0.5, scale: 100, fmt: v => `${v}%` },
-  { k: "max_sector_weight", label: "Max per sector", min: 5, max: 100, step: 1, scale: 100, fmt: v => `${v}%` },
-  { k: "hold_buffer", label: "Keep holdings ranked within top N +", min: 0, max: 40, step: 1, fmt: v => v },
+  { k: "target_n", label: "Holdings", hint: "names held", min: 1, max: 60, step: 1, fmt: v => v },
+  { k: "max_weight", label: "Max per name", hint: "cap on any one stock", min: 1, max: 50, step: 0.5, scale: 100, fmt: v => `${v}%` },
+  { k: "max_sector_weight", label: "Max per sector", hint: "cap on any one sector", min: 5, max: 100, step: 1, scale: 100, fmt: v => `${v}%` },
+  { k: "hold_buffer", label: "Hold buffer", hint: "keep holdings ranked within top N + this", min: 0, max: 40, step: 1, fmt: v => v },
 ];
 const DEFAULTS = { target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10 };
+let sel = 0, dirty = false;
+// a watchlist can't hold more names than it lists: the Holdings slider stops at its size (and the value follows)
+function sliderFor(s, b) {
+  if (s.k !== "target_n" || b.universe !== "watchlist") return s;
+  const max = Math.max(2, (b.tickers || []).length);
+  if ((b.target_n ?? DEFAULTS.target_n) > max) b.target_n = max;
+  if ((b.max_weight ?? DEFAULTS.max_weight) * b.target_n < 1) b.max_weight = Math.min(1, Math.ceil(100 / b.target_n) / 100);
+  return { ...s, max };
+}
+
 function renderBuild() {
-  const books = S.books.map(b => ({ ...b }));
-  const draw = () => {
+  const books = S.books.map(b => ({ ...b, tickers: [...(b.tickers || [])] }));
+  if (sel >= books.length) sel = Math.max(0, books.length - 1);
+  const llm = (S.settings.LLM_PROVIDER || "none") !== "none";
+  const draw = (focus) => {
+    const b = books[sel];
     $("#view").innerHTML = `${needKey()}
-      ${books.map((b, i) => `<section class="glass card" data-i="${i}">
-        <div class="row-between" style="margin-bottom:14px"><input type="text" class="title" data-k="name" value="${esc(b.name || "")}" maxlength="60" aria-label="Index name">
-          <button class="btn" data-del="${i}">Remove</button></div>
-        <div class="fields">
-          <label>Universe<select data-k="universe">${Object.entries(SHORT).map(([k, v]) => `<option value="${k}" ${b.universe === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
-          <label>Starting capital (USD)<input type="number" data-k="start_nav" min="1000" step="1000" value="${b.start_nav ?? 1000000}" ${S.summaries[b.id] ? "readonly title='Fixed once the index has run'" : ""}></label>
-          ${SLIDERS.map(s => { const v = (b[s.k] ?? DEFAULTS[s.k]) * (s.scale || 1);
-            return `<label><span class="lab">${s.label}<b data-out>${s.fmt(+v.toFixed(1))}</b></span>
-              <input type="range" data-k="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" style="--p:${(v - s.min) / (s.max - s.min) * 100}%"></label>`; }).join("")}
-          <label class="switch wide">Risk limits: beta to the S&amp;P 500 between 0.9 and 1.1, semiconductor beta at most 0.3<input type="checkbox" data-k="risk_controlled" ${b.risk_controlled !== false ? "checked" : ""}></label>
-          <label class="switch wide">Run this index<input type="checkbox" data-k="enabled" ${b.enabled !== false ? "checked" : ""}></label>
-          <label class="wide">Agent instructions <span class="muted">optional · added to the analyst's brief; the fixed rules still apply</span>
-            <textarea data-k="instructions" maxlength="2000" placeholder="e.g. Favour companies with net cash and rising free cash flow.">${esc(b.instructions || "")}</textarea></label>
-          <input type="hidden" data-k="id" value="${esc(b.id)}">
-        </div></section>`).join("")}
-      <div class="row-between"><button class="btn" id="add">Add index</button>
-        <div style="display:flex;gap:12px;align-items:center"><span class="msg" id="msg"></span><button class="btn primary" id="save">Save</button></div></div>`;
+      <ol class="steps glass">${STEPS.map(s => `<li data-step="${s.n}"><span class="num">${s.n}</span><div><b>${s.t}</b><small>${s.auto ? "Automatic · " : ""}${s.d}</small></div></li>`).join("")}</ol>
+      <div class="split">
+        <aside class="glass list">
+          <div class="list-h">Your indices</div>
+          ${books.map((x, i) => `<button class="item" data-sel="${i}" aria-current="${i === sel}">
+              <span class="name">${esc(x.name || x.id)}</span><span class="sub">${esc(UNIV[x.universe]?.t || x.universe)} · ${x.target_n ?? 15} names</span>
+              <span class="state ${x.enabled !== false ? "on" : ""}" title="${x.enabled !== false ? "Active" : "Paused"}"></span></button>`).join("")}
+          <button class="btn add" id="add">New index</button>
+        </aside>
+        ${b ? `<div class="editor">
+          <section class="glass card">
+            <div class="row-between"><input type="text" class="title" id="nm" value="${esc(b.name || "")}" maxlength="60" aria-label="Index name">
+              <div style="display:flex;gap:14px;align-items:center"><label class="switch inline">Active<input type="checkbox" id="en" ${b.enabled !== false ? "checked" : ""}></label>
+              <button class="btn ghost" id="del">Delete</button></div></div>
+          </section>
+          <section class="glass card" data-for="1"><h3><span class="num">1</span>Candidates</h3>
+            <div class="cards">${Object.entries(UNIV).map(([k, u]) => `<button class="opt" data-u="${k}" aria-pressed="${b.universe === k}">
+              <b>${u.t}</b><small>${u.d}</small></button>`).join("")}</div>
+            ${b.universe === "watchlist" ? `<div class="chips-in" id="tk">${b.tickers.map(t => `<span class="chip">${esc(t)}<button data-rm="${esc(t)}" aria-label="Remove ${esc(t)}">×</button></span>`).join("")}
+              <input id="tkin" placeholder="${b.tickers.length ? "Add ticker" : "Type tickers, e.g. AAPL, MSFT, NVDA"}" autocomplete="off" spellcheck="false"></div>
+              <div class="muted" style="margin-top:6px">${b.tickers.length} tickers · press Enter or comma to add · 2 to 100</div>` : ""}
+          </section>
+          <section class="glass card" data-for="3"><h3><span class="num">3</span>Agent analyst</h3>
+            ${llm ? "" : `<div class="hint-box">No LLM is set, so candidates keep their universe order and these instructions are not used. <a href="#settings" data-go="settings">Add one in Settings</a>.</div>`}
+            <p class="muted" style="margin:0 0 10px">The agent reads each candidate's FinCatch evidence and writes a memo with a stance and conviction, which set its rank. Your instructions shape that judgement: what to favour, what to distrust. They can't change the universe, the limits below, or the rule to cite evidence.</p>
+            <textarea id="ins" maxlength="2000" placeholder="e.g. Favour net cash balance sheets. Be sceptical of guidance that depends on one customer." ${llm ? "" : "disabled"}>${esc(b.instructions || "")}</textarea>
+            <div class="examples">${EXAMPLES.map(x => `<button class="ex ${(b.instructions || "").includes(x) ? "used" : ""}" ${llm ? "" : "disabled"}>+ ${esc(x)}</button>`).join("")}</div>
+          </section>
+          <section class="glass card" data-for="4"><h3><span class="num">4</span>Sizing and risk</h3>
+            <div class="fields two">
+            ${SLIDERS.map(s0 => { const s = sliderFor(s0, b); const v = Math.min((b[s.k] ?? DEFAULTS[s.k]) * (s.scale || 1), s.max);
+              return `<label><span class="lab">${s.label}<b data-out>${s.fmt(+v.toFixed(1))}</b></span>
+                <input type="range" data-k="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" style="--p:${(v - s.min) / Math.max(1, s.max - s.min) * 100}%">
+                <small class="muted">${s.hint}</small></label>`; }).join("")}
+              <label class="switch">Market and semis limits<input type="checkbox" id="rc" ${b.risk_controlled !== false ? "checked" : ""}></label>
+              <label>Starting capital (USD)<input type="number" id="cap" min="1000" step="1000" value="${b.start_nav ?? 1000000}" ${S.summaries[b.id] ? "readonly title='Fixed once the index has run'" : ""}></label>
+            </div>
+            <small class="muted">Market and semis limits keep the index's beta to the S&amp;P 500 between 0.9 and 1.1 and its semiconductor beta at most 0.3.</small>
+          </section>
+          <div class="savebar glass"><span class="msg" id="msg">${dirty ? "Unsaved changes" : "All changes saved"}</span><button class="btn primary" id="save" ${dirty ? "" : "disabled"}>Save</button></div>
+        </div>` : `<div class="glass empty">No indices. <a class="link" href="#" id="add2">Create one</a>.</div>`}
+      </div>`;
     wireGo($("#view"));
+    const touch = () => { dirty = true; $("#msg").className = "msg"; $("#msg").textContent = "Unsaved changes"; $("#save").disabled = false; };
+    const lightStep = n => document.querySelectorAll(".steps li").forEach(li => li.classList.toggle("on", +li.dataset.step === n || (n === 3 && +li.dataset.step === 2) || (n === 4 && +li.dataset.step === 5)));
+    document.querySelectorAll(".editor section[data-for]").forEach(sec => { sec.addEventListener("pointerenter", () => lightStep(+sec.dataset.for)); sec.addEventListener("focusin", () => lightStep(+sec.dataset.for)); });
+    $(".split")?.addEventListener("pointerleave", () => lightStep(0));
+    document.querySelectorAll("[data-sel]").forEach(x => x.onclick = () => { sel = +x.dataset.sel; draw(); });
+    const add = () => { const u = "bigcap"; books.push({ id: `index${Date.now() % 1000000}`, name: nameFor(u, books), universe: u, ...DEFAULTS, start_nav: 1000000, risk_controlled: true, enabled: true, instructions: "", tickers: [] }); sel = books.length - 1; dirty = true; draw(); };
+    $("#add") && ($("#add").onclick = add); $("#add2") && ($("#add2").onclick = e => { e.preventDefault(); add(); });
+    if (!b) return;
+    $("#nm").oninput = () => { b.name = $("#nm").value; document.querySelector(`[data-sel="${sel}"] .name`).textContent = b.name; touch(); };
+    $("#en").onchange = () => { b.enabled = $("#en").checked; document.querySelector(`[data-sel="${sel}"] .state`).classList.toggle("on", b.enabled); touch(); };
+    $("#del").onclick = () => { if (!confirm(`Delete "${b.name}"? Its history stays on disk; it just stops running and leaves this list.`)) return; books.splice(sel, 1); sel = Math.max(0, sel - 1); dirty = true; draw(); };
+    document.querySelectorAll(".opt[data-u]").forEach(o => o.onclick = () => {
+      const u = o.dataset.u; if (u === b.universe) return;
+      const isDefault = !b.name || Object.values(NAMES).some(n => ROMAN.some(r => b.name === n + r));
+      b.universe = u; if (isDefault) b.name = nameFor(u, books.filter(x => x !== b));
+      dirty = true; draw("universe");
+    });
+    const tk = $("#tkin");
+    if (tk) {
+      const addT = raw => { raw.split(/[\s,;]+/).map(x => x.trim().toUpperCase()).filter(x => /^[A-Z0-9][A-Z0-9.\-]{0,9}$/.test(x) && !b.tickers.includes(x)).forEach(x => b.tickers.push(x)); };
+      tk.onkeydown = e => { if (["Enter", ","].includes(e.key) && tk.value.trim()) { e.preventDefault(); addT(tk.value); dirty = true; draw("tk"); }
+                            else if (e.key === "Backspace" && !tk.value && b.tickers.length) { b.tickers.pop(); dirty = true; draw("tk"); } };
+      tk.onpaste = e => { e.preventDefault(); addT(e.clipboardData.getData("text")); dirty = true; draw("tk"); };
+      document.querySelectorAll("[data-rm]").forEach(x => x.onclick = () => { b.tickers = b.tickers.filter(t => t !== x.dataset.rm); dirty = true; draw("tk"); });
+      if (focus === "tk") tk.focus();
+    }
+    $("#ins").oninput = () => { b.instructions = $("#ins").value; touch(); };
+    document.querySelectorAll(".ex").forEach(x => x.onclick = () => {
+      const t = x.textContent.replace(/^\+ /, ""), cur = $("#ins").value.trim();
+      if (cur.includes(t)) return;
+      $("#ins").value = (cur ? cur.replace(/\.?$/, ". ") : "") + t + "."; b.instructions = $("#ins").value; touch();
+      x.classList.add("used");
+    });
     document.querySelectorAll("input[type=range]").forEach(r => r.oninput = () => {
-      const s = SLIDERS.find(x => x.k === r.dataset.k);
-      r.style.setProperty("--p", `${(r.value - s.min) / (s.max - s.min) * 100}%`);
+      const s = sliderFor(SLIDERS.find(x => x.k === r.dataset.k), b);
+      r.style.setProperty("--p", `${(r.value - s.min) / Math.max(1, s.max - s.min) * 100}%`);
       r.closest("label").querySelector("[data-out]").textContent = s.fmt(+(+r.value).toFixed(1));
+      b[s.k] = +r.value / (s.scale || 1); touch();
+      if (s.k === "target_n") document.querySelector(`[data-sel="${sel}"] .sub`).textContent = `${UNIV[b.universe]?.t} · ${b.target_n} names`;
     });
-    document.querySelectorAll("select[data-k=universe]").forEach(sel => sel.onchange = () => {
-      const card = sel.closest("section"), nm = card.querySelector("[data-k=name]");
-      const isDefault = !nm.value.trim() || Object.values(NAMES).some(n => ROMAN.some(r => nm.value === n + r));
-      if (isDefault) { collect(); const others = books.filter((_, i) => i !== +card.dataset.i); nm.value = nameFor(sel.value, others); }
-    });
-    document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { collect(); books.splice(+b.dataset.del, 1); draw(); });
-    $("#add").onclick = () => { collect(); books.push({ id: `index${Date.now() % 100000}`, name: nameFor("bigcap", books), universe: "bigcap", ...DEFAULTS, start_nav: 1000000, risk_controlled: true, enabled: true, instructions: "" }); draw(); };
+    $("#rc").onchange = () => { b.risk_controlled = $("#rc").checked; touch(); };
+    $("#cap").oninput = () => { b.start_nav = +$("#cap").value; touch(); };
     $("#save").onclick = async () => {
-      collect();
-      try { S = await api("/api/books", { books }); statusBar(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved · applies from the next update"; }
+      try { S = await api("/api/books", { books }); dirty = false; statusBar(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved · applies from the next update"; $("#save").disabled = true; }
       catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; }
     };
   };
-  const collect = () => document.querySelectorAll("section[data-i]").forEach(c => {
-    const b = books[+c.dataset.i];
-    c.querySelectorAll("[data-k]").forEach(el => {
-      const k = el.dataset.k, s = SLIDERS.find(x => x.k === k);
-      b[k] = el.type === "checkbox" ? el.checked : s ? +el.value / (s.scale || 1) : k === "start_nav" ? +el.value : el.value;
-    });
-  });
   draw();
 }
 
 /* ------------------------------------------------------------ settings */
+const PROV = {
+  none: { t: "None", d: "FinCatch data only" },
+  gemini: { t: "Google Gemini", d: "Fast and low cost" },
+  anthropic: { t: "Anthropic Claude", d: "Careful reasoning" },
+  openai: { t: "OpenAI-compatible", d: "OpenAI, OpenRouter, DeepSeek, Ollama" },
+};
+function keyField(id, label, saved, placeholder) {
+  return `<div class="keyf" id="${id}-wrap"><span class="lab">${label}</span>
+    ${saved ? `<div class="saved"><span class="ok-badge"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>Saved</span>
+        <span class="dots">••••••••••••</span><button class="btn ghost sm" data-replace="${id}">Replace</button></div>
+      <input id="${id}" type="password" autocomplete="off" placeholder="${esc(placeholder)}" hidden>`
+      : `<input id="${id}" type="password" autocomplete="off" placeholder="${esc(placeholder)}">`}</div>`;
+}
 function renderSettings() {
-  const st = S.settings, p0 = st.LLM_PROVIDER || "none";
-  $("#view").innerHTML = `
-    <section class="glass card"><h3>FinCatch</h3>
-      <div class="fields"><label>API key ${S.keys.FINCATCH_API_KEY ? `<span class="muted">saved · leave blank to keep</span>` : ""}
-        <input id="fc" type="password" autocomplete="off" placeholder="${S.keys.FINCATCH_API_KEY ? "••••••••••" : "Paste your FinCatch API key"}"></label></div></section>
-    <section class="glass card"><h3>Agent analyst <span class="muted" style="font-weight:400">· optional</span></h3>
-      <p class="muted" style="margin:-6px 0 16px">Without an LLM, candidates are ordered by size (Big-Cap) or FinCatch's signal, and a holding is sold after repeated confirmed, strongly negative company events. With one, an agent reads each company's FinCatch evidence, writes a memo, and ranks them as a committee.</p>
-      <div class="fields">
-        <label>Provider<select id="prov">${Object.entries(PROVIDERS).map(([k, v]) => `<option value="${k}" ${p0 === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
-        <label id="lkey">API key<input id="key" type="password" autocomplete="off"></label>
-        <label id="lmodel">Model<input id="model" type="text"></label>
-        <label id="lurl">Base URL<input id="url" type="text" placeholder="https://api.openai.com/v1"></label>
-      </div></section>
-    <div class="row-between"><span class="msg" id="msg"></span>
-      <div style="display:flex;gap:10px"><button class="btn" id="check">Test keys</button><button class="btn primary" id="save">Save</button></div></div>
-    <section class="glass card"><h3>Runs by itself</h3>
-      <p class="muted" style="margin:0">Run <code>brew services start fincatch-index</code> once. It checks every two hours and brings every index up to date, even when this window is closed. Your keys and history stay on this Mac in <code>${esc(S.home)}</code>.</p></section>`;
-  const sync = () => {
-    const p = $("#prov").value, none = p === "none";
-    ["#lkey", "#lmodel"].forEach(s => $(s).hidden = none); $("#lurl").hidden = p !== "openai";
-    if (!none) {
-      $("#key").placeholder = S.keys[API_KEY[p]] ? "•••••••••• saved · leave blank to keep" : p === "openai" ? "optional for a local server" : "";
-      $("#model").value = st[MODEL_KEY[p]] || DEFAULT_MODEL[p]; $("#url").value = st.OPENAI_BASE_URL || "";
-    }
+  const st = S.settings; let prov = st.LLM_PROVIDER || "none";
+  const draw = () => {
+    $("#view").innerHTML = `<div class="split even">
+      <div class="col">
+        <section class="glass card"><h3>FinCatch</h3>
+          <p class="muted" style="margin:-6px 0 14px">Events, earnings calls and company data behind every index. Required.</p>
+          ${keyField("fc", "API key", S.keys.FINCATCH_API_KEY, "Paste your FinCatch API key")}
+        </section>
+        <section class="glass card"><div class="row-between" style="margin-bottom:12px"><h3 style="margin:0">Connection</h3><button class="btn" id="check">Test keys</button></div>
+          <div class="tests">
+            <div class="test" id="t-fc"><span class="ico idle"></span><div><b>FinCatch</b><small>Not tested yet</small></div></div>
+            <div class="test" id="t-llm"><span class="ico idle"></span><div><b>Agent analyst</b><small>${prov === "none" ? "No LLM selected" : "Not tested yet"}</small></div></div>
+          </div></section>
+      </div>
+      <div class="col">
+        <section class="glass card"><h3>Agent analyst <span class="muted" style="font-weight:400">· optional</span></h3>
+          <p class="muted" style="margin:-6px 0 14px">With an LLM, an agent reads each company's FinCatch evidence, writes a memo and ranks the candidates. Without one, indices use their universe's own order.</p>
+          <div class="cards">${Object.entries(PROV).map(([k, p]) => `<button class="opt" data-p="${k}" aria-pressed="${prov === k}"><b>${p.t}</b><small>${p.d}</small></button>`).join("")}</div>
+          ${prov === "none" ? "" : `<div class="fields" style="margin-top:16px">
+            ${keyField("key", "API key", S.keys[API_KEY[prov]], prov === "openai" ? "Optional for a local server" : "Paste your API key")}
+            <label>Model<input id="model" type="text" value="${esc(st[MODEL_KEY[prov]] || DEFAULT_MODEL[prov])}"></label>
+            ${prov === "openai" ? `<label>Base URL<input id="url" type="text" value="${esc(st.OPENAI_BASE_URL || "")}" placeholder="https://api.openai.com/v1"></label>` : ""}
+          </div>`}
+        </section>
+      </div></div>
+      <div class="savebar glass"><span class="msg" id="msg">Keys are stored only on this Mac and never shown again.</span><button class="btn primary" id="save">Save</button></div>`;
+    document.querySelectorAll("[data-replace]").forEach(b => b.onclick = () => {
+      const inp = $("#" + b.dataset.replace); inp.hidden = false; b.closest(".saved").hidden = true; inp.focus();
+    });
+    document.querySelectorAll(".opt[data-p]").forEach(o => o.onclick = () => { prov = o.dataset.p; draw(); });
+    $("#save").onclick = async () => {
+      const body = { LLM_PROVIDER: prov };
+      if ($("#fc") && $("#fc").value.trim()) body.FINCATCH_API_KEY = $("#fc").value.trim();
+      if (prov !== "none") {
+        if ($("#key") && $("#key").value.trim()) body[API_KEY[prov]] = $("#key").value.trim();
+        body[MODEL_KEY[prov]] = $("#model").value.trim() || DEFAULT_MODEL[prov];
+        if (prov === "openai") body.OPENAI_BASE_URL = $("#url").value.trim() || "https://api.openai.com/v1";
+      }
+      $("#save").disabled = true;
+      try { S = await api("/api/settings", body); statusBar(); draw(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved"; }
+      catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; $("#save").disabled = false; }
+    };
+    $("#check").onclick = async () => {
+      const set = (id, state, text) => { const t = $("#" + id); t.querySelector(".ico").className = `ico ${state}`; t.querySelector("small").textContent = text; };
+      set("t-fc", "spin", "Checking…"); set("t-llm", prov === "none" ? "idle" : "spin", prov === "none" ? "No LLM selected" : "Checking…");
+      $("#check").disabled = true;
+      try {
+        const r = await api("/api/check", {});
+        set("t-fc", r.fincatch.ok ? "ok" : "bad", r.fincatch.ok ? "Key accepted" : r.fincatch.detail);
+        if (prov !== "none") set("t-llm", r.llm.ok ? "ok" : "bad", r.llm.ok ? `Responding · ${r.llm.detail.split(":").slice(1).join(":")}` : r.llm.detail);
+      } catch (e) { set("t-fc", "bad", e.message); }
+      $("#check").disabled = false;
+    };
   };
-  $("#prov").onchange = sync; sync();
-  $("#save").onclick = async () => {
-    const p = $("#prov").value, body = { LLM_PROVIDER: p };
-    if ($("#fc").value.trim()) body.FINCATCH_API_KEY = $("#fc").value.trim();
-    if (p !== "none") {
-      if ($("#key").value.trim()) body[API_KEY[p]] = $("#key").value.trim();
-      body[MODEL_KEY[p]] = $("#model").value.trim();
-      if (p === "openai") body.OPENAI_BASE_URL = $("#url").value.trim() || "https://api.openai.com/v1";
-    }
-    try { S = await api("/api/settings", body); statusBar(); renderSettings(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved"; }
-    catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; }
-  };
-  $("#check").onclick = async () => {
-    $("#msg").className = "msg muted"; $("#msg").textContent = "Checking…";
-    try {
-      const r = await api("/api/check", {});
-      $("#msg").innerHTML = [["FinCatch", r.fincatch], ["LLM", r.llm]].map(([n, x]) => `<span class="msg ${x.ok ? "ok" : "err"}">${n}: ${esc(x.ok ? "OK" : x.detail)}</span>`).join(" &nbsp; ");
-    } catch (e) { $("#msg").className = "msg err"; $("#msg").textContent = e.message; }
-  };
+  draw();
 }
 
 document.querySelectorAll(".seg button[data-view]").forEach(b => b.onclick = () => go(b.dataset.view));

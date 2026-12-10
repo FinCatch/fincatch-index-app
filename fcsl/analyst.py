@@ -46,6 +46,7 @@ class Settings:
     turnover_cost: float | None = None   # optimizer kappa override (default OptSettings.turnover_cost)
     graph_cap: float | None = None    # rank sizing: max exposure to any one customer/supplier hub (fcsl.graph)
     instructions: str = ""            # extra guidance for the agent analyst, set by the index owner (fci app)
+    tickers: tuple = ()               # universe "watchlist": the owner's own candidates (fci app)
     workers: int = 8
 
 
@@ -324,7 +325,7 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
         asof = nxt[0] if len(nxt) else spy[-1]
 
     fc = Client()
-    table = universe.build(s.universe, month, cfg, asof, incumbents, s.shortlist_n, fc)
+    table = universe.build(s.universe, month, cfg, asof, incumbents, s.shortlist_n, fc, tickers=s.tickers)
     px, _ = universe._prices(list(table.index) + incumbents + ["SPY", "SMH"], asof)   # SMH: semis exposure limit
     px = px.ffill()
     # Holdings that dropped off the shortlist still get a memo: absence from this month's list is
@@ -417,7 +418,7 @@ def _run_quant(month, s: Settings, asof, out: Path, table: pd.DataFrame, shortli
     avg_rank = order.fillna(order.max() + 1 if order.notna().any() else len(shortlist))
     memos = {t: {"ticker": t, "stance": "neutral", "conviction": 3, "cycle_exposure": "medium",
                  "thesis": f"No LLM configured: rank {int(avg_rank[t])} of {len(avg_rank)} in the "
-                           f"{'size' if s.universe == 'bigcap' else 'FinCatch signal'} order of this month's candidates.",
+                           f"{ {'bigcap': 'size', 'watchlist': 'watchlist'}.get(s.universe, 'FinCatch signal') } order of this month's candidates.",
                  "drivers": [], "risks": [], "red_flags": [], "evidence_quality": "medium", "cited_event_ids": [],
                  "expected_excess_return_pct": 0.0} for t in shortlist}
     weights, views = rank_weights(avg_rank, memos, px, asof, sector_of, prev_weights, s)

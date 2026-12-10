@@ -7,9 +7,10 @@ from pathlib import Path
 
 from . import PORTFOLIO
 
-UNIVERSES = ("bigcap", "lenses", "screen")
+UNIVERSES = ("bigcap", "lenses", "screen", "watchlist")
 TUNABLE = ("target_n", "shortlist_n", "max_weight", "min_weight", "max_sector_weight", "risk_controlled",
-           "hold_buffer", "instructions")
+           "hold_buffer", "instructions", "tickers")
+_TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,9}$")
 _ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 
 
@@ -26,6 +27,15 @@ def validate(books: list[dict]) -> None:
         if b.get("universe", "bigcap") not in UNIVERSES:
             raise ValueError(f"{bid}: universe must be one of {', '.join(UNIVERSES)}")
         n, w, sec = b.get("target_n", 15), b.get("max_weight", 0.1), b.get("max_sector_weight", 0.35)
+        if b.get("universe") == "watchlist":
+            tk = [str(t).strip().upper() for t in b.get("tickers") or [] if str(t).strip()]
+            bad = [t for t in tk if not _TICKER.match(t)]
+            if bad:
+                raise ValueError(f"{bid}: not a ticker: {', '.join(bad[:5])}")
+            if not 2 <= len(set(tk)) <= 100:
+                raise ValueError(f"{bid}: a watchlist needs 2 to 100 tickers")
+            if n > len(set(tk)):
+                raise ValueError(f"{bid}: holdings ({n}) can't exceed the watchlist ({len(set(tk))} tickers)")
         if not 1 <= n <= 60:
             raise ValueError(f"{bid}: holdings must be between 1 and 60")
         if not 0.01 <= w <= 1 or not 0.05 <= sec <= 1:

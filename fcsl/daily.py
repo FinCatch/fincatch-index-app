@@ -41,7 +41,8 @@ BOOKS: dict[str, Settings] = {"bigcap": RISK_CTL["v4-bigcap"], "lenses": RISK_CT
 DEFAULT_BOOKS = ["bigcap", "lenses"]
 START_NAV = 100_000.0
 START: dict[str, float] = {}                 # per-book starting capital (user books)
-BASES = {"bigcap": RISK_CTL["v4-bigcap"], "lenses": RISK_CTL["v3"], "screen": LIVE}
+BASES = {"bigcap": RISK_CTL["v4-bigcap"], "lenses": RISK_CTL["v3"], "screen": LIVE,
+         "watchlist": replace(RISK_CTL["v4-bigcap"], universe="watchlist")}
 
 
 def user_books(spec: dict) -> dict[str, Settings]:
@@ -56,6 +57,8 @@ def user_books(spec: dict) -> dict[str, Settings]:
         if base is None or not bid.replace("-", "").replace("_", "").isalnum():
             raise ValueError(f"book {bid!r}: universe must be one of {', '.join(BASES)} and id alphanumeric")
         over = {k: b[k] for k in TUNABLE if k in b}
+        if "tickers" in over:
+            over["tickers"] = tuple(str(t).strip().upper() for t in over["tickers"] if str(t).strip())
         out[bid] = replace(base, version=f"user-{bid}", **over)
         START[bid] = float(b.get("start_nav", START_NAV))
     return out

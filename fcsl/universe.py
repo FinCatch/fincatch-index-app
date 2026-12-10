@@ -116,8 +116,17 @@ def bigcap(month: str, asof: pd.Timestamp, n: int) -> pd.DataFrame:
                                     for i, c in enumerate(cap, 1)]}, index=cap.index)
 
 
+def watchlist(tickers: list[str]) -> pd.DataFrame:
+    """The owner's own list (fci app). Its order is the fallback ranking when no LLM is configured."""
+    t = list(dict.fromkeys(x.strip().upper() for x in tickers if x.strip()))
+    return pd.DataFrame({"rank": range(1, len(t) + 1), "score": [float(len(t) - i) for i in range(len(t))],
+                         "source": "on your watchlist"}, index=pd.Index(t, name="ticker"))
+
+
 def build(kind: str, month: str, cfg: dict, asof: pd.Timestamp, incumbents: list[str], n: int,
-          client: Client) -> pd.DataFrame:
+          client: Client, tickers: list[str] | tuple = ()) -> pd.DataFrame:
+    if kind == "watchlist":
+        return watchlist(list(tickers))
     if kind == "screen":
         return screen(month, cfg, asof, incumbents, n)
     if kind == "lenses":
