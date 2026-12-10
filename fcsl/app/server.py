@@ -126,26 +126,42 @@ def _summary(bid: str) -> dict | None:
     return out
 
 
+def pd_month(m: str | None) -> str:
+    """'2026-11' -> 'November'."""
+    import calendar
+    try:
+        return calendar.month_name[int(str(m).split("-")[1])]
+    except (IndexError, ValueError, TypeError):
+        return str(m or "")
+
+
 def _journal(bid: str) -> list[dict]:
     f = PORTFOLIO / bid / "journal.jsonl"
     rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
     out = []
+    month = lambda m: pd_month(m)  # noqa: E731
     for j in rows:
         k = j["kind"]
         if k == "rebalance":
-            text = (f"Monthly rebalance on the {j.get('signal_month')} FinCatch signal: {len(j.get('weights', {}))} names, "
-                    f"turnover {j.get('turnover', 0):.0%}")
+            title = f"Monthly rebalance · {len(j.get('weights', {}))} holdings"
+            detail = f"{month(j.get('signal_month'))} FinCatch signal · {j.get('turnover', 0):.0%} turnover"
         elif k == "exit":
-            text = f"Sold {', '.join(j.get('exits', []))}; bought {', '.join(j.get('replacements', [])) or 'nothing (cash)'}"
+            title = f"Sold {', '.join(j.get('exits', []))}" + (f" · bought {', '.join(j['replacements'])}" if j.get("replacements") else " · held as cash")
+            first = next((t.get("reason") for t in j.get("trades") or [] if isinstance(t, dict) and t.get("reason")), "")
+            detail = first
         elif k == "review":
-            text = f"{j.get('ticker')}: new events reviewed, stance {j.get('stance')} ({j.get('conviction')}/5). {j.get('thesis', '')}"
+            conv = f" · conviction {j.get('conviction')}/5" if j.get("conviction") else ""
+            title = f"{j.get('ticker')} · {j.get('stance')}{conv}"
+            detail = j.get("thesis", "")
         elif k == "chain_watch":
-            text = f"{j.get('ticker')}: news at customers or suppliers logged"
+            title = f"{j.get('ticker')} · news at customers or suppliers"
+            detail = "Logged; no change needed"
         else:
-            text = k
+            title, detail = k.replace("_", " ").capitalize(), ""
         trades = [{"ticker": t.get("ticker"), "action": t.get("action"), "reason": t.get("reason")}
                   for t in j.get("trades") or [] if isinstance(t, dict)]
-        out.append({"date": j["date"], "kind": k, "text": text, "trades": trades[:30]})
+        out.append({"date": j["date"], "kind": k, "title": title, "detail": detail, "text": f"{title}. {detail}",
+                    "trades": trades[:30]})
     return out[::-1][:80]
 
 

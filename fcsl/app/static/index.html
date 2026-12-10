@@ -20,6 +20,8 @@
              radial-gradient(900px 600px at 100% 0%, #e3f6ef 0%, transparent 55%),
              radial-gradient(900px 700px at 60% 110%, #f3e6ff 0%, transparent 60%), #f4f5f8;
     --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --num: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    --ease: cubic-bezier(.32, .72, 0, 1);
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
@@ -40,7 +42,7 @@
   html, body { margin: 0; min-height: 100%; }
   body { background: var(--field); background-attachment: fixed; color: var(--text-1);
     font: 14px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased; }
+    -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
   html.native, html.native body { background: transparent; }
 
   .glass { background: var(--glass); border: 1px solid var(--edge); border-radius: 20px; box-shadow: var(--shadow);
@@ -52,17 +54,26 @@
   html.native .topbar { padding: 10px 16px 10px 84px; min-height: 52px; }
   .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -.01em; }
   .brand img { width: 22px; height: 22px; }
-  .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; }
-  .seg button { all: unset; cursor: pointer; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-2);
-    transition: background .2s, color .2s; }
+  .seg { position: relative; display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; }
+  .seg .ind { position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 999px; background: var(--glass-strong);
+    box-shadow: 0 1px 3px rgba(0,0,0,.10), inset 0 .5px 0 rgba(255,255,255,.5); pointer-events: none;
+    transition: transform .42s var(--ease), width .42s var(--ease); }
+  .seg button { all: unset; position: relative; z-index: 1; cursor: pointer; padding: 6px 16px; border-radius: 999px; font-size: 13px;
+    font-weight: 500; color: var(--text-2); transition: color .25s ease; }
   .seg button:hover { color: var(--text-1); }
-  .seg button[aria-selected="true"] { background: var(--glass-strong); color: var(--text-1); box-shadow: 0 1px 3px rgba(0,0,0,.10); }
+  .seg button[aria-selected="true"] { color: var(--text-1); }
   .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .status { justify-self: end; display: flex; gap: 6px; }
   .dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); padding: 4px 10px; border-radius: 999px; }
   .dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
   .dot.ok::before { background: var(--pos); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pos) 20%, transparent); }
 
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  main > *, #book > *, #book .grid2 > * { animation: rise .45s var(--ease) both; }
+  #book > :nth-child(2), main > :nth-child(2) { animation-delay: .04s; } #book .grid2 > :nth-child(2), main > :nth-child(3) { animation-delay: .08s; }
+  .why:not([hidden]) { animation: rise .3s var(--ease) both; }
+  .tip { transition: left .12s ease-out; }
   main { max-width: 1120px; margin: 0 auto; padding: 8px 20px 48px; display: grid; gap: 16px; }
   .card { padding: 20px 22px; }
   .card h3 { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--text-2); letter-spacing: .01em; }
@@ -70,18 +81,28 @@
   .muted { color: var(--muted); font-size: 12.5px; } .neg { color: var(--neg); } .pos { color: var(--pos); }
 
   .btn { all: unset; cursor: pointer; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px;
-    background: var(--glass-strong); border: 1px solid var(--edge); color: var(--text-1); transition: transform .1s, background .2s; }
-  .btn:hover { background: var(--glass-hover); } .btn:active { transform: scale(.98); }
+    background: var(--glass-strong); border: 1px solid var(--edge); color: var(--text-1);
+    transition: transform .25s var(--ease), background .25s ease, box-shadow .25s ease, opacity .25s ease, filter .25s ease; }
+  .btn:hover { background: var(--glass-hover); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
   .btn.primary { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .btn.primary:hover { filter: brightness(1.06); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 40%, transparent); }
   .btn[disabled] { opacity: .45; pointer-events: none; }
   .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* hero */
-  .hero { display: grid; gap: 4px; }
-  .big { font: 600 38px/1.1 -apple-system, "SF Pro Display", system-ui; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .stats { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 10px; }
-  .stat span { display: block; font-size: 11.5px; color: var(--muted); } .stat b { font: 600 15px var(--mono); font-variant-numeric: tabular-nums; }
-  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 600 13px var(--mono); }
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 18px 32px; align-items: end; }
+  .hero h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; } .hero .sub { font-size: 12.5px; color: var(--muted); }
+  .big { font: 600 40px/1.05 -apple-system, "SF Pro Display", system-ui; letter-spacing: -.025em; margin-top: 14px; }
+  .delta { margin-top: 6px; font-size: 13.5px; color: var(--text-2); } .delta b { font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 28px; text-align: right; }
+  .note { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--track); font-size: 13px; color: var(--text-2); }
+  .mix { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 6px 18px; margin: 0 0 14px; font-size: 12.5px; color: var(--text-2); }
+  .mix span { display: flex; align-items: center; gap: 7px; white-space: nowrap; min-width: 0; } .mix i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .mix b { margin-left: auto; font-weight: 500; color: var(--text-1); }
+  .card h3 .count { font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .stat span { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 2px; } .stat b { font: 600 15px var(--num); }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 600 13px var(--num); }
   .pill.pos { background: color-mix(in srgb, var(--pos) 14%, transparent); } .pill.neg { background: color-mix(in srgb, var(--neg) 14%, transparent); }
 
   /* progress bars */
@@ -98,7 +119,7 @@
     max-height: 260px; overflow: auto; white-space: pre-wrap; color: var(--text-2); }
 
   .chart { position: relative; margin-top: 18px; } .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .tip { position: absolute; pointer-events: none; display: none; padding: 7px 10px; border-radius: 10px; font: 12px var(--mono);
+  .tip { position: absolute; pointer-events: none; display: none; padding: 8px 11px; border-radius: 12px; font: 12.5px/1.5 var(--num);
     white-space: nowrap; background: var(--glass-strong); border: 1px solid var(--edge); box-shadow: var(--shadow);
     -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
   .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin-top: 8px; }
@@ -110,27 +131,29 @@
   .sectors span { border-radius: 999px; }
   .hold > button { all: unset; box-sizing: border-box; width: calc(100% + 16px); cursor: pointer; display: grid; grid-template-columns: 58px minmax(0, 1fr) 96px 46px;
     gap: 12px; align-items: center; padding: 9px 8px; margin: 0 -8px; border-radius: 12px; transition: background .15s; }
-  .hold > button:hover { background: var(--glass-hover); } .hold > button:focus-visible { outline: 2px solid var(--accent); }
-  .hold .t { font: 600 12.5px var(--mono); } .hold .n { color: var(--text-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hold .w { font: 12.5px var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+  .hold > button:hover { background: var(--glass-hover); }
+  .hold > button { transition: background .2s ease; } .hold .bar > span { transition: width .6s var(--ease); } .hold > button:focus-visible { outline: 2px solid var(--accent); }
+  .hold .t { font: 600 13px var(--num); letter-spacing: .01em; } .hold .n { color: var(--text-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hold .w { font: 500 13px var(--num); text-align: right; }
   .why { padding: 2px 8px 14px 70px; font-size: 13px; color: var(--text-2); }
   .why p { margin: 0 0 6px; color: var(--text-1); } .why ul { margin: 4px 0 8px; padding-left: 16px; }
   .why b { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
   .tl { list-style: none; margin: 0; padding: 0; }
-  .tl li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
+  .tl li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
   .tl li:last-child { border-bottom: 0; }
-  .tl time { font: 11.5px var(--mono); color: var(--muted); padding-top: 2px; }
+  .tl time { font: 500 12px var(--num); color: var(--muted); padding-top: 1px; }
+  .tl-title { font-weight: 500; margin-bottom: 2px; } .tl .clamp { font-size: 12.5px; }
   .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
   .clamp.open { -webkit-line-clamp: unset; }
-  .tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 1px 7px;
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 600; text-transform: capitalize; letter-spacing: .01em; padding: 1px 8px;
     border-radius: 999px; margin-right: 6px; background: var(--track); color: var(--text-2); vertical-align: 1px; }
-  .tag.exit { background: color-mix(in srgb, var(--neg) 16%, transparent); color: var(--neg); }
+  .tag.exit, .tag.trade { background: color-mix(in srgb, var(--neg) 16%, transparent); color: var(--neg); }
   .tag.rebalance { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
 
   /* forms */
   .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 28px; }
   label { display: grid; gap: 6px; font-size: 12.5px; color: var(--text-2); }
-  .lab { display: flex; justify-content: space-between; } .lab b { font: 600 12.5px var(--mono); color: var(--text-1); }
+  .lab { display: flex; justify-content: space-between; } .lab b { font: 600 13px var(--num); color: var(--text-1); }
   input[type=text], input[type=password], input[type=number], select, textarea { font: 14px -apple-system, system-ui, sans-serif; color: var(--text-1);
     background: var(--glass-strong); border: 1px solid var(--edge); border-radius: 12px; padding: 9px 12px; width: 100%; }
   textarea { min-height: 70px; resize: vertical; }
@@ -146,7 +169,10 @@
   .switch input { appearance: none; -webkit-appearance: none; width: 38px; height: 22px; border-radius: 999px; background: var(--track); position: relative;
     cursor: pointer; transition: background .2s; flex: none; margin: 0; }
   .switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff;
-    box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+    box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .35s var(--ease); }
+  .switch input { transition: background .3s ease; }
+  input[type=range]::-webkit-slider-thumb { transition: transform .2s var(--ease); } input[type=range]:active::-webkit-slider-thumb { transform: scale(1.15); }
+  input, select, textarea { transition: background .2s ease, border-color .2s ease, outline-color .2s ease; }
   .switch input:checked { background: var(--pos); } .switch input:checked::after { transform: translateX(16px); }
   .switch input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .wide { grid-column: 1 / -1; }
@@ -180,8 +206,14 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const pct = (v, d = 1, sign = true) => { if (v == null || isNaN(v)) return "–"; if (Math.abs(v) < 0.5 * 10 ** -(d + 2)) v = 0; return `${sign && v > 0 ? "+" : ""}${(v * 100).toFixed(d)}%`; };
 const money = v => v == null ? "–" : "$" + Math.round(v).toLocaleString("en-US");
-const UNIVERSES = { bigcap: "Big-Cap · the 40 largest US companies", lenses: "News lenses · tone leaders, improvers, most covered",
-                    screen: "News screen · top FinCatch event sentiment" };
+const fmtDate = d => { if (!d) return "–"; const t = new Date(d + "T12:00:00"); return isNaN(t) ? d : t.toLocaleDateString("en-US", { month: "short", day: "numeric", year: t.getFullYear() === new Date().getFullYear() ? undefined : "numeric" }); };
+const UNIVERSES = { bigcap: "US large caps · the 40 largest companies, ranked on FinCatch evidence",
+                    lenses: "US news catalysts · companies in focus across three FinCatch news lenses",
+                    screen: "US sentiment leaders · strongest FinCatch event sentiment" };
+const SHORT = { bigcap: "US large caps (40 largest)", lenses: "US news catalysts (FinCatch lenses)", screen: "US sentiment leaders" };
+const NAMES = { bigcap: "Large-Cap Catalyst", lenses: "News Catalyst", screen: "Sentiment Leaders" };
+const ROMAN = ["", " II", " III", " IV", " V", " VI"];
+const nameFor = (u, books) => { const base = NAMES[u]; for (const r of ROMAN) if (!books.some(b => b.name === base + r)) return base + r; return base; };
 const PROVIDERS = { none: "None (FinCatch data only)", gemini: "Google Gemini", anthropic: "Anthropic Claude", openai: "OpenAI-compatible" };
 const MODEL_KEY = { gemini: "GEMINI_MODEL", anthropic: "ANTHROPIC_MODEL", openai: "OPENAI_MODEL" };
 const API_KEY = { gemini: "GOOGLE_API_KEY", anthropic: "ANTHROPIC_API_KEY", openai: "OPENAI_API_KEY" };
@@ -194,6 +226,25 @@ async function api(path, body) {
   if (!r.ok) throw new Error(j.error || r.statusText);
   return j;
 }
+const indAt = {};                       // last indicator position per control, so a re-rendered control slides from it
+function seg(el, key) {
+  if (!el) return;
+  let ind = el.querySelector(".ind");
+  if (!ind) { ind = document.createElement("span"); ind.className = "ind"; el.prepend(ind); }
+  const sel = el.querySelector('button[aria-selected="true"]'); if (!sel) return;
+  const to = { x: sel.offsetLeft, w: sel.offsetWidth }, from = indAt[key];
+  if (from && !ind.dataset.ready) {          // start at the previous spot without animating, then glide
+    ind.style.transition = "none"; ind.style.transform = `translateX(${from.x}px)`; ind.style.width = `${from.w}px`;
+    void ind.offsetWidth; ind.style.transition = "";
+  }
+  ind.dataset.ready = "1";
+  requestAnimationFrame(() => { ind.style.transform = `translateX(${to.x}px)`; ind.style.width = `${to.w}px`; });
+  indAt[key] = to;
+}
+addEventListener("resize", () => document.querySelectorAll(".seg").forEach(el => {
+  const ind = el.querySelector(".ind"), sel = el.querySelector('button[aria-selected="true"]');
+  if (ind && sel) { ind.style.transition = "none"; ind.style.transform = `translateX(${sel.offsetLeft}px)`; ind.style.width = `${sel.offsetWidth}px`; void ind.offsetWidth; ind.style.transition = ""; }
+}));
 function go(v) { view = v; history.replaceState(null, "", location.search + `#${v}`); render(); }
 function wireGo(el) { el.querySelectorAll("[data-go]").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.go); }); }
 const needKey = () => S.keys.FINCATCH_API_KEY ? "" :
@@ -211,6 +262,7 @@ async function load() {
 }
 function render() {
   document.querySelectorAll(".seg button[data-view]").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+  seg($("nav.seg"), "nav");
   ({ indices: renderIndices, build: renderBuild, settings: renderSettings })[view]();
 }
 
@@ -224,36 +276,48 @@ async function renderIndices() {
       ${books.length > 1 ? `<div class="seg glass">${books.map(b => `<button data-id="${esc(b.id)}" aria-selected="${b.id === cur}">${esc(b.name || b.id)}</button>`).join("")}</div>` : `<div></div>`}
       <button class="btn primary" id="run">Update now</button></div>
     <div id="job"></div><div id="book" style="display:grid;gap:16px"></div>`;
-  v.querySelectorAll(".seg button[data-id]").forEach(b => b.onclick = () => { cur = b.dataset.id; renderIndices(); });
+  seg(v.querySelector(".seg"), "books");
+  v.querySelectorAll(".seg button[data-id]").forEach(b => b.onclick = () => {
+    if (b.dataset.id === cur) return;
+    cur = b.dataset.id;                       // glide the pill now; swap the content once it has landed
+    v.querySelectorAll(".seg button[data-id]").forEach(x => x.setAttribute("aria-selected", x === b));
+    seg(v.querySelector(".seg"), "books");
+    const book = $("#book"); if (book) { book.style.transition = "opacity .18s ease"; book.style.opacity = ".35"; }
+    setTimeout(renderIndices, 200);
+  });
   $("#run").onclick = runDaily;
   jobBox();
   let d;
   try { d = await api(`/api/book/${encodeURIComponent(cur)}`); }
   catch { $("#book").innerHTML = `<div class="glass empty">This index hasn't run yet.<br><span class="muted">Press <b>Update now</b> to build it from today's FinCatch data.</span></div>`; return; }
-  const spec = books.find(b => b.id === cur), s = d.summary || {};
+  const spec = books.find(b => b.id === cur), s = d.summary || {}, day1 = d.nav.length < 2;
+  const start = spec.start_nav || (d.nav[0] && d.nav[0].nav) || null;
+  const vs = (k, v) => v == null ? "" : ` · ${k} <b>${pct(v)}</b>`;
   $("#book").innerHTML = `
     <section class="glass card">
-      <div class="row-between" style="align-items:flex-start"><div class="hero"><span class="muted">${esc(spec.name || spec.id)} · ${esc(UNIVERSES[spec.universe] || spec.universe)}</span>
-        <div class="big">${money(s.nav)}</div></div>
-        <span class="pill ${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</span></div>
-      <div class="stats">
-        <div class="stat"><span>Since</span><b>${esc(s.since || "–")}</b></div>
-        <div class="stat"><span>SPY</span><b>${pct(s.SPY)}</b></div>
-        <div class="stat"><span>QQQ</span><b>${pct(s.QQQ)}</b></div>
-        <div class="stat"><span>Holdings</span><b>${d.positions.length}</b></div>
-        <div class="stat"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div>
-        <div class="stat"><span>As of</span><b>${esc(d.as_of)}</b></div>
+      <div class="hero">
+        <div><h2>${esc(spec.name || spec.id)}</h2><div class="sub">${esc(UNIVERSES[spec.universe] || spec.universe)}</div>
+          <div class="big">${money(s.nav)}</div>
+          <div class="delta">${day1 ? `Started ${fmtDate(s.since)} with ${money(start)}` :
+            `<b class="${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</b> since ${fmtDate(s.since)}${vs("SPY", s.SPY)}${vs("QQQ", s.QQQ)}`}</div></div>
+        <div class="stats">
+          <div class="stat"><span>Holdings</span><b>${d.positions.length}</b></div>
+          <div class="stat"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div>
+          <div class="stat"><span>Updated</span><b>${fmtDate(d.as_of)}</b></div>
+        </div>
       </div>
-      <div class="chart" id="chart"></div>
+      ${day1 ? `<div class="note">Performance tracking begins after the next market close. The ${money(start - s.nav)} difference from the starting capital is the one-off cost of building the portfolio (0.1% of turnover).</div>`
+             : `<div class="chart" id="chart"></div>`}
     </section>
     <div class="grid2">
-      <section class="glass card"><h3>Holdings</h3><div id="sectors"></div><div id="rows"></div></section>
-      <section class="glass card"><h3>Adjustments</h3><ul class="tl" id="journal"></ul></section>
+      <section class="glass card"><h3>Holdings<span class="count">${d.positions.length}</span></h3><div id="sectors"></div><div id="rows"></div></section>
+      <section class="glass card"><h3>Activity</h3><ul class="tl" id="journal"></ul></section>
     </div>`;
-  drawChart($("#chart"), d.nav, spec.name || spec.id);
+  if (!day1)   drawChart($("#chart"), d.nav, spec.name || spec.id);
   holdings(d);
-  const item = j => `<li><time>${esc(j.date.slice(5))}</time>
-      <div><div class="clamp"><span class="tag ${esc(j.kind)}">${esc(j.kind === "chain_watch" ? "watch" : j.kind)}</span>${esc(j.text)}</div>
+  const item = j => `<li><time>${esc(fmtDate(j.date))}</time>
+      <div><div class="tl-title"><span class="tag ${esc(j.kind)}">${esc({ chain_watch: "watch", exit: "trade" }[j.kind] || j.kind)}</span>${esc(j.title)}</div>
+      ${j.detail ? `<div class="clamp muted">${esc(j.detail)}</div>` : ""}
       ${j.trades.length ? `<details class="log"><summary>${j.trades.length} trades</summary>${j.trades.map(t => `<div class="muted" style="margin-top:4px"><b>${esc(t.ticker)}</b> ${esc(t.action || "")} · ${esc(t.reason || "")}</div>`).join("")}</details>` : ""}</div></li>`;
   const showJournal = all => {
     const list = all ? d.journal : d.journal.slice(0, 12);
@@ -278,19 +342,19 @@ function drawChart(el, rows, name) {
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of ${esc(name)} against SPY and QQQ">
     <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
     <path d="${path("nav")}L${X(rows.length - 1)},${H - B}L${X(0)},${H - B}Z" fill="url(#fill)"/>`;
-  rows.forEach((r, i) => { if (i % every === 0) svg += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" style="font:11px var(--mono);fill:var(--muted)">${esc(r.date.slice(5))}</text>`; });
+  rows.forEach((r, i) => { if (i % every === 0) svg += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" style="font:11px var(--num);fill:var(--muted)">${esc(fmtDate(r.date))}</text>`; });
   series.slice().reverse().forEach(s => svg += `<path d="${path(s.k)}" fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`);
   svg += `<line id="xh" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>
     <circle id="dot" r="5" fill="var(--accent)" stroke="#fff" stroke-width="2" visibility="hidden"/>
     <rect x="0" y="0" width="${W}" height="${H}" fill="transparent" id="hit"/></svg>`;
-  el.innerHTML = svg + `<div class="tip" id="tip"></div><div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}<span class="muted">same starting value</span></div>`;
+  el.innerHTML = svg + `<div class="tip" id="tip"></div><div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}<span class="muted">Benchmarks rebased to the index's starting value</span></div>`;
   const sv = $("svg", el), tip = $("#tip", el);
   $("#hit", el).addEventListener("pointermove", e => {
     const p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse());
     const i = Math.max(0, Math.min(rows.length - 1, Math.round((q.x - L) / ((W - L - R) / (rows.length - 1))))), r = rows[i];
     ["x1", "x2"].forEach(a => $("#xh", el).setAttribute(a, X(i))); $("#xh", el).setAttribute("visibility", "visible");
     const dot = $("#dot", el); dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(r.nav)); dot.setAttribute("visibility", "visible");
-    tip.innerHTML = `<div class="muted">${esc(r.date)}</div>${series.map(s => `<div>${esc(s.k === "nav" ? "Index" : s.label)} ${money(r[s.k])}</div>`).join("")}`;
+    tip.innerHTML = `<div class="muted">${esc(fmtDate(r.date))}</div>${series.map(s => `<div>${esc(s.k === "nav" ? "Index" : s.label)} ${money(r[s.k])}</div>`).join("")}`;
     const box = el.getBoundingClientRect(), x = e.clientX - box.left;
     tip.style.display = "block"; tip.style.top = "0px"; tip.style.left = `${x > box.width - 180 ? x - tip.offsetWidth - 14 : x + 14}px`;
   });
@@ -302,7 +366,7 @@ function holdings(d) {
   const keys = Object.keys(sec).sort((a, b) => sec[b] - sec[a]);
   const col = k => { const i = keys.indexOf(k); return i < 3 ? `var(--s${i + 1})` : `var(--g${Math.min(3, i - 2)})`; };
   $("#sectors").innerHTML = `<div class="sectors">${keys.map(k => `<span title="${esc(k)} ${pct(sec[k], 0, false)}" style="flex:${sec[k]};background:${col(k)}"></span>`).join("")}</div>
-    <div class="legend" style="margin:0 0 12px">${keys.map(k => `<span><i class="sw" style="background:${col(k)}"></i>${esc(k)} ${pct(sec[k], 0, false)}</span>`).join("")}</div>`;
+    <div class="mix">${keys.map(k => `<span><i style="background:${col(k)}"></i>${esc(k)}<b>${pct(sec[k], 0, false)}</b></span>`).join("")}</div>`;
   const max = Math.max(...d.positions.map(p => p.weight), .01);
   $("#rows").innerHTML = d.positions.map(p => `<div class="hold"><button aria-expanded="false">
       <span class="t">${esc(p.ticker)}</span><span class="n">${esc(p.name || "")}</span>
@@ -369,7 +433,7 @@ function renderBuild() {
         <div class="row-between" style="margin-bottom:14px"><input type="text" class="title" data-k="name" value="${esc(b.name || "")}" maxlength="60" aria-label="Index name">
           <button class="btn" data-del="${i}">Remove</button></div>
         <div class="fields">
-          <label>Universe<select data-k="universe">${Object.entries(UNIVERSES).map(([k, v]) => `<option value="${k}" ${b.universe === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
+          <label>Universe<select data-k="universe">${Object.entries(SHORT).map(([k, v]) => `<option value="${k}" ${b.universe === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
           <label>Starting capital (USD)<input type="number" data-k="start_nav" min="1000" step="1000" value="${b.start_nav ?? 1000000}" ${S.summaries[b.id] ? "readonly title='Fixed once the index has run'" : ""}></label>
           ${SLIDERS.map(s => { const v = (b[s.k] ?? DEFAULTS[s.k]) * (s.scale || 1);
             return `<label><span class="lab">${s.label}<b data-out>${s.fmt(+v.toFixed(1))}</b></span>
@@ -388,8 +452,13 @@ function renderBuild() {
       r.style.setProperty("--p", `${(r.value - s.min) / (s.max - s.min) * 100}%`);
       r.closest("label").querySelector("[data-out]").textContent = s.fmt(+(+r.value).toFixed(1));
     });
+    document.querySelectorAll("select[data-k=universe]").forEach(sel => sel.onchange = () => {
+      const card = sel.closest("section"), nm = card.querySelector("[data-k=name]");
+      const isDefault = !nm.value.trim() || Object.values(NAMES).some(n => ROMAN.some(r => nm.value === n + r));
+      if (isDefault) { collect(); const others = books.filter((_, i) => i !== +card.dataset.i); nm.value = nameFor(sel.value, others); }
+    });
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { collect(); books.splice(+b.dataset.del, 1); draw(); });
-    $("#add").onclick = () => { collect(); books.push({ id: `index${Date.now() % 100000}`, name: `Index ${books.length + 1}`, universe: "bigcap", ...DEFAULTS, start_nav: 1000000, risk_controlled: true, enabled: true, instructions: "" }); draw(); };
+    $("#add").onclick = () => { collect(); books.push({ id: `index${Date.now() % 100000}`, name: nameFor("bigcap", books), universe: "bigcap", ...DEFAULTS, start_nav: 1000000, risk_controlled: true, enabled: true, instructions: "" }); draw(); };
     $("#save").onclick = async () => {
       collect();
       try { S = await api("/api/books", { books }); statusBar(); $("#msg").className = "msg ok"; $("#msg").textContent = "Saved · applies from the next update"; }

@@ -35,7 +35,7 @@ DEFAULT_MODELS = {"gemini": ("GEMINI_MODEL", "gemini-3.1-flash-lite"), "anthropi
                   "openai": ("OPENAI_MODEL", "gpt-5-mini")}
 SEED_DATA = ["sectors.json", "shares.json", "shares_history.json", "company_info.json", "bigcap_seed.json",
              "signals", "relationships"]
-DEFAULT_BOOKS = {"books": [{"id": "bigcap", "name": "My Big-Cap Index", "universe": "bigcap", "target_n": 15,
+DEFAULT_BOOKS = {"books": [{"id": "bigcap", "name": "Large-Cap Catalyst", "universe": "bigcap", "target_n": 15,
                             "max_weight": 0.10, "max_sector_weight": 0.35, "risk_controlled": True,
                             "hold_buffer": 10, "start_nav": 1_000_000, "instructions": "", "enabled": True}]}
 
