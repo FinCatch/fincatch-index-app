@@ -22,6 +22,20 @@ from .cli import KEYS, _child_env, read_env, write_env
 
 STATIC = Path(__file__).resolve().parent / "static"
 LOGO = SEED / "web" / "logo.png"
+# read once at start: `brew upgrade` deletes the old version's files under a running app
+PAGE = (STATIC / "index.html").read_bytes()
+LOGO_BYTES = LOGO.read_bytes() if LOGO.exists() else None
+
+
+def _version() -> str:
+    try:
+        from importlib.metadata import version
+        return version("fincatch-index")
+    except Exception:  # noqa: BLE001
+        return "dev"
+
+
+VERSION = _version()
 JOB_LOG = HOME / "logs" / "app-job.log"
 ACTIONS = {"daily": ["daily", "--catch-up"], "usage": ["usage"]}
 
@@ -63,7 +77,7 @@ def _books_spec() -> dict:
 
 def state() -> dict:
     env = read_env()
-    return {"home": str(HOME),
+    return {"home": str(HOME), "version": VERSION,
             "keys": {k: bool(env.get(k)) for k, (_, secret) in KEYS.items() if secret},
             "settings": {k: env.get(k, "") for k, (_, secret) in KEYS.items() if not secret},
             "books": _books_spec()["books"],
@@ -242,9 +256,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(403, b"forbidden", "text/plain")
         p = self.path.split("?")[0]
         if p in ("/", "/index.html"):
-            return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
-        if p == "/logo.png" and LOGO.exists():
-            return self._send(200, LOGO.read_bytes(), "image/png")
+            return self._send(200, PAGE, "text/html; charset=utf-8")
+        if p == "/logo.png" and LOGO_BYTES:
+            return self._send(200, LOGO_BYTES, "image/png")
         if p == "/api/state":
             return self._json(state())
         if p == "/api/job":
@@ -281,12 +295,13 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, b"not found", "text/plain")
 
 
-def _running_home(port: int) -> str | None:
-    """The app folder of an fci server already on this port, or None if the port holds something else."""
+def _running(port: int) -> tuple[str, str] | None:
+    """(app folder, version) of an fci server already on this port, or None if the port holds something else."""
     import urllib.request
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/state", timeout=2) as r:
-            return json.loads(r.read()).get("home")
+            st = json.loads(r.read())
+            return st.get("home"), st.get("version")
     except Exception:  # noqa: BLE001 — anything else on the port
         return None
 
@@ -301,7 +316,7 @@ def bind(port: int = 8765) -> tuple[ThreadingHTTPServer | None, str]:
         except OSError as e:
             if e.errno != errno.EADDRINUSE:
                 raise
-            if _running_home(p) == str(HOME):
+            if _running(p) == (str(HOME), VERSION):    # same folder and version: show that one
                 return None, f"http://127.0.0.1:{p}/"
     raise SystemExit(f"ports {port}-{port + 19} are all in use; pass --port")
 
