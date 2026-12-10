@@ -181,7 +181,8 @@ def _journal(bid: str) -> list[dict]:
         trades = [{"ticker": t.get("ticker"), "action": t.get("action"), "reason": t.get("reason")}
                   for t in j.get("trades") or [] if isinstance(t, dict)]
         out.append({"date": j["date"], "kind": k, "title": title, "detail": detail, "text": f"{title}. {detail}",
-                    "trades": trades[:30]})
+                    "trades": trades[:30], "ticker": j.get("ticker"), "stance": j.get("stance"),
+                    "conviction": j.get("conviction")})
     return out[::-1][:500]
 
 

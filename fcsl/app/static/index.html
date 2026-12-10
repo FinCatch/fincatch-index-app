@@ -292,6 +292,31 @@
   .res .ico { width: 20px; height: 20px; } .res .ico.ok::after { width: 4px; height: 8px; border-width: 0 2px 2px 0; } .res .ico.bad::after { font-size: 14px; }
   .res .ri { width: 16px; height: 16px; display: inline-grid; } .res .ri svg, .res .ri img { width: 16px; height: 16px; }
   .res .rt { color: var(--muted); } .res.bad .rt { color: var(--neg); }
+
+  /* activity grouped by day */
+  .day { display: block !important; padding: 0 !important; }
+  .day-h { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 50px minmax(0, 1fr) 16px; gap: 10px;
+    align-items: start; padding: 10px 0; }
+  .day-h:focus-visible { outline: 2px solid var(--accent); border-radius: 8px; }
+  .day-h time { padding-top: 2px; } .dh .muted { margin-top: 2px; }
+  .chev { width: 8px; height: 8px; margin-top: 6px; border: solid var(--muted); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); transition: transform .35s var(--ease); }
+  .day.open .chev { transform: rotate(225deg); margin-top: 9px; }
+  .day-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+  .day-b > div { overflow: hidden; padding-left: 0; }
+  .day.open .day-b { grid-template-rows: 1fr; } .day.open .day-b > div { padding-bottom: 12px; }
+  .ev { padding: 6px 0 6px 12px; border-left: 2px solid var(--hair); margin-bottom: 4px; font-size: 12.5px; }
+  .ev b { display: block; font-weight: 600; font-size: 12.5px; } .ev > span { color: var(--muted); }
+  .rchips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .rchip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--glass-strong); border: 1px solid var(--edge); transition: background .2s, border-color .2s, transform .2s var(--ease); }
+  .rchip:hover { transform: translateY(-1px); } .rchip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--glass-strong)); }
+  .rchip small { font-weight: 500; color: var(--muted); font-size: 11px; }
+  .rchip i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); } .rchip i.pos { background: var(--pos); } .rchip i.neg { background: var(--neg); }
+  .thesis { margin: 8px 0 0; font-size: 12.5px; color: var(--text-2); animation: rise .3s var(--ease) both; cursor: pointer;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .thesis.full { -webkit-line-clamp: unset; }
+  .legend-s { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; } .legend-s i { display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--muted); margin: 0 3px 1px 6px; } .legend-s i:first-child { margin-left: 0; } .legend-s i.pos { background: var(--pos); } .legend-s i.neg { background: var(--neg); }
+  .more-row { display: block !important; border: 0 !important; }
   @media (max-width: 880px) {
     .shell, .cfg, .cols, .settings, .fields, .cards, .srow { grid-template-columns: 1fr; } .srow { gap: 8px; } .side { position: static; } .rail { display: none; }
     .cols > .rule, .settings > .rule { display: none; } .topbar { grid-template-columns: 1fr auto; } .status { display: none; }
@@ -496,27 +521,61 @@ function overviewHtml(b, d) {
 function wireOverview(b, d) {
   if (d.nav.length >= 2) drawChart($("#chart"), d.nav, b.name);
   holdings(d);
-  const item = j => `<li><time>${esc(fmtDate(j.date))}</time><div><div class="tl-title"><span class="tag ${j.kind === "exit" ? "trade" : esc(j.kind)}">${esc({ chain_watch: "Watch", exit: "Trade", review: "Review", rebalance: "Rebalance" }[j.kind] || j.kind)}</span>${esc(j.title)}</div>
-      ${j.detail ? `<div class="det">${esc(j.detail)}</div>` : ""}</div></li>`;
-  // Adjustments = what changed the portfolio (rebalances, sells and buys); All adds every daily review
-  const adj = d.journal.filter(j => j.kind === "rebalance" || j.kind === "exit");
-  let filter = adj.length ? "adj" : "all", limit = 12;
+  // one row per day: a headline for the day's most important event, counts, and the details on expand
+  const days = [];
+  d.journal.forEach(j => { let g = days[days.length - 1]; if (!g || g.date !== j.date) days.push(g = { date: j.date, items: [] }); g.items.push(j); });
+  days.forEach(g => {
+    g.reb = g.items.filter(j => j.kind === "rebalance"); g.ex = g.items.filter(j => j.kind === "exit");
+    g.rev = g.items.filter(j => j.kind === "review"); g.watch = g.items.filter(j => j.kind === "chain_watch");
+    g.adj = g.reb.length + g.ex.length > 0;
+  });
+  const STANCE = { overweight: "pos", neutral: "", avoid: "neg" };
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const dayHtml = (g, open) => {
+    const mix = Object.entries(g.rev.reduce((m, x) => (m[x.stance || "reviewed"] = (m[x.stance || "reviewed"] || 0) + 1, m), {}))
+      .sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`).join(" · ");
+    const head = g.ex.length ? g.ex.map(x => x.title).join(" · ") : g.reb.length ? g.reb[0].title : `No trades · ${plural(g.rev.length || g.watch.length, "holding")} reviewed`;
+    const tag = g.ex.length ? `<span class="tag trade">Trade</span>` : g.reb.length ? `<span class="tag rebalance">Rebalance</span>` : `<span class="tag">Review</span>`;
+    const counts = g.adj ? [g.reb.length && g.ex.length ? "rebalance" : "", g.ex.length > 1 ? plural(g.ex.length, "trade") : "",
+        g.rev.length ? plural(g.rev.length, "review") : "", g.watch.length ? plural(g.watch.length, "supply-chain note") : ""].filter(Boolean).join(" · ")
+      : [mix, g.watch.length ? plural(g.watch.length, "supply-chain note") : ""].filter(Boolean).join(" · ");
+    const body = [
+      ...g.reb.map(x => `<div class="ev"><b>${esc(x.title)}</b><span>${esc(x.detail)}</span></div>`),
+      ...g.ex.map(x => `<div class="ev"><b>${esc(x.title)}</b><span>${esc(x.detail)}</span></div>`),
+      g.rev.length ? `<div class="ev"><b>Reviewed after new events</b><span class="legend-s"><i class="pos"></i>overweight <i></i>neutral <i class="neg"></i>avoid · click for the agent's view</span><div class="rchips">${g.rev.map((x, i) =>
+          `<button class="rchip" data-i="${i}" title="${esc(x.stance || "")}${x.conviction ? `, conviction ${x.conviction}/5` : ""}"><i class="${STANCE[x.stance] ?? ""}"></i>${esc(x.ticker)}${x.conviction ? `<small>${x.conviction}/5</small>` : ""}</button>`).join("")}</div>
+          <p class="thesis" hidden></p></div>` : "",
+      g.watch.length ? `<div class="ev"><b>Supply-chain notes</b><span>${esc(g.watch.map(x => x.ticker).join(", "))}: news at customers or suppliers, no change needed</span></div>` : "",
+    ].join("");
+    return `<li class="day ${open ? "open" : ""}" data-date="${esc(g.date)}"><button class="day-h" aria-expanded="${open}">
+        <time>${esc(fmtDate(g.date))}</time><div class="dh"><div class="tl-title">${tag}${esc(head)}</div>${counts ? `<div class="muted">${esc(counts)}</div>` : ""}</div>
+        <span class="chev"></span></button><div class="day-b"><div>${body}</div></div></li>`;
+  };
+  let filter = days.some(g => g.adj) ? "adj" : "all", limit = 8;
   const html = () => {
-    const rows = filter === "adj" ? adj : d.journal;
-    let last = null;
-    return (rows.slice(0, limit).map(j => { const day = j.date !== last ? (last = j.date, true) : false;
-        return item(j).replace("<time>", `<time${day ? "" : ' style="visibility:hidden"'}>`); }).join("") ||
+    const list = filter === "adj" ? days.filter(g => g.adj) : days;
+    return (list.slice(0, limit).map((g, i) => dayHtml(g, i === 0)).join("") ||
         `<li class="muted" style="display:block">${filter === "adj" ? "No trades yet. Daily reviews are under All." : "No activity yet."}</li>`) +
-      (rows.length > limit ? `<li style="border:0"><span></span><button class="btn text" id="more">Show ${Math.min(rows.length - limit, 30)} more</button></li>` : "");
+      (list.length > limit ? `<li class="more-row"><button class="btn text" id="more">Show ${Math.min(list.length - limit, 8)} more days</button></li>` : "");
   };
   const wire = () => {
-    $$("#journal .det").forEach(c => c.onclick = () => c.classList.toggle("open"));
-    $("#more") && ($("#more").onclick = () => { limit += 30; $("#journal").innerHTML = html(); wire(); });
+    $$("#journal .day").forEach(li => {
+      const g = days.find(x => x.date === li.dataset.date);
+      $(".day-h", li).onclick = () => { const o = !li.classList.contains("open"); li.classList.toggle("open", o); $(".day-h", li).setAttribute("aria-expanded", o); };
+      $$(".rchip", li).forEach(c => c.onclick = () => {
+        const t = $(".thesis", li), x = g.rev[+c.dataset.i], same = c.classList.contains("on");
+        $$(".rchip", li).forEach(y => y.classList.remove("on"));
+        if (same) { t.hidden = true; return; }
+        c.classList.add("on"); t.hidden = false; t.classList.remove("full"); t.onclick = () => t.classList.toggle("full");
+        t.textContent = `${x.ticker} · ${x.stance || ""}${x.conviction ? `, conviction ${x.conviction}/5` : ""}. ${x.detail || "No thesis recorded."}`; t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+      });
+    });
+    $("#more") && ($("#more").onclick = () => { limit += 8; $("#journal").innerHTML = html(); wire(); });
   };
   $$("#actseg button").forEach(x => x.setAttribute("aria-selected", x.dataset.a === filter));
   $("#journal").innerHTML = html(); wire(); requestAnimationFrame(() => seg($("#actseg")));
   $$("#actseg button").forEach(x => x.onclick = () => {
-    if (x.dataset.a === filter) return; filter = x.dataset.a; limit = 12;
+    if (x.dataset.a === filter) return; filter = x.dataset.a; limit = 8;
     $$("#actseg button").forEach(y => y.setAttribute("aria-selected", y === x)); seg($("#actseg"));
     swap($("#journal"), html(), wire);
   });
