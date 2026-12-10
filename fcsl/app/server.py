@@ -218,9 +218,6 @@ def book(bid: str) -> dict | None:
         for r in nav:
             series.append({"date": r["date"], "nav": r["nav"],
                            **{b: r[b] / base[b] * base["nav"] for b in ("SPY", "QQQ") if r.get(b) and base.get(b)}})
-    tone = _tone([p["ticker"] for p in pos], st.get("last_run"))
-    for p in pos:
-        p.update(tone.get(p["ticker"]) or {})
     out = {"id": bid, "as_of": st.get("last_run"), "cash": st["cash"] / total if total else 1,
            "signal_month": st.get("signal_month"), "positions": pos, "nav": series, "journal": _journal(bid),
            "summary": _summary(bid)}
@@ -230,32 +227,6 @@ def book(bid: str) -> dict | None:
         out["network"] = None
     return out
 
-
-def _tone(tickers: list[str], day: str | None) -> dict[str, dict]:
-    """News tone per holding from the newest evidence pack on or before `day`: the average sentiment of
-    confirmed, company-specific FinCatch events (all events if there are none), -1 to 1."""
-    root = DATA / "evidence"
-    if not root.is_dir():
-        return {}
-    dirs = sorted((d for d in root.iterdir() if d.is_dir() and (not day or d.name <= str(day)[:10])), reverse=True)
-    out: dict[str, dict] = {}
-    for t in tickers:
-        for d in dirs:
-            f = d / f"{t}.json"
-            if not f.exists():
-                continue
-            try:
-                es = json.loads(f.read_text()).get("event_stats") or {}
-            except (OSError, ValueError):
-                continue
-            v = es.get("avg_sentiment_confirmed_company_specific")
-            if v is None:
-                v = es.get("avg_sentiment_all")
-            if v is not None:
-                out[t] = {"tone": round(float(v), 3), "tone_n": es.get("n_events"), "tone_date": d.name,
-                          "neg_confirmed": es.get("n_negative_confirmed")}
-            break
-    return out
 
 
 def _cached_closes(tickers: list[str], day: str | None) -> dict[str, float]:

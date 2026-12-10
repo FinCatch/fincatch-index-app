@@ -185,24 +185,6 @@
   .gloss div b { display: flex; align-items: center; gap: 7px; color: var(--text-1); font-weight: 600; margin-bottom: 2px; }
   .gloss .disc, .gloss .ring { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; } .gloss .ring { border: 1.4px dashed var(--text-2); box-sizing: border-box; } .gloss .wide { grid-column: 1 / -1; }
   @media (max-width: 860px) { .gloss { grid-template-columns: 1fr; } }
-  .why-chart { --cols: minmax(0, 1.3fr) 104px 70px minmax(0, 2fr) 52px; margin-top: 6px; font-size: 13px; }
-  .whead, .wrow { display: grid; grid-template-columns: var(--cols); gap: 14px; align-items: center; }
-  .whead { padding: 0 8px 6px; font-size: 11.5px; color: var(--muted); border-bottom: 1px solid var(--hair); }
-  .wbody { position: relative; }
-  .wrow { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: var(--cols); gap: 14px; align-items: center;
-    padding: 6px 8px; border-radius: 10px; cursor: pointer; transition: background .2s; animation: rise .35s var(--ease) both; }
-  .wrow:hover { background: var(--glass-hover); } .wrow:focus-visible { outline: 2px solid var(--accent); }
-  .wt { display: flex; gap: 8px; align-items: baseline; min-width: 0; } .wt b { font-weight: 600; } .wt small { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .wv { display: flex; gap: 7px; align-items: center; color: var(--text-2); } .wv i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  .pips { display: flex; gap: 4px; } .pips i { width: 8px; height: 8px; border-radius: 50%; background: var(--track); box-shadow: inset 0 0 0 1px var(--hair); }
-  .pips i.on { background: var(--text-2); box-shadow: none; }
-  .wtone { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 8px; align-items: center; }
-  .wtrack { position: relative; height: 18px; } .wbar { position: absolute; top: 5px; height: 8px; border-radius: 4px; opacity: .85; transition: left .7s var(--ease), width .7s var(--ease); }
-  .wtone em { font-style: normal; font-size: 12px; color: var(--text-2); text-align: right; }
-  .ww { text-align: right; font-weight: 500; }
-  .wmed, .wzero { position: absolute; top: -6px; bottom: -6px; left: var(--x); pointer-events: none; }
-  .wmed { border-left: 1.5px dotted var(--muted); } .wzero { border-left: 1px solid var(--line-strong, var(--hair)); }
-  @media (max-width: 860px) { .why-chart { --cols: 54px 52px minmax(0, 1fr) 44px; } .wt small, .wv, .whead span:nth-child(2), .whead small { display: none; } .whead, .wrow { gap: 10px; } }
   .tl { list-style: none; margin: 0; padding: 0; }
   .act-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .act-h h4 { margin: 0; }
   .mini-seg button { padding: 3px 11px; font-size: 12px; }
@@ -550,9 +532,7 @@ function overviewHtml(b, d) {
           <div class="stat"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div><div class="stat"><span>Updated</span><b>${fmtDate(d.as_of)}</b></div></div></div>
       ${day1 ? `<div class="note" style="margin-top:18px">Performance tracking begins after the next market close.</div>` : `<div class="chart" id="chart"></div>`}
     </div>
-    ${d.positions.length ? `<div class="section"><div class="act-h"><h4>How the holdings fit together</h4>
-      <div class="seg mini-seg" id="gseg"><button data-g="net" aria-selected="true">Supply chain</button><button data-g="quad" aria-selected="false">Conviction</button></div></div>
-      <div id="gbody"></div></div>` : ""}
+    ${d.positions.length ? `<div class="section"><h4>How the holdings connect</h4><div id="gbody"></div></div>` : ""}
     <div class="section"><div class="cols">
       <div><h4>Holdings<span class="count">${d.positions.length}</span></h4><div id="sectors"></div><div id="rows"></div></div>
       <div class="rule"></div>
@@ -562,13 +542,7 @@ function overviewHtml(b, d) {
 function wireOverview(b, d) {
   if (d.nav.length >= 2) drawChart($("#chart"), d.nav, b.name);
   holdings(d);
-  if ($("#gseg")) {
-    const show = (g, first) => { const draw = () => g === "net" ? drawNetwork($("#gbody"), d) : drawQuad($("#gbody"), d);
-      first ? draw() : swap($("#gbody"), "", draw); };
-    let g = "net"; show(g, true); requestAnimationFrame(() => seg($("#gseg")));
-    $$("#gseg button").forEach(x => x.onclick = () => { if (x.dataset.g === g) return; g = x.dataset.g;
-      $$("#gseg button").forEach(y => y.setAttribute("aria-selected", y === x)); seg($("#gseg")); show(g); });
-  }
+  if ($("#gbody")) drawNetwork($("#gbody"), d);
   // one row per day: a headline for the day's most important event, counts, and the details on expand
   const days = [];
   d.journal.forEach(j => { let g = days[days.length - 1]; if (!g || g.date !== j.date) days.push(g = { date: j.date, items: [] }); g.items.push(j); });
@@ -663,10 +637,8 @@ const GLOSS = {
   neutral: "No clear edge either way. It stays in the index only while it still ranks among the top candidates.",
   avoid: "The agent found a company-specific problem, such as a guidance cut, dilution or a legal issue. The index won't buy it and sells it if held.",
   conviction: "How strongly the evidence backs the agent's view, from 1 (thin or conflicting) to 5 (several confirmed, forward-looking facts such as raised guidance).",
-  tone: "The average sentiment of confirmed news about the company itself over the last 30 days, from −1 (very negative) to +1 (very positive).",
   weight: "The share of the index's money in this stock.",
 };
-const STANCE_WORD = { overweight: "Overweight · wants to own it", neutral: "Neutral · no clear edge", avoid: "Avoid · sees a problem" };
 function explainer(items) {                       // "How to read this": a toggle that opens a short glossary
   return `<div class="explain"><div><div class="gloss">${items.map(([k, t, wide]) => `<div${wide ? ' class="wide"' : ""}><b>${k}</b>${t}</div>`).join("")}</div></div></div>`;
 }
@@ -761,56 +733,6 @@ function drawNetwork(host, d) {
         ${mine.map(e => `<div class="r"><span>${esc(role(e))}</span><span>${e.count}×</span></div>`).join("")}`); });
     x.addEventListener("pointerleave", () => { focus(null); $(".tip", g).style.display = "none"; });
     if (n.held) x.addEventListener("click", () => openHolding(n.id)); });
-  wireExplain(host);
-}
-function drawQuad(host, d) {                     // one labelled row per holding: agent view, conviction, news tone, weight
-  const noAgent = d.positions.every(p => /^No LLM/.test(p.thesis || "") || p.conviction == null);
-  if (noAgent) { host.innerHTML = `<div class="note">The agent's view and conviction come from the agent analyst. Add an LLM key in Settings and this fills in at the next rebalance.</div>`; return; }
-  const ps = d.positions.slice().sort((a, b) => (b.conviction ?? 0) - (a.conviction ?? 0) || (b.tone ?? -9) - (a.tone ?? -9));
-  const tn = ps.filter(p => p.tone != null), tones = tn.map(p => p.tone).sort((a, b) => a - b);
-  const med = tones.length ? tones[Math.floor((tones.length - 1) / 2)] : null;
-  const lo = Math.min(0, ...tones) , hi = Math.max(.1, ...tones), pad = (hi - lo) * .04, a0 = lo - pad, a1 = hi + pad;
-  const at = v => (v - a0) / (a1 - a0) * 100, zero = at(0);
-  const fmt = v => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}`;
-  const COL = { overweight: "var(--pos)", neutral: "var(--g1)", avoid: "var(--neg)" };
-  // the story: what actually separates the holdings
-  const views = Object.entries(ps.reduce((m, p) => (m[`${p.stance}|${p.conviction}`] = (m[`${p.stance}|${p.conviction}`] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]);
-  const [topView, topN] = views[0], [st0, cv0] = topView.split("|");
-  const best = tn.slice().sort((a, b) => b.tone - a.tone)[0], worst = tn.slice().sort((a, b) => a.tone - b.tone)[0];
-  const negs = tn.filter(p => p.tone < 0 && p.stance === "overweight"), odd = ps.filter(p => `${p.stance}|${p.conviction}` !== topView);
-  let story = topN === ps.length
-    ? `The agent rates all ${ps.length} holdings <b>${esc(st0)}</b> at conviction ${cv0} of 5, so recent news is what tells them apart.`
-    : `The agent rates ${topN} of ${ps.length} holdings <b>${esc(st0)}</b> at conviction ${cv0} of 5${odd.length <= 3 ? `; ${odd.map(p => `<b>${esc(p.ticker)}</b> is ${esc(p.stance)} at ${p.conviction}`).join(", ")}` : ""}.`;
-  if (best && worst && best !== worst) story += ` News tone runs from <b>${esc(worst.ticker)}</b> (${fmt(worst.tone)}) to <b>${esc(best.ticker)}</b> (${fmt(best.tone)}).`;
-  if (negs.length) story += ` ${negs.map(p => `<b>${esc(p.ticker)}</b>`).join(", ")} ${negs.length > 1 ? "have" : "has"} negative recent news but ${negs.length > 1 ? "are" : "is"} held on other evidence, such as earnings calls or KPIs.`;
-  const pips = c => `<span class="pips" aria-label="conviction ${c} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c ? "on" : ""}"></i>`).join("")}</span>`;
-  const rows = ps.map((p, i) => {
-    const t = p.tone, l = t == null ? 0 : Math.min(zero, at(t)), w = t == null ? 0 : Math.abs(at(t) - zero);
-    return `<button class="wrow" data-t="${esc(p.ticker)}" style="animation-delay:${i * 22}ms">
-      <span class="wt"><b>${esc(p.ticker)}</b><small>${esc(p.name || "")}</small></span>
-      <span class="wv"><i style="background:${COL[p.stance] || "var(--g1)"}"></i>${esc(p.stance || "–")}</span>
-      ${pips(p.conviction || 0)}
-      <span class="wtone"><span class="wtrack">${a0 < 0 ? `<span class="wzero" style="--x:${zero}%"></span>` : ""}${med != null ? `<span class="wmed" style="--x:${at(med)}%"></span>` : ""}${t == null ? "" : `<span class="wbar" data-l="${l}" data-w="${w}" style="left:${zero}%;width:0;background:${t < 0 ? "var(--neg)" : "var(--s1)"}"></span>`}</span>
-        <em>${t == null ? "–" : fmt(t)}</em></span>
-      <span class="ww">${pct(p.weight, 1, false)}</span></button>`; }).join("");
-  host.innerHTML = `<p class="gstory">${story}</p>
-    <div class="why-chart"><div class="whead"><span>Holding</span><span>Agent view</span><span>Conviction</span>
-      <span>News tone <small>(−1 to +1)</small></span><span class="ww">Weight</span></div>
-      <div class="wbody">${rows}</div></div>
-    <div class="gfoot"><div class="legend"><span><i class="disc" style="background:var(--pos)"></i>overweight</span><span><i class="disc" style="background:var(--g1)"></i>neutral</span>
-      <span><i class="disc" style="background:var(--neg)"></i>avoid</span>${med != null ? `<span class="muted">dotted line = the holdings' median tone (${fmt(med)}) · click a row for the agent's reasoning</span>` : ""}</div>${HOWBTN}</div>
-    ${explainer([
-      ["What this shows", "Why each stock is in the index. The agent analyst, an AI model, reads each company's FinCatch evidence (news events, earnings calls, reported KPIs) and gives a view and a conviction. Each row sets that against how good the company's recent news has been.", true],
-      ["<i class=\"disc\" style=\"background:var(--pos)\"></i>Overweight", GLOSS.overweight],
-      ["<i class=\"disc\" style=\"background:var(--g1)\"></i>Neutral", GLOSS.neutral],
-      ["<i class=\"disc\" style=\"background:var(--neg)\"></i>Avoid", GLOSS.avoid],
-      ["Conviction", GLOSS.conviction],
-      ["News tone", GLOSS.tone + " Most company news is positive, so compare holdings with each other; the dotted line is their median."],
-      ["Weight", GLOSS.weight],
-      ["Reading the rows", "Rows are sorted by conviction, then news tone. A high-conviction holding with weak or negative news is held on other evidence, such as earnings calls or KPIs: worth a look in its reasoning. Lower-conviction holdings stay only while they still rank among the top candidates.", true],
-    ])}`;
-  requestAnimationFrame(() => requestAnimationFrame(() => $$(".wbar", host).forEach(b => { b.style.left = b.dataset.l + "%"; b.style.width = b.dataset.w + "%"; })));
-  $$(".wrow", host).forEach(r => r.onclick = () => openHolding(r.dataset.t));
   wireExplain(host);
 }
 function holdings(d) {
