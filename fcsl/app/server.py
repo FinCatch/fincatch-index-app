@@ -182,7 +182,7 @@ def _journal(bid: str) -> list[dict]:
                   for t in j.get("trades") or [] if isinstance(t, dict)]
         out.append({"date": j["date"], "kind": k, "title": title, "detail": detail, "text": f"{title}. {detail}",
                     "trades": trades[:30]})
-    return out[::-1][:80]
+    return out[::-1][:500]
 
 
 def book(bid: str) -> dict | None:

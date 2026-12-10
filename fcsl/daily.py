@@ -235,6 +235,10 @@ def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = No
                     + list(cfg["benchmarks"]), day).loc[:day].iloc[-1]
         nav = _nav(state, p)
         state["marks"] = {t: round(float(p[t]), 4) for t in state["positions"] if pd.notna(p.get(t))}   # for the app
+        try:                                    # company names for the app's holdings list (cached monthly)
+            market.company_info(list(state["positions"]))
+        except Exception as e:  # noqa: BLE001 — names are cosmetic; never fail a run over them
+            lines.append(f"company names not refreshed ({e})")
         _append_nav(book, {"date": str(day.date()), "nav": round(nav, 2),
                            **{f"{k}_nav": round(_nav(sh, p), 2) for k, sh in shadows.items()},
                            "beta": state.get("beta"), **{x: round(float(p[x]), 2) for x in cfg["benchmarks"]}})

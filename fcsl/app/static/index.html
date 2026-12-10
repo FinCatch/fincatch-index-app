@@ -167,6 +167,8 @@
   .why p { margin: 4px 0 6px; color: var(--text-1); } .why ul { margin: 4px 0 8px; padding-left: 16px; }
   .why b { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
   .tl { list-style: none; margin: 0; padding: 0; }
+  .act-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .act-h h4 { margin: 0; }
+  .mini-seg button { padding: 3px 11px; font-size: 12px; }
   .tl li { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
   .tl li:last-child { border-bottom: 0; }
   .tl time { font-size: 12px; font-weight: 500; color: var(--muted); padding-top: 1px; }
@@ -488,20 +490,36 @@ function overviewHtml(b, d) {
     <div class="section"><div class="cols">
       <div><h4>Holdings<span class="count">${d.positions.length}</span></h4><div id="sectors"></div><div id="rows"></div></div>
       <div class="rule"></div>
-      <div><h4>Activity</h4><ul class="tl" id="journal"></ul></div></div></div>`;
+      <div><div class="act-h"><h4>Activity</h4><div class="seg mini-seg" id="actseg"><button data-a="adj" aria-selected="true">Adjustments</button><button data-a="all" aria-selected="false">All</button></div></div>
+        <ul class="tl fade" id="journal"></ul></div></div></div>`;
 }
 function wireOverview(b, d) {
   if (d.nav.length >= 2) drawChart($("#chart"), d.nav, b.name);
   holdings(d);
   const item = j => `<li><time>${esc(fmtDate(j.date))}</time><div><div class="tl-title"><span class="tag ${j.kind === "exit" ? "trade" : esc(j.kind)}">${esc({ chain_watch: "Watch", exit: "Trade", review: "Review", rebalance: "Rebalance" }[j.kind] || j.kind)}</span>${esc(j.title)}</div>
       ${j.detail ? `<div class="det">${esc(j.detail)}</div>` : ""}</div></li>`;
-  const show = all => {
-    $("#journal").innerHTML = (((all ? d.journal : d.journal.slice(0, 10)).map(item).join("")) || `<li class="muted">No activity yet.</li>`) +
-      (!all && d.journal.length > 10 ? `<li style="border:0"><span></span><button class="btn text" id="more">Show all ${d.journal.length}</button></li>` : "");
-    $$("#journal .det").forEach(c => c.onclick = () => c.classList.toggle("open"));
-    $("#more") && ($("#more").onclick = () => show(true));
+  // Adjustments = what changed the portfolio (rebalances, sells and buys); All adds every daily review
+  const adj = d.journal.filter(j => j.kind === "rebalance" || j.kind === "exit");
+  let filter = adj.length ? "adj" : "all", limit = 12;
+  const html = () => {
+    const rows = filter === "adj" ? adj : d.journal;
+    let last = null;
+    return (rows.slice(0, limit).map(j => { const day = j.date !== last ? (last = j.date, true) : false;
+        return item(j).replace("<time>", `<time${day ? "" : ' style="visibility:hidden"'}>`); }).join("") ||
+        `<li class="muted" style="display:block">${filter === "adj" ? "No trades yet. Daily reviews are under All." : "No activity yet."}</li>`) +
+      (rows.length > limit ? `<li style="border:0"><span></span><button class="btn text" id="more">Show ${Math.min(rows.length - limit, 30)} more</button></li>` : "");
   };
-  show(false);
+  const wire = () => {
+    $$("#journal .det").forEach(c => c.onclick = () => c.classList.toggle("open"));
+    $("#more") && ($("#more").onclick = () => { limit += 30; $("#journal").innerHTML = html(); wire(); });
+  };
+  $$("#actseg button").forEach(x => x.setAttribute("aria-selected", x.dataset.a === filter));
+  $("#journal").innerHTML = html(); wire(); requestAnimationFrame(() => seg($("#actseg")));
+  $$("#actseg button").forEach(x => x.onclick = () => {
+    if (x.dataset.a === filter) return; filter = x.dataset.a; limit = 12;
+    $$("#actseg button").forEach(y => y.setAttribute("aria-selected", y === x)); seg($("#actseg"));
+    swap($("#journal"), html(), wire);
+  });
 }
 function drawChart(el, rows, name) {
   const W = 1000, H = 250, L = 6, R = 6, T = 10, B = 24;
