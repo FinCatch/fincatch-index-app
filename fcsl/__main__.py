@@ -197,9 +197,15 @@ def main():
     sub.add_parser("export")
     st = sub.add_parser("strategy"); st.add_argument("action", choices=["run", "new"]); st.add_argument("target")
     b = sub.add_parser("backtest"); b.add_argument("--refresh", action="store_true")
+    sm = sub.add_parser("simulate", help="backtest one of the app's indices with its AI analyst"); sm.add_argument("book")
     a = p.parse_args()
     cfg = load_config()
-    if a.cmd == "backtest":
+    if a.cmd == "simulate":
+        from .simulate import run as simulate
+        r = simulate(cfg, a.book)
+        print(f"backtest {a.book}: {r['from']} -> {r['to']}, {r['rebalances']} rebalances, "
+              f"total {r['stats']['total_return']:+.1%} vs SPY {r['bench']['SPY']['total_return']:+.1%}")
+    elif a.cmd == "backtest":
         from .backtest import main as bt
         bt(cfg, refresh=a.refresh)
     else:
@@ -208,4 +214,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from .quota import QuotaError
+    try:
+        main()
+    except QuotaError as e:                 # out of quota: stop cleanly; nothing for the interrupted day was saved
+        print(e.line(), flush=True)
+        print(f"stopped: {e}", file=sys.stderr)
+        sys.exit(3)

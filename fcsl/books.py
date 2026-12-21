@@ -9,6 +9,22 @@ from . import PORTFOLIO
 
 UNIVERSES = ("bigcap", "lenses", "screen", "watchlist")
 CADENCES = ("weekly", "monthly", "quarterly")
+# what a backtest depends on (fcsl.simulate); the app marks a backtest out of date when any of these changes
+BACKTEST_INPUTS = ("universe", "tickers", "target_n", "max_weight", "max_sector_weight", "risk_controlled",
+                   "hold_buffer", "instructions", "rebalance", "cost_bps", "start_nav")
+BACKTEST_MONTHS = 6
+SHORTLIST = {"bigcap": 40, "lenses": 45, "screen": 40}      # candidates the analyst reads per month (fcsl.universe)
+
+
+def backtest_inputs(b: dict) -> dict:
+    return {k: (sorted(b[k]) if isinstance(b.get(k), list) else b.get(k)) for k in BACKTEST_INPUTS}
+
+
+def backtest_estimate(b: dict) -> dict:
+    """Roughly what a backtest costs: one analyst memo (and one FinCatch evidence pack) per candidate per rebalance."""
+    rebalances = 2 if b.get("rebalance") == "quarterly" else BACKTEST_MONTHS
+    per = len(b.get("tickers") or []) if b.get("universe") == "watchlist" else SHORTLIST.get(b.get("universe"), 40)
+    return {"months": BACKTEST_MONTHS, "rebalances": rebalances, "memos": per * rebalances}
 TUNABLE = ("target_n", "shortlist_n", "max_weight", "min_weight", "max_sector_weight", "risk_controlled",
            "hold_buffer", "instructions", "tickers", "rebalance")   # plus start_nav and cost_bps, read by fcsl.daily
 _TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,9}$")

@@ -20,6 +20,8 @@ BASE = os.environ.get("FINCATCH_BASE_URL", "https://api.fincatch.io/v1")
 MIN_INTERVAL = 60 / 250          # stay safely below 300/min
 
 
+from .quota import QuotaError, looks_like_quota, used_up
+
 class FinCatchError(RuntimeError):
     def __init__(self, status: int, body: dict):
         err = body.get("error", body) if isinstance(body, dict) else {"message": str(body)}
@@ -55,7 +57,10 @@ class Client:
                     payload = json.loads(e.read())
                 except Exception:
                     payload = {"message": e.reason}
-                raise FinCatchError(e.code, payload) from None
+                err = FinCatchError(e.code, payload)
+                if e.code == 429 or (e.code in (402, 403) and looks_like_quota(str(err))):
+                    raise QuotaError("FinCatch", str(err), e.code != 429 or used_up(str(err))) from None
+                raise err from None
             except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
                 if attempt == len(waits):   # surfaced as an API error so callers skip the name, not the run
                     raise FinCatchError(0, {"message": f"network: {getattr(e, 'reason', e)}"}) from None

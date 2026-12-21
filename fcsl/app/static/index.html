@@ -152,7 +152,7 @@
 
   .pane { min-height: 520px; overflow: clip; }   /* clip, not hidden: hidden would make the pane the scroller and break the sticky Config rail */
   .pane-h { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
-  .hctl { display: flex; align-items: center; gap: 14px; }
+  .hctl { display: flex; align-items: center; gap: 14px; } #act { display: flex; align-items: center; gap: 12px; }
   .switch.act { gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--text-2); }
   .pane-h h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.015em; }
   .pane-h .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
@@ -220,6 +220,16 @@
   .tl-title { font-weight: 500; } .tl .det { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
   .tl .det.open { -webkit-line-clamp: unset; }
   .tag { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-right: 6px; background: var(--track); color: var(--text-2); vertical-align: 1px; }
+  .tag.bt { background: var(--track); color: var(--text-2); }
+  .btsum { display: grid; gap: 6px; margin-top: 12px; font-size: 13px; color: var(--text-2); } .btsum b { margin-right: 2px; }
+  .btsum small { font-size: 11.5px; color: var(--muted); line-height: 1.45; } .btsum .warn { color: var(--neg); } .btsum .btn.text { padding: 0 4px; }
+  .btshow { justify-self: end; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); cursor: pointer; margin-bottom: -4px; }
+  .btshow input { accent-color: var(--accent); margin: 0; }
+  .btoffer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; padding: 14px 16px; border-radius: 14px;
+    border: 1px dashed var(--hair); background: color-mix(in srgb, var(--accent) 4%, transparent); }
+  .btoffer b { display: block; font-size: 13px; color: var(--text-1); } .btoffer small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .btoffer .btn { flex: none; } .btlink .btoffer { margin-top: 12px; }
+  .legend i.btkey { background: none; border-top: 2px dashed var(--accent); opacity: .6; height: 0; width: 14px; border-radius: 0; }
   .tag.trade { background: color-mix(in srgb, var(--neg) 15%, transparent); color: var(--neg); }
   .tag.rebalance { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
   .skel { height: 14px; border-radius: 7px; margin: 10px 0; background: linear-gradient(90deg, var(--track) 0, var(--glass-strong) 50%, var(--track) 100%);
@@ -526,12 +536,28 @@ const curBook = () => drafts.find(b => b.id === cur);
 function renderHead(animate) {
   const b = curBook(), html = b ? `<h1>${esc(b.name || "Untitled")}</h1><div class="sub">${esc(UNIV[b.universe]?.d || "")}</div>` : `<h1>No indices</h1>`;
   animate ? swap($("#head"), html) : ($("#head").innerHTML = html);
-  $("#act").innerHTML = b ? `<label class="switch act" title="Active indices are included in every update">Active<input type="checkbox" id="en" ${b.enabled !== false ? "checked" : ""}></label>` : "";
-  if (b) $("#en").onchange = e => setActive(b, e.target.checked);
+  $("#act").innerHTML = b ? `<button class="btn ghost sm" id="upd">Update</button>
+    <label class="switch act" title="Active indices are included in every update">Active<input type="checkbox" id="en" ${b.enabled !== false ? "checked" : ""}></label>` : "";
+  if (b) { $("#en").onchange = e => setActive(b, e.target.checked); $("#upd").onclick = () => startRun("daily", b.id); }
+  headCtl();
+}
+// Update (one index) and Run backtest: enabled only when they can run now; the reason goes in the tooltip
+function headCtl() {
+  const b = curBook(), busy = !!S.job?.running, key = !!S.keys.FINCATCH_API_KEY;
+  const saved = b && S.books.some(x => x.id === b.id), active = b && b.enabled !== false;
+  const u = $("#upd");
+  if (u) {
+    u.disabled = !saved || !active || busy || !key;
+    u.parentElement.title = !saved ? "Save this index first" : !active ? "Paused: turn on Active to update it"
+      : busy ? "Another run is in progress" : !key ? "Add your FinCatch key in Settings" : "";
+    u.title = "Update just this index";
+  }
+  $$(".runbt").forEach(x => { x.disabled = busy || !saved || !llmOn() || !key;
+    x.title = busy ? "Another run is in progress" : !llmOn() ? "A backtest needs the AI analyst: add an LLM key in Settings" : ""; });
 }
 // the Active switch saves at once (from Overview or Config) and only touches this flag: other unsaved Config edits stay unsaved
 async function setActive(b, on) {
-  b.enabled = on; updateItem(b);
+  b.enabled = on; updateItem(b); headCtl();
   if (!S.books.some(x => x.id === b.id)) { markDirty(); return; }      // a draft: saved with the rest of it
   const books = clone(S.books); books.find(x => x.id === b.id).enabled = on;
   try { const keep = drafts, was = dirty; S = await api("/api/books", { books }); drafts = keep; dirty = was; statusBar(); updateItem(b); runBox(); }
@@ -548,19 +574,50 @@ async function renderBody(first) {
   if (!b) { swap(body, `<div class="empty">No indices yet.<br><button class="btn primary" onclick="document.getElementById('new').click()">Create an index</button></div>`); return; }
   if (mode === "configure") { first ? (body.innerHTML = configureHtml(b), wireConfigure(b)) : swap(body, configureHtml(b), () => wireConfigure(b)); return; }
   const id = b.id;
-  if (!S.books.some(x => x.id === id)) { swap(body, `<div class="empty">This index isn't saved yet.<br><span class="muted">Save it in Config, then press Update all to build it.</span></div>`); return; }
+  if (!S.books.some(x => x.id === id)) { swap(body, `<div class="empty">This index isn't saved yet.<br><span class="muted">Save it in Config to backtest it or start it live.</span></div>`); return; }
   if (!cache[id]) {
     swap(body, `<div class="skel" style="width:30%;height:36px"></div><div class="skel" style="width:55%"></div><div class="skel" style="height:220px;margin-top:20px"></div>`);
     try { cache[id] = await api(`/api/book/${encodeURIComponent(id)}`); } catch { cache[id] = { missing: true }; }
     if (cur !== id || mode !== "overview") return;
   }
   const d = cache[id];
-  if (d.missing) { swap(body, `<div class="empty">This index hasn't run yet.<br><span class="muted">Press <b>Update all</b> to build it from today's FinCatch data.</span></div>`); return; }
+  if (d.missing || d.preview) {
+    const bt = d.preview ? d.backtest : null;
+    swap(body, notLiveHtml(b, bt), () => { if (bt) drawChart($("#chart"), [], b.name, bt.rows); wireBacktest(b); }); return;
+  }
   swap(body, overviewHtml(b, d), () => wireOverview(b, d));
 }
 
 /* ---------- overview ---------- */
 const plural = (n, w, many) => `${n} ${n === 1 ? w : many || w + "s"}`;
+const btCost = id => { const e = S.estimates?.[id]; return e ? `${plural(e.rebalances, "rebuild")}, about ${e.memos} analyst memos and ${e.memos * 4} FinCatch calls` : ""; };
+const btMinutes = id => Math.max(2, Math.round((S.estimates?.[id]?.memos || 0) / 15));   // ~1.5 min per 12 memos measured, months run in sequence
+const BT_NOTE = "Simulated: each rebuild ran this index's AI analyst on FinCatch evidence as of that date. Exits on news between rebuilds aren't simulated, and the model may already know how some of these months turned out. Not a track record.";
+function btOffer(b) {
+  return `<div class="btoffer"><div><b>See how it would have done</b><small>Backtest the last 6 months with this index's AI analyst: ${btCost(b.id)}. Takes about ${btMinutes(b.id)} minutes; you can stop it and pick up later.</small></div>
+    <button class="btn ghost runbt">Run backtest</button></div>`;
+}
+const showBt = () => { try { return localStorage.getItem("fci.bt") !== "0"; } catch { return true; } };
+function btSummary(bt, toggle) {
+  const s = bt.stats || {}, again = bt.stale || !bt.complete;
+  return `<div class="btsum">${toggle ? `<label class="btshow"><input type="checkbox" id="btshow" ${showBt() ? "checked" : ""}>Show backtest on chart</label>` : ""}<div><span class="tag bt">Backtest</span><b class="${s.total_return < 0 ? "neg" : "pos"}">${pct(s.total_return)}</b> from ${esc(fmtDate(bt.from))} to ${esc(fmtDate(bt.to))}
+      · SPY ${pct(bt.bench?.SPY?.total_return)} · QQQ ${pct(bt.bench?.QQQ?.total_return)} · worst drop ${pct(s.max_drawdown)}
+      ${bt.stale ? `· <span class="warn">settings changed since</span>` : !bt.complete ? `· <span class="warn">stopped early</span>` : ""}
+      ${again ? `<button class="btn text runbt">Run again</button>` : ""}</div>
+    <small>${BT_NOTE}${bt.weekly_as_monthly ? " FinCatch signals are monthly, so weekly rebuilds were simulated monthly." : ""}</small></div>`;
+}
+function notLiveHtml(b, bt) {
+  const active = b.enabled !== false;
+  return `<div class="section"><div class="hero"><div><div class="big">Not live yet</div>
+      <div class="delta">${active ? "Press <b>Start live</b> to build it from today's FinCatch data and track it from the next close." : "Paused. Turn on <b>Active</b> to start it."}</div></div>
+      <div><button class="btn primary" id="golive" ${active ? "" : "disabled"}>Start live</button></div></div>
+    ${bt ? `<div class="chart" id="chart"></div>${btSummary(bt)}` : btOffer(b)}</div>`;
+}
+function wireBacktest(b) {
+  $$(".runbt").forEach(x => x.onclick = () => startRun("simulate", b.id));
+  const g = $("#golive"); if (g) g.onclick = () => startRun("daily", b.id);
+  headCtl();
+}
 function overviewHtml(b, d) {
   const s = d.summary || {}, day1 = d.nav.length < 2, start = b.start_nav || d.nav[0]?.nav;
   const vs = (k, v) => v == null ? "" : ` · ${k} <b>${pct(v)}</b>`;
@@ -569,7 +626,8 @@ function overviewHtml(b, d) {
         <div class="delta">${day1 ? `Started ${fmtDate(s.since)} with ${money(start)}` : `<b class="${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</b> since ${fmtDate(s.since)}${vs("SPY", s.SPY)}${vs("QQQ", s.QQQ)}`}</div></div>
         <div class="stats"><div class="stat"><span>Holdings</span><b>${d.positions.length}</b></div>
           <div class="stat"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div><div class="stat"><span>Updated</span><b>${fmtDate(d.as_of)}</b></div></div></div>
-      ${day1 ? `<div class="note" style="margin-top:18px">Performance tracking begins after the next market close.</div>` : `<div class="chart" id="chart"></div>`}
+      ${day1 && !d.backtest?.rows?.length ? `<div class="note" style="margin-top:18px">Performance tracking begins after the next market close.</div>` : `<div class="chart" id="chart"></div>`}
+      ${d.backtest ? btSummary(d.backtest, d.backtest.rows?.length > 0) : `<div class="btlink">${btOffer(b)}</div>`}
     </div>
     ${d.positions.length ? `<div class="section"><h4>How the holdings connect</h4><div id="gbody"></div></div>` : ""}
     <div class="section"><div class="cols">
@@ -579,7 +637,10 @@ function overviewHtml(b, d) {
         <ul class="tl fade" id="journal"></ul></div></div></div>`;
 }
 function wireOverview(b, d) {
-  if (d.nav.length >= 2) drawChart($("#chart"), d.nav, b.name);
+  const chart = () => $("#chart") && drawChart($("#chart"), d.nav, b.name, showBt() ? d.backtest?.rows || [] : []);
+  chart();
+  if ($("#btshow")) $("#btshow").onchange = e => { try { localStorage.setItem("fci.bt", e.target.checked ? "1" : "0"); } catch {} chart(); };
+  wireBacktest(b);
   holdings(d);
   if ($("#gbody")) drawNetwork($("#gbody"), d);
   // one row per day: a headline for the day's most important event, counts, and the details on expand
@@ -643,7 +704,9 @@ function wireOverview(b, d) {
     swap($("#journal"), html(), wire);
   });
 }
-function drawChart(el, rows, name) {
+function drawChart(el, live, name, bt = []) {
+  const rows = [...bt.map(r => ({ ...r, bt: true })), ...live], nb = bt.length, hasLive = live.length > 0;
+  if (rows.length < 2) { el.innerHTML = `<div class="note">Performance tracking begins after the next market close.</div>`; return; }
   const W = 1000, H = 250, L = 6, R = 6, T = 10, B = 24;
   const series = [{ k: "nav", label: name, color: "var(--accent)", w: 2.5 }, { k: "SPY", label: "SPY", color: "var(--bench)", w: 1.5, dash: "5 4" },
                   { k: "QQQ", label: "QQQ", color: "var(--bench-2)", w: 1.5, dash: "2 3" }].filter(s => rows[0][s.k] != null);
@@ -651,24 +714,32 @@ function drawChart(el, rows, name) {
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.1 || hi * 0.01; lo -= pad; hi += pad;
   const X = i => L + i * (W - L - R) / (rows.length - 1), Y = v => T + (hi - v) * (H - T - B) / (hi - lo);
   const every = Math.max(1, Math.ceil(rows.length / 6));
-  const path = k => rows.map((r, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(r[k]).toFixed(1)}`).join("");
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of ${esc(name)} against SPY and QQQ">
+  const path = (k, a = 0, z = rows.length) => rows.slice(a, z).map((r, i) => `${i ? "L" : "M"}${X(a + i).toFixed(1)},${Y(r[k]).toFixed(1)}`).join("");
+  const j = hasLive ? nb : rows.length - 1;          // where the backtest ends (the live start, or the end)
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of ${esc(name)} against SPY and QQQ${nb ? ", with a simulated backtest before the live record" : ""}">
     <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient>
     <clipPath id="reveal"><rect x="0" y="0" width="0" height="${H}"><animate attributeName="width" from="0" to="${W}" dur=".9s" fill="freeze" calcMode="spline" keySplines=".32 .72 0 1"/></rect></clipPath></defs>
-    <g clip-path="url(#reveal)"><path d="${path("nav")}L${X(rows.length - 1)},${H - B}L${X(0)},${H - B}Z" fill="url(#fill)"/>`;
-  series.slice().reverse().forEach(s => svg += `<path d="${path(s.k)}" fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`);
+    ${nb ? `<rect x="${X(0)}" y="${T}" width="${X(j) - X(0)}" height="${H - B - T}" fill="var(--track)" rx="6"/>
+      <text x="${X(0) + 10}" y="${T + 18}" style="font:600 11px var(--num);fill:var(--muted)">BACKTEST · SIMULATED</text>` : ""}
+    ${nb && hasLive ? `<line x1="${X(j)}" x2="${X(j)}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3"/>
+      <text x="${X(j) + 8}" y="${T + 18}" style="font:600 11px var(--num);fill:var(--accent)">LIVE</text>` : ""}
+    <g clip-path="url(#reveal)">${hasLive ? `<path d="${path("nav", nb)}L${X(rows.length - 1)},${H - B}L${X(nb)},${H - B}Z" fill="url(#fill)"/>` : ""}`;
+  series.slice(1).reverse().forEach(s => svg += `<path d="${path(s.k)}" fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`);
+  if (nb) svg += `<path d="${path("nav", 0, j + 1)}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".6" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (hasLive) svg += `<path d="${path("nav", nb)}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   svg += `</g>`;
   rows.forEach((r, i) => { if (i % every === 0) svg += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" style="font:11px var(--num);fill:var(--muted)">${esc(fmtDate(r.date))}</text>`; });
   svg += `<line id="xh" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>
     <circle id="dot" r="5" fill="var(--accent)" stroke="#fff" stroke-width="2" visibility="hidden"/><rect x="0" y="0" width="${W}" height="${H}" fill="transparent" id="hit"/></svg>`;
-  el.innerHTML = svg + `<div class="tip" id="tip"></div><div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}<span class="muted">Benchmarks rebased to the index's starting value</span></div>`;
+  el.innerHTML = svg + `<div class="tip" id="tip"></div><div class="legend">${series.filter(s => s.k !== "nav" || hasLive).map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}${s.k === "nav" && nb ? " (live)" : ""}</span>`).join("")}
+    ${nb ? `<span><i class="btkey"></i>Backtest (simulated)</span>` : ""}<span class="muted">${hasLive ? "Benchmarks rebased to the index's starting value" : "All lines start from the index's starting capital"}</span></div>`;
   const sv = $("svg", el), tip = $("#tip", el);
   $("#hit", el).addEventListener("pointermove", e => {
     const p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse());
     const i = Math.max(0, Math.min(rows.length - 1, Math.round((q.x - L) / ((W - L - R) / (rows.length - 1))))), r = rows[i];
     ["x1", "x2"].forEach(a => $("#xh", el).setAttribute(a, X(i))); $("#xh", el).setAttribute("visibility", "visible");
     const dot = $("#dot", el); dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(r.nav)); dot.setAttribute("visibility", "visible");
-    tip.innerHTML = `<div class="muted">${esc(fmtDate(r.date))}</div>${series.map(s => `<div>${esc(s.k === "nav" ? "Index" : s.label)} ${money(r[s.k])}</div>`).join("")}`;
+    tip.innerHTML = `<div class="muted">${esc(fmtDate(r.date))}${r.bt ? " · backtest" : ""}</div>${series.map(s => `<div>${esc(s.k === "nav" ? (r.bt ? "Simulated" : "Index") : s.label)} ${money(r[s.k])}</div>`).join("")}`;
     const box = el.getBoundingClientRect(), x = e.clientX - box.left;
     tip.style.display = "block"; tip.style.top = "0px"; tip.style.left = `${x > box.width - 180 ? x - tip.offsetWidth - 14 : x + 14}px`;
   });
@@ -945,7 +1016,9 @@ addEventListener("scroll", frost, { passive: true });
 addEventListener("scroll", () => mode === "configure" && view === "indices" && railSpy(), { passive: true });
 async function save() {
   try {
+    const had = new Set(S.books.map(x => x.id));
     S = await api("/api/books", { books: drafts }); dirty = false; drafts = clone(S.books); statusBar();
+    if (cur && !had.has(cur) && S.books.some(x => x.id === cur)) { delete cache[cur]; setTimeout(() => setMode("overview"), 900); }
     const bar = $("#savebar"); if (bar) { $("#msg").className = "msg ok"; $("#msg").textContent = "Saved · applies from the next update"; setTimeout(() => !dirty && bar.classList.add("clean"), 1400); }
     drafts.forEach(updateItem); renderList(); runBox();
   } catch (e) { $("#msg") && ($("#msg").className = "msg err", $("#msg").textContent = e.message); }
@@ -953,12 +1026,15 @@ async function save() {
 
 /* ---------- run: progress as steps, updated in place ---------- */
 function runBox() {
+  headCtl();
   const el = $("#run"), j = S.job, p = j.progress || {};
+  const who = j.book ? (S.books.find(x => x.id === j.book)?.name || j.book) : "";
   const last = Object.values(S.summaries).filter(Boolean).map(s => s.as_of).sort().pop();
   if (!j.running) {
     const failed = j.action && j.exit_code, active = S.books.some(b => b.enabled !== false);
     el.innerHTML = `${failed ? `<div class="run-err">Couldn't finish: ${esc(j.error || "see the log")}. <a class="btn text" id="log" style="padding:0">View log</a></div>` : ""}
-      ${j.stopped ? `<div class="muted" style="text-align:center">Stopped. Update all picks up where it left off.</div>` : ""}
+      ${j.stopped ? `<div class="muted" style="text-align:center">${j.action === "simulate" ? "Backtest stopped. Run it again to continue where it left off."
+        : "Stopped. The next update picks up where it left off."}</div>` : ""}
       <button class="btn primary" id="go" ${S.keys.FINCATCH_API_KEY && active ? "" : "disabled"}>Update all</button>
       <div class="muted" style="text-align:center">${!active && S.books.length ? "Every index is paused" : last ? `Last updated ${fmtDate(last)}` : "Not run yet"}</div>`;
     $("#go").onclick = runDaily; $("#log") && ($("#log").onclick = () => showLog());
@@ -971,7 +1047,7 @@ function runBox() {
   }
   const st = $("#stop"); st.disabled = !!j.stopping; st.textContent = j.stopping ? "Stopping after this index…" : "Stop";
   const sess = p.session;
-  $("#rt").textContent = sess ? sess.label.replace(/Trading day (\S+)/, (_, d) => `Updating ${fmtDate(d)}`) : "Starting…";
+  $("#rt").textContent = (who ? `${who} · ` : "") + (sess ? sess.label.replace(/Trading day (\S+)/, (_, d) => `Updating ${fmtDate(d)}`) : "Starting…");
   $("#rc2").textContent = sess && sess.n > 1 ? `${sess.i} of ${sess.n}` : "";
   $("#rb").style.width = `${Math.round((p.fraction ?? 0.03) * 100)}%`;
   const steps = (p.steps || []).slice(-5), list = $("#rs");
@@ -996,9 +1072,10 @@ function showLog() {
   $("pre", d).textContent = S.job.log || "The log is empty."; $("#logcopy").textContent = "Copy";
   d.showModal(); $("pre", d).scrollTop = 1e9;                                // newest lines, where the error is
 }
-async function runDaily() {
-  try { S.job = await api("/api/run", { action: "daily" }); runBox(); watchJob(); } catch (e) { alert(e.message); }
+async function startRun(action, book) {
+  try { S.job = await api("/api/run", { action, ...(book ? { book } : {}) }); runBox(); watchJob(); } catch (e) { alert(e.message); }
 }
+const runDaily = () => startRun("daily");
 function watchJob() {
   clearInterval(poll);
   poll = setInterval(async () => {

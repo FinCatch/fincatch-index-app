@@ -91,16 +91,22 @@ def _load(book: Path) -> dict:
                                                          "last_run": None}
 
 
+_PENDING: dict[str, list[str]] = {}     # journal lines per index, written with its state in _save
+
+
 def _save(book: Path, state: dict) -> None:
     book.mkdir(parents=True, exist_ok=True)
     tmp = book / "paper.json.tmp"                 # write then rename: an interrupted save never leaves a torn file
     tmp.write_text(json.dumps(state, indent=1))
     tmp.replace(book / "paper.json")
+    if lines := _PENDING.pop(str(book), []):
+        with (book / "journal.jsonl").open("a") as f:
+            f.writelines(lines)
 
 
 def _journal(book: Path, day, kind: str, **data) -> None:
-    with (book / "journal.jsonl").open("a") as f:
-        f.write(json.dumps({"date": str(day.date()), "kind": kind, **data}) + "\n")
+    """Queued until _save: an index's activity and its state land together or not at all."""
+    _PENDING.setdefault(str(book), []).append(json.dumps({"date": str(day.date()), "kind": kind, **data}) + "\n")
 
 
 def _nav(state: dict, prices: pd.Series) -> float:

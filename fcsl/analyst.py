@@ -28,6 +28,8 @@ from .fincatch import Client
 from .llm import LLM, LLMError
 
 
+MAX_MEMO_FAILURES = 0.25       # more failed memos than this share and a rebuild is called off, not run on the rest
+
 @dataclass(frozen=True)
 class Settings:
     version: str = "v2"               # v1 = core evidence only; v2 = + extended FinCatch sources
@@ -366,6 +368,9 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
         memo.ticker = p["ticker"]          # never trust the model to echo the key back
         memos[p["ticker"]] = memo
     (out / "memos.json").write_text(json.dumps({t: m.model_dump() for t, m in memos.items()}, indent=1))
+    if len(failed) > MAX_MEMO_FAILURES * len(shortlist):   # too thin to rank on: keep the old index, retry later
+        raise LLMError(f"{len(failed)} of {len(shortlist)} analyst memos failed; not rebuilding on the rest "
+                       f"(first error: {next(r for r in results if isinstance(r, LLMError))})")
 
     trades: list[dict] = []
     decision = pm_provider = pm_weights = committee = views = None

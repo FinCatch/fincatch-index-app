@@ -20,7 +20,7 @@ from datetime import date
 import re
 
 from .. import DATA, HOME, OUTPUT, PORTFOLIO, SEED, links
-from ..books import memos_path, validate
+from ..books import backtest_estimate, backtest_inputs, memos_path, validate
 from .cli import KEYS, _child_env, read_env, write_env
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -41,7 +41,7 @@ def _version() -> str:
 VERSION = _version()
 JOB_LOG = HOME / "logs" / "app-job.log"
 STOP_FILE = HOME / "logs" / "stop-request"        # see fcsl/progress.stop_requested
-ACTIONS = {"daily": ["daily", "--catch-up"], "usage": ["usage"]}
+ACTIONS = {"daily": ["daily", "--catch-up"], "usage": ["usage"], "simulate": ["simulate"]}
 
 
 class Job:
@@ -52,6 +52,7 @@ class Job:
     started: float | None = None
     code: int | None = None
     stopping = False
+    book: str | None = None                       # the one index this run is for (None: every active index)
 
     @classmethod
     def stop(cls) -> None:
@@ -61,17 +62,18 @@ class Job:
             cls.stopping = True
 
     @classmethod
-    def start(cls, action: str) -> str | None:
+    def start(cls, action: str, book: str | None = None) -> str | None:
+        args = ACTIONS[action] + ([book] if action == "simulate" else ["--book", book] if book else [])
         with cls.lock:
             if cls.proc and cls.proc.poll() is None:
                 return f"{cls.action} is already running"
             JOB_LOG.parent.mkdir(parents=True, exist_ok=True)
             log = JOB_LOG.open("w")
             STOP_FILE.unlink(missing_ok=True)
-            cls.proc = subprocess.Popen([sys.executable, "-u", "-m", "fcsl", *ACTIONS[action]], stdout=log,
+            cls.proc = subprocess.Popen([sys.executable, "-u", "-m", "fcsl", *args], stdout=log,
                                         stderr=subprocess.STDOUT, env={**_child_env(), "FCI_STOP_FILE": str(STOP_FILE)},
                                         cwd=HOME)
-            cls.action, cls.started, cls.code, cls.stopping = action, time.time(), None, False
+            cls.action, cls.started, cls.code, cls.stopping, cls.book = action, time.time(), None, False, book
         return None
 
     @classmethod
@@ -109,14 +111,25 @@ class Job:
             last = steps[-1] if steps else None
             within = (last["i"] / last["n"]) if last and last.get("n") else (0.5 if steps else 0.0)
             frac = min(1.0, ((session["i"] or 1) - 1 + within * .95) / session["n"]) if running else 1.0
-        error = None
-        if failed:
+        error, quota = None, None
+        for line in text.splitlines():                  # see fcsl/quota.py
+            if line.startswith("@@quota "):
+                try:
+                    quota = json.loads(line[8:])
+                except ValueError:
+                    pass
+        if failed and quota:
+            what = ("simulated months already finished are kept, and Run backtest continues from here"
+                    if cls.action == "simulate" else "nothing was traded, and the next update picks up from here")
+            error = (f"your {quota['service']} quota is used up; {what} once it resets" if quota.get("used_up") else
+                     f"{quota['service']} is rate-limiting this key; {what}. Try again in a few minutes")
+        elif failed:
             err = [l for l in text.splitlines() if re.match(r"^[A-Za-z_.]*(Error|Exception|Exit)\b.*:", l)]
             error = _plain(err[-1].split(":", 1)[1].strip() if err else "the run stopped unexpectedly", "FinCatch")
-        log = "\n".join(l for l in text.splitlines() if not l.startswith("@@progress ")
+        log = "\n".join(l for l in text.splitlines() if not l.startswith(("@@progress ", "@@quota "))
                         and "possibly delisted" not in l and not l.startswith("$"))[-6000:]
-        return {"running": running, "action": cls.action, "started": cls.started, "exit_code": cls.code, "log": log,
-                "stopping": running and cls.stopping, "stopped": not running and cls.stopping and not failed,
+        return {"running": running, "action": cls.action, "book": cls.book, "started": cls.started, "exit_code": cls.code, "log": log,
+                "stopping": running and cls.stopping, "stopped": not running and cls.stopping and not failed, "quota": quota,
                 "progress": {"session": session, "steps": [{k: v for k, v in st.items() if k != "key"} for st in steps],
                              "fraction": frac}, "error": error}
 
@@ -134,6 +147,7 @@ def state() -> dict:
             "settings": {k: env.get(k, "") for k, (_, secret) in KEYS.items() if not secret},
             "books": _books_spec()["books"],
             "summaries": {b["id"]: _summary(b["id"]) for b in _books_spec()["books"]},
+            "estimates": {b["id"]: backtest_estimate(b) for b in _books_spec()["books"]},
             "job": Job.status()}
 
 
@@ -206,10 +220,33 @@ def _journal(bid: str) -> list[dict]:
     return out[::-1][:500]
 
 
+def _backtest(bid: str, live: list[dict]) -> dict | None:
+    """The saved backtest, joined onto the live line: rows before the live start, scaled so each series meets
+    the live line where it begins. `stale` when the index's settings changed since it ran."""
+    f = PORTFOLIO / bid / "backtest.json"
+    if not f.exists():
+        return None
+    bt = json.loads(f.read_text())
+    spec = next((b for b in _books_spec()["books"] if b["id"] == bid), None)
+    rows = bt.pop("rows")
+    if live:
+        start, first = live[0]["date"], live[0]
+        before = [r for r in rows if r["date"] <= start]
+        if before:
+            j = before[-1]
+            scale = {k: first[k] / j[k] for k in ("nav", "SPY", "QQQ") if first.get(k) and j.get(k)}
+            rows = [{"date": r["date"], **{k: r[k] * scale[k] for k in scale if r.get(k) is not None}}
+                    for r in before if r["date"] < start]
+        else:
+            rows = []
+    return {**bt, "rows": rows, "stale": bool(spec) and backtest_inputs(spec) != bt.get("inputs")}
+
+
 def book(bid: str) -> dict | None:
     d = PORTFOLIO / bid
     if not (d / "paper.json").exists():
-        return None
+        bt = _backtest(bid, [])
+        return {"id": bid, "preview": True, "backtest": bt} if bt else None
     st = json.loads((d / "paper.json").read_text())
     nav = _nav(bid)
     marks = st.get("marks") or {}
@@ -240,7 +277,7 @@ def book(bid: str) -> dict | None:
                            **{b: r[b] / base[b] * base["nav"] for b in ("SPY", "QQQ") if r.get(b) and base.get(b)}})
     out = {"id": bid, "as_of": st.get("last_run"), "cash": st["cash"] / total if total else 1,
            "signal_month": st.get("signal_month"), "positions": pos, "nav": series, "journal": _journal(bid),
-           "summary": _summary(bid)}
+           "summary": _summary(bid), "backtest": _backtest(bid, series)}
     try:
         out["network"] = links.network(out, data=DATA)
     except Exception:  # noqa: BLE001 — the network is optional; the rest of the page still works
@@ -396,7 +433,14 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/run":
                 if body.get("action") not in ACTIONS:
                     return self._json({"error": "unknown action"}, 400)
-                err = Job.start(body["action"])
+                bid, books = body.get("book"), {b["id"]: b for b in _books_spec()["books"]}
+                if bid is not None and bid not in books:
+                    return self._json({"error": "unknown index"}, 400)
+                if body["action"] == "simulate" and not bid:
+                    return self._json({"error": "which index to backtest?"}, 400)
+                if body["action"] == "daily" and bid and books[bid].get("enabled") is False:
+                    return self._json({"error": "this index is paused; turn on Active to update it"}, 400)
+                err = Job.start(body["action"], bid)
                 return self._json({"error": err} if err else Job.status(), 409 if err else 200)
             if p == "/api/stop":
                 Job.stop()

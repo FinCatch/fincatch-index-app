@@ -30,6 +30,10 @@ log = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
 
 
+from .quota import QuotaError, looks_like_quota, used_up
+
+THROTTLE_WAITS = (20, 60)        # seconds to wait out an LLM rate limit before calling it out of quota
+
 class LLMError(RuntimeError):
     pass
 
@@ -196,6 +200,7 @@ class LLM:
         self.attempts = attempts_per_provider
         self._lock = threading.Lock()
         self.usage: dict[str, dict] = {}
+        self.out_of_quota: QuotaError | None = None   # once set, every call stops at once (no more waiting)
 
     @property
     def label(self) -> str:
@@ -204,18 +209,37 @@ class LLM:
     def generate_json(self, prompt: str, schema: type[T], system: str | None = None,
                       max_output_tokens: int = 16384) -> tuple[T, str]:
         """Returns (validated object, provider label that produced it)."""
-        errors = []
+        if self.out_of_quota:
+            raise self.out_of_quota
+        errors, quota = [], []
         for p in self.providers:
-            for attempt in range(self.attempts):
+            attempt, throttled = 0, 0
+            while attempt < self.attempts:
                 try:
                     obj, usage = p.generate_json(prompt, schema, system, max_output_tokens)
                     self._record(p, usage)
                     return obj, f"{p.name}:{p.model_id}"
                 except Exception as e:
-                    errors.append(f"{p.name}#{attempt + 1}: {type(e).__name__}: {str(e)[:200]}")
+                    msg = f"{type(e).__name__}: {str(e)[:300]}"
+                    if looks_like_quota(msg):         # throttled: wait it out twice, then this provider is out
+                        if self.out_of_quota:
+                            raise self.out_of_quota
+                        if throttled < len(THROTTLE_WAITS):
+                            log.warning("llm %s throttled, waiting %ss: %s", p.name, THROTTLE_WAITS[throttled], e)
+                            time.sleep(THROTTLE_WAITS[throttled])
+                            throttled += 1
+                            continue
+                        quota.append((p, msg))
+                        break
+                    errors.append(f"{p.name}#{attempt + 1}: {msg[:200]}")
                     log.warning("llm %s attempt %d failed: %s", p.name, attempt + 1, e)
                     time.sleep(1.5 * (attempt + 1))
-        raise LLMError("; ".join(errors))
+                    attempt += 1
+        if quota and len(quota) == len(self.providers):  # every provider is out: stop the run, don't skip the name
+            p, msg = quota[0]
+            self.out_of_quota = self.out_of_quota or QuotaError(f"{p.name.capitalize()} ({p.model_id})", msg, used_up(msg))
+            raise self.out_of_quota
+        raise LLMError("; ".join(errors + [f"{p.name}: {m[:200]}" for p, m in quota]))
 
     def map_json(self, prompts: list[str], schema: type[T], system: str | None = None,
                  workers: int = 8, progress: str | None = None) -> list[tuple[T, str] | LLMError]:
