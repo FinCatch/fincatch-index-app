@@ -108,16 +108,33 @@ def cmd_llm_select(a, cfg):
 
 
 def cmd_daily(a, cfg):
-    from .daily import pending_sessions, run
+    from .daily import APP_MODE, DEFAULT_BOOKS, fast_forward, pending_sessions, run
+    if not (a.book or DEFAULT_BOOKS):
+        from .progress import report
+        report("No active indices", 1, 1, level="session")
+        return print("nothing to run: every index is paused")
     if not a.catch_up:
         return print(run(cfg, pd.Timestamp(a.date) if a.date else None, a.book))
-    days = pending_sessions(a.book)
+    # the app fast-forwards a gap (P&L first, then one review); the house worker replays each day so its
+    # record keeps every exit on the day it happened
+    days = pending_sessions(a.book, max_sessions=10_000 if APP_MODE else 30)
     if not days:
+        from .daily import changed_books
         from .progress import report
+        if todo := changed_books(a.book):           # settings changed: rebuild now on the last close
+            day = max(todo.values())
+            report(f"Trading day {day.date()}", 1, 1, level="session")
+            return print(run(cfg, day, list(todo)), flush=True)
         report("Already up to date", 1, 1, level="session")
         return print("up to date: no completed US session since the last run")
     from .progress import report
+    from .progress import stop_requested
+    if APP_MODE and len(days) > 1:
+        return print(fast_forward(cfg, days, a.book), flush=True)
     for k, d in enumerate(days, 1):     # every missed session in order, so exits and rebalances land on their day
+        if stop_requested():
+            report("Stopped", k - 1, len(days), level="session")
+            return print(f"stopped on request after {k - 1} of {len(days)} trading days", flush=True)
         report(f"Trading day {d.date()}", k, len(days), level="session")
         print(run(cfg, d, a.book), flush=True)
     report("Up to date", len(days), len(days), level="session")

@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import csv
+from datetime import date
 import re
 
 from .. import DATA, HOME, OUTPUT, PORTFOLIO, SEED, links
@@ -39,6 +40,7 @@ def _version() -> str:
 
 VERSION = _version()
 JOB_LOG = HOME / "logs" / "app-job.log"
+STOP_FILE = HOME / "logs" / "stop-request"        # see fcsl/progress.stop_requested
 ACTIONS = {"daily": ["daily", "--catch-up"], "usage": ["usage"]}
 
 
@@ -49,6 +51,14 @@ class Job:
     action: str | None = None
     started: float | None = None
     code: int | None = None
+    stopping = False
+
+    @classmethod
+    def stop(cls) -> None:
+        """Ask the run to stop at its next safe point (after the index it is on)."""
+        if cls.proc and cls.proc.poll() is None:
+            STOP_FILE.touch()
+            cls.stopping = True
 
     @classmethod
     def start(cls, action: str) -> str | None:
@@ -57,9 +67,11 @@ class Job:
                 return f"{cls.action} is already running"
             JOB_LOG.parent.mkdir(parents=True, exist_ok=True)
             log = JOB_LOG.open("w")
+            STOP_FILE.unlink(missing_ok=True)
             cls.proc = subprocess.Popen([sys.executable, "-u", "-m", "fcsl", *ACTIONS[action]], stdout=log,
-                                        stderr=subprocess.STDOUT, env=_child_env(), cwd=HOME)
-            cls.action, cls.started, cls.code = action, time.time(), None
+                                        stderr=subprocess.STDOUT, env={**_child_env(), "FCI_STOP_FILE": str(STOP_FILE)},
+                                        cwd=HOME)
+            cls.action, cls.started, cls.code, cls.stopping = action, time.time(), None, False
         return None
 
     @classmethod
@@ -104,6 +116,7 @@ class Job:
         log = "\n".join(l for l in text.splitlines() if not l.startswith("@@progress ")
                         and "possibly delisted" not in l and not l.startswith("$"))[-6000:]
         return {"running": running, "action": cls.action, "started": cls.started, "exit_code": cls.code, "log": log,
+                "stopping": running and cls.stopping, "stopped": not running and cls.stopping and not failed,
                 "progress": {"session": session, "steps": [{k: v for k, v in st.items() if k != "key"} for st in steps],
                              "fraction": frac}, "error": error}
 
@@ -163,7 +176,8 @@ def _journal(bid: str) -> list[dict]:
     for j in rows:
         k = j["kind"]
         if k == "rebalance":
-            title = f"Monthly rebalance · {len(j.get('weights', {}))} holdings"
+            title = (f"Rebalanced for new settings · {len(j.get('weights', {}))} holdings" if j.get("reason") == "settings"
+                     else f"{str(j.get('reason') or 'monthly').capitalize()} rebalance · {len(j.get('weights', {}))} holdings")
             detail = f"{month(j.get('signal_month'))} FinCatch signal · {j.get('turnover', 0):.0%} turnover"
         elif k == "exit":
             title = f"Sold {', '.join(j.get('exits', []))}" + (f" · bought {', '.join(j['replacements'])}" if j.get("replacements") else " · held as cash")
@@ -173,6 +187,12 @@ def _journal(bid: str) -> list[dict]:
             conv = f" · conviction {j.get('conviction')}/5" if j.get("conviction") else ""
             title = f"{j.get('ticker')} · {j.get('stance')}{conv}"
             detail = j.get("thesis", "")
+        elif k == "catch_up":
+            n = j.get("sessions", 0)
+            title = f"Caught up {n} trading days"
+            since = date.fromisoformat(j["since"]).strftime("%b %-d") if j.get("since") else "the last update"
+            detail = (f"Prices marked to market from {since} with no trades, then one review of all news since then"
+                      + ("; older news counted for less" if j.get("weighted") else ""))
         elif k == "chain_watch":
             title = f"{j.get('ticker')} · news at customers or suppliers"
             detail = "Logged; no change needed"
@@ -245,6 +265,8 @@ def _cached_closes(tickers: list[str], day: str | None) -> dict[str, float]:
 
 
 def save_books(books: list[dict]) -> None:
+    # starting capital is locked once an index has run: its NAV history is measured from it
+    before = {b.get("id"): b.get("start_nav") for b in _books_spec()["books"]}
     for b in books:
         b["id"] = str(b.get("id", "")).strip().lower()
         for k in ("target_n", "hold_buffer"):
@@ -253,6 +275,8 @@ def save_books(books: list[dict]) -> None:
         for k in ("max_weight", "max_sector_weight", "start_nav", "cost_bps"):
             if k in b:
                 b[k] = float(b[k])
+        if before.get(b["id"]) is not None and _nav(b["id"]):
+            b["start_nav"] = float(before[b["id"]])
     validate(books)
     (HOME / "books.json").write_text(json.dumps({"books": books}, indent=1))
 
@@ -374,6 +398,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"error": "unknown action"}, 400)
                 err = Job.start(body["action"])
                 return self._json({"error": err} if err else Job.status(), 409 if err else 200)
+            if p == "/api/stop":
+                Job.stop()
+                return self._json(Job.status())
             if p == "/api/check":
                 return self._json(check_keys(body))
         except (ValueError, KeyError, TypeError) as e:

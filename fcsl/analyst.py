@@ -47,6 +47,7 @@ class Settings:
     graph_cap: float | None = None    # rank sizing: max exposure to any one customer/supplier hub (fcsl.graph)
     instructions: str = ""            # extra guidance for the agent analyst, set by the index owner (fci app)
     tickers: tuple = ()               # universe "watchlist": the owner's own candidates (fci app)
+    rebalance: str = "monthly"        # how often the live index is rebuilt: weekly | monthly | quarterly (fci app)
     workers: int = 8
 
 
