@@ -1,8 +1,9 @@
 """Direct FinCatch REST client (https://api.fincatch.io/v1, X-API-Key header).
 
 The key is read from the FINCATCH_API_KEY environment variable — never pass it on the
-command line or commit it. Quota (pro tier): 300 req/min, 20,000 req/day; this client
-paces itself under the per-minute limit and never retries a 429 automatically.
+command line or commit it. Plans differ (Free 12/min, Starter 20, Builder 60, Pro 300): the client reads the key's
+own per-minute limit from /usage (a free call) and paces itself under it. A per-minute throttle (429) is waited out and
+retried; a used-up daily allowance stops the run (QuotaError), and the next update carries on after the reset.
 """
 from __future__ import annotations
 
@@ -17,7 +18,9 @@ import urllib.request
 from . import env
 
 BASE = os.environ.get("FINCATCH_BASE_URL", "https://api.fincatch.io/v1")
-MIN_INTERVAL = 60 / 250          # stay safely below 300/min
+MIN_INTERVAL = 60 / 250          # until the key's plan is known: Pro's pace, safely below 300/min
+HEADROOM = 0.85                  # use 85% of the plan's per-minute limit
+THROTTLE_WAITS = (10, 20, 40, 60, 60)   # seconds before retrying a per-minute 429 (or the server's Retry-After)
 
 
 from .quota import QuotaError, looks_like_quota, used_up
@@ -37,15 +40,35 @@ class Client:
         self._last = 0.0
         self.calls = 0
         self._lock = threading.Lock()          # pacing is shared across threads
+        self.limits: dict | None = None        # the key's plan limits, read once from /usage
+        self.interval = MIN_INTERVAL
 
-    def _req(self, method: str, path: str, body: dict | None = None):
+    def _pace(self) -> None:
+        """Learn the key's per-minute limit once (free /usage call) and space calls under it."""
+        if self.limits is not None:
+            return
+        self.limits = {}
+        try:
+            d = self._req("GET", "/usage", _paced=False).get("data") or {}
+            self.limits = {**(d.get("limits") or {}), "tier": d.get("tier")}
+            per_min = int(self.limits.get("per_minute") or 0)
+            if per_min > 0:
+                self.interval = 60 / max(1.0, per_min * HEADROOM)
+        except Exception:  # noqa: BLE001 — unknown plan: keep the default pace
+            pass
+
+    def _req(self, method: str, path: str, body: dict | None = None, _paced: bool = True):
+        if _paced:
+            self._pace()
         data = json.dumps(body).encode() if body is not None else None
         req = urllib.request.Request(f"{BASE}{path}", data=data, method=method, headers={
             "X-API-Key": self.key, "Content-Type": "application/json", "User-Agent": "fcsl-index/0.1"})
-        waits = (5, 15, 45, 90)            # retry dropped connections only; HTTP errors (incl. 429) never
-        for attempt in range(len(waits) + 1):
+        waits = (5, 15, 45, 90)            # retry dropped connections; per-minute 429s have their own waits below
+        throttled = 0
+        attempt = 0
+        while True:
             with self._lock:                  # reserve the next send slot under the per-minute limit
-                slot = max(time.monotonic(), self._last + MIN_INTERVAL)
+                slot = max(time.monotonic(), self._last + (self.interval if _paced else 0))
                 self._last = slot
                 self.calls += 1
             time.sleep(max(0.0, slot - time.monotonic()))
@@ -58,17 +81,30 @@ class Client:
                 except Exception:
                     payload = {"message": e.reason}
                 err = FinCatchError(e.code, payload)
+                gone = e.code != 429 or used_up(str(err))
+                if e.code == 429 and not gone and throttled < len(THROTTLE_WAITS):
+                    # a per-minute throttle: it doesn't use the allowance, so wait it out, slow down, and retry
+                    try:
+                        wait = float(e.headers.get("Retry-After") or THROTTLE_WAITS[throttled])
+                    except (TypeError, ValueError):
+                        wait = THROTTLE_WAITS[throttled]
+                    with self._lock:
+                        self.interval *= 1.5
+                        self._last = max(self._last, time.monotonic() + wait)
+                    throttled += 1
+                    continue
                 if e.code == 429 or (e.code in (402, 403) and looks_like_quota(str(err))):
-                    raise QuotaError("FinCatch", str(err), e.code != 429 or used_up(str(err))) from None
+                    raise QuotaError("FinCatch", str(err), gone) from None
                 raise err from None
             except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
                 if attempt == len(waits):   # surfaced as an API error so callers skip the name, not the run
                     raise FinCatchError(0, {"message": f"network: {getattr(e, 'reason', e)}"}) from None
                 time.sleep(waits[attempt])
+                attempt += 1
 
     # --- endpoints -------------------------------------------------------------
     def usage(self):
-        return self._req("GET", "/usage")
+        return self._req("GET", "/usage", _paced=False)      # free, and how the client learns its pace
 
     def graph(self, template: str, **params):
         return self._req("POST", "/graph/query", {"template": template, "params": params})

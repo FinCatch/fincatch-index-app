@@ -138,7 +138,12 @@
   body.side-off .side { transform: translateX(calc(-100% - 24px)); opacity: 0; visibility: hidden; pointer-events: none;
     transition: transform .42s var(--ease), opacity .3s ease, visibility 0s linear .42s; }
   #expand { transition: opacity .3s ease .12s; } #expand[hidden] { display: grid !important; opacity: 0; width: 0; margin-right: -12px; pointer-events: none; transition: none; }
-  .list { position: relative; display: grid; gap: 2px; }
+  /* the sidebar never outgrows the window: its index list scrolls on its own (header and Update all stay put), and a
+     scroll that reaches the list's end stops there instead of moving the page */
+  .side { max-height: calc(100vh - 88px); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .list { position: relative; display: grid; gap: 2px; align-content: start; min-height: 0; overflow-y: auto;
+    overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(20, 22, 30, .18) transparent; margin: 0 -4px; padding: 0 4px; }
+  .list::-webkit-scrollbar { width: 6px; } .list::-webkit-scrollbar-thumb { background: rgba(20, 22, 30, .18); border-radius: 999px; }
   .list-ind { position: absolute; left: 0; right: 0; top: 0; height: 0; border-radius: 14px; background: var(--glass-strong);
     box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: transform .42s var(--ease), height .42s var(--ease); pointer-events: none; }
   .item { all: unset; position: relative; z-index: 1; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px;
@@ -171,6 +176,7 @@
   .logdlg pre { outline: none; margin: 0; padding: 14px 18px; overflow: auto; font: 11.5px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: var(--text-2); }
   .run-err { font-size: 12.5px; color: var(--neg); }
   .run .eta { font-size: 12px; margin-top: -4px; font-variant-numeric: tabular-nums; }
+  .upsell { font-size: 12px; color: var(--muted); margin-top: -6px; } .upsell a { color: var(--accent); text-decoration: none; font-weight: 500; } .upsell a:hover { text-decoration: underline; }
 
   .pane { min-height: 520px; overflow: clip; }   /* clip, not hidden: hidden would make the pane the scroller and break the sticky Config rail */
   .pane-h { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
@@ -417,7 +423,7 @@
   .more-row { display: block !important; border: 0 !important; }
   @media (max-width: 880px) {
     .savebar { margin-left: -24px; }
-    body.side-off .side { display: none; } .side { width: auto; }
+    body.side-off .side { display: none; } .side { width: auto; max-height: none; } .list { overflow: visible; }
     .shell, .cfg, .cols, .settings, .fields, .cards, .srow, .ucols { grid-template-columns: 1fr; } .srow { gap: 8px; } .side { position: static; } .rail { display: none; }
     .cols > .rule, .settings > .rule { display: none; } .topbar { grid-template-columns: 1fr auto; } .status { display: none; }
     .hold > button { grid-template-columns: 52px minmax(0, 1fr) 46px; } .hold .bar { display: none; } .why > div { padding-left: 0; }
@@ -551,6 +557,12 @@ addEventListener("resize", () => { $$(".seg").forEach(seg); listInd(); });
   new ResizeObserver(draw).observe(document.body); draw();
 })();
 
+/* links out of the app open in the default browser (the server opens only FinCatch and GitHub pages) */
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-open]"); if (!a) return;
+  e.preventDefault(); api("/api/open", { url: a.dataset.open }).catch(() => window.open(a.dataset.open, "_blank"));
+});
+
 /* ---------- collapsible sidebar (remembered on this computer) ---------- */
 function setSide(off) {
   document.body.classList.toggle("side-off", off); $("#expand").hidden = !off;
@@ -568,7 +580,7 @@ try { if (localStorage.getItem("fci.sideOff")) {          // opened hidden: no s
 async function load() {
   S = await api("/api/state"); drafts = clone(S.books); statusBar();
   if (S.keys.FINCATCH_API_KEY) api("/api/usage").then(u => {              // the plan behind the Recommended tag
-    plan = u.tier || null;
+    plan = u.tier || null; planLimits = u.limits || null; runBox();
     if ($("#depth") && rewireDepth) { rewireDepth(); $("#depth-note").textContent = depthNote(); }
   }).catch(() => {});
   $("#ver").textContent = S.version ? `FinCatch Index v${S.version}` : "";
@@ -977,7 +989,7 @@ const RAIL = [{ id: "s-name", t: "Name and status" }, { id: "s-cand", t: "Candid
    key's FinCatch plan (read from /api/usage): Free and Starter -> Light, Builder and Pro -> Full */
 const CALLS = { full: 4, light: 2 };
 const PLAN_NAME = { free: "Free", starter: "Starter", builder: "Builder", pro: "Pro" };
-let plan = null, rewireDepth = null;          // rewireDepth: re-renders the open index's cards (set by wireConfigure)
+let plan = null, planLimits = null, rewireDepth = null;          // rewireDepth: re-renders the open index's cards (set by wireConfigure)
 const recDepth = () => plan ? (["free", "starter"].includes(plan) ? "light" : "full") : null;
 function depthCalls(b, d) { const per = candN(b, b.universe, d); return { per, calls: per * CALLS[d] }; }
 const depthNote = () => `${plan ? `Your FinCatch key is on the ${PLAN_NAME[plan] || plan} plan. ` : ""}Light suits plans with about 100 calls a day; Full needs about 1,000 a day for two indices.`;
@@ -1221,7 +1233,7 @@ function runBox() {
   }
   if (!$("#run .steps")) {
     el.innerHTML = `<div class="run-h"><b id="rt"></b><span class="muted" id="rc2"></span></div><span class="bar"><span id="rb"></span></span>
-      <div class="muted eta" id="reta"></div><ol class="steps" id="rs"></ol>
+      <div class="muted eta" id="reta"></div><div class="upsell" id="upsell" hidden>Feeling slow? <a href="#" data-open="${UPGRADE_URL}">Upgrade here</a></div><ol class="steps" id="rs"></ol>
       <button class="btn ghost sm" id="stop">Stop</button>`;
     $("#stop").onclick = async () => {        // first press: stop after this index; second: stop now
       try { S.job = await api("/api/stop", S.job.stopping ? { now: true } : {}); runBox(); } catch (e) { alert(e.message); } };
@@ -1236,6 +1248,7 @@ function runBox() {
   $("#rc2").textContent = sess && sess.n > 1 ? `${sess.i} of ${sess.n}` : "";
   $("#rb").style.width = `${Math.round((p.fraction ?? 0.03) * 100)}%`;
   $("#reta").textContent = eta(j, p);
+  $("#upsell").hidden = !(plan && plan !== "pro");     // smaller plans are paced by FinCatch's per-minute limit
   const steps = (p.steps || []).slice(-5), list = $("#rs");
   steps.forEach((s, i) => {
     const key = s.label;
@@ -1252,18 +1265,31 @@ let stepT = { key: null, at: 0 };
 // batched downloads: a large-cap rebuild 2.5 min, mostly Yahoo prices for ~900 names; evidence and 40 memos under a minute
 const BUILD_BASE = { bigcap: 4, lenses: 3, screen: 3, watchlist: 1 }, MEMO_SEC = 1;
 const mins = sec => sec < 60 ? "under a minute" : `about ${Math.round(sec / 60)} min`;
+// FinCatch calls a run makes, and how long the key's plan takes to serve them (the engine keeps under 85% of the
+// plan's per-minute limit: Free 12, Starter 20, Builder 60, Pro 300). On small plans that pace sets the run's length.
+const UPGRADE_URL = "https://www.fincatch.io/api/pricing";
+const REVIEW_CALLS = { full: 8, light: 1 };             // per holding, daily review (fcsl.daily.REVIEW_CALLS)
+const paceMin = calls => planLimits?.per_minute ? calls / (planLimits.per_minute * 0.85) : 0;
+function runCalls(j, kind) {
+  const books = j.book ? S.books.filter(x => x.id === j.book) : S.books.filter(x => x.enabled !== false);
+  const review = books.reduce((n, b) => n + (b.target_n ?? DEFAULTS.target_n) * REVIEW_CALLS[b.research === "light" ? "light" : "full"], 0);
+  if (kind === "backtest") { const e = S.estimates?.[j.book]; return e ? e.memos * (e.calls_per_name || 4) : 0; }
+  if (kind === "build") return books.reduce((n, b) => n + (llmOn() ? depthCalls(b, b.research || "full").calls : 0) + 15, 0);
+  return review;
+}
 function usualMinutes(j, steps) {             // measured on this computer when it can be (see server.timings)
   const kind = j.action === "simulate" ? "backtest"
     : j.action === "rebalance" || steps.some(s => /^Building /.test(s.label)) ? "build" : "review";
+  const pace = paceMin(runCalls(j, kind));      // never promise faster than the plan can serve
   const t = S.timings?.[kind], sec = t && ((j.book && t.by_book?.[j.book]) || t.all);
-  if (sec) return Math.max(1, Math.round(sec / 60));
-  if (kind === "backtest") return btMinutes(j.book);
-  if (kind === "build") {                        // first build here: universe screen + evidence + memos
+  if (sec) return Math.max(1, Math.round(Math.max(sec / 60, pace)));
+  if (kind === "backtest") return Math.max(btMinutes(j.book), Math.round(pace));
+  if (kind === "build") {                        // first build here: universe screen + evidence + memos, at the plan's pace
     const e = j.book && S.estimates?.[j.book], per = e && e.rebalances ? e.memos / e.rebalances : 40;
     const uni = S.books.find(x => x.id === j.book)?.universe;
-    return (BUILD_BASE[uni] || 5) + (llmOn() ? Math.round(per * MEMO_SEC / 60) : 0);
+    return Math.round((BUILD_BASE[uni] || 5) + (llmOn() ? per * MEMO_SEC / 60 : 0) + pace);
   }
-  return 0;
+  return pace >= 1 ? Math.round(pace + 0.5) : 0;
 }
 function eta(j, p) {
   if (!j.started) return "";

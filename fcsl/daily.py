@@ -252,14 +252,22 @@ def _rebuild_calls(s: Settings, state: dict, llm: bool) -> int:
     return (per * (2 if s.light else 4) if llm else 0) + 15
 
 
+def _allowance(fc: Client) -> tuple[int, int] | None:
+    """(calls left today, the plan's daily allowance), from the free usage check; None when unknown."""
+    try:
+        u = fc.usage().get("data") or {}
+        return int(u["today"]["remaining"]), int(u["limits"]["per_day"])
+    except Exception:  # noqa: BLE001 — no usage figures: run as before
+        return None
+
+
 def _fit_budget(fc: Client, rebuild: dict, books: list[str], states: dict) -> dict[str, dict]:
     """The rebuilds to put off until the next update, with why: today's remaining FinCatch calls, after the daily
     reviews, can't cover them. Manual rebuilds go first, then settings changes, then scheduled ones."""
-    try:
-        u = fc.usage().get("data") or {}
-        left, per_day = int(u["today"]["remaining"]), int(u["limits"]["per_day"])
-    except Exception:  # noqa: BLE001 — no usage figures: run as before
+    a = _allowance(fc)
+    if a is None:
         return {}
+    left, per_day = a
     try:
         LLM()
         llm = True
@@ -317,8 +325,15 @@ def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = No
     if reviewing:
         last = min(states[b].get("last_review") or states[b]["last_run"] for b in reviewing)
         since = pd.Timestamp(last).tz_localize("UTC")
-        reviewer = Reviewer(fc, sorted({t for b in reviewing for t in states[b]["positions"]}), since, day, px,
-                            chain_held=sorted({t for b in reviewing if not BOOKS[b].light for t in states[b]["positions"]}))
+        held = sorted({t for b in reviewing for t in states[b]["positions"]})
+        chain_held = sorted({t for b in reviewing if not BOOKS[b].light for t in states[b]["positions"]})
+        if APP_MODE and chain_held and (a := _allowance(fc)) is not None:
+            # customer and supplier news costs ~8 calls a holding; when today's allowance can't cover it, check only
+            # the holdings' own news (1 call each) rather than run out halfway through the review
+            if a[0] < len(held) * REVIEW_CALLS[True] + len(chain_held) * (REVIEW_CALLS[False] - 1):
+                lines.append(f"customer and supplier news skipped today: {a[0]} FinCatch calls left, not enough for it")
+                chain_held = []
+        reviewer = Reviewer(fc, held, since, day, px, chain_held=chain_held)
 
     from .progress import stop_requested
     for b in books:

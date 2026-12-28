@@ -449,6 +449,7 @@ def _run_error(text: str) -> str:
 
 
 _USAGE: dict = {"at": 0.0, "data": None}
+OPEN_OK = ("https://www.fincatch.io/", "https://console.fincatch.io/", "https://github.com/FinCatch/")   # /api/open
 
 
 def usage() -> dict:
@@ -579,6 +580,12 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/stop":
                 Job.stop_now() if body.get("now") else Job.stop()
                 return self._json(Job.status())
+            if p == "/api/open":                       # a link out of the app, in the default browser
+                url = str(body.get("url") or "")
+                if not url.startswith(OPEN_OK):
+                    return self._json({"error": "That link can't be opened from the app."}, 400)
+                webbrowser.open(url)
+                return self._json({"ok": True})
             if p == "/api/check":
                 return self._json(check_keys(body))
         except (ValueError, KeyError, TypeError) as e:
