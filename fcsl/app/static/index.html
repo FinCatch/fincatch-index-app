@@ -176,6 +176,9 @@
   .logdlg pre { outline: none; margin: 0; padding: 14px 18px; overflow: auto; font: 11.5px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: var(--text-2); }
   .run-err { font-size: 12.5px; color: var(--neg); }
   .run .eta { font-size: 12px; margin-top: -4px; font-variant-numeric: tabular-nums; }
+  .upd { font-size: 12.5px; color: var(--text-2); text-align: center; line-height: 1.45; } .upd a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .upd a:hover { text-decoration: underline; } .upd.ok { color: var(--pos); } .upd.bad { color: var(--neg); }
+  .upd .ico.spin { position: relative; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
   .upsell { font-size: 12px; color: var(--muted); margin-top: -6px; } .upsell a { color: var(--accent); text-decoration: none; font-weight: 500; } .upsell a:hover { text-decoration: underline; }
 
   .pane { min-height: 520px; overflow: clip; }   /* clip, not hidden: hidden would make the pane the scroller and break the sticky Config rail */
@@ -202,6 +205,7 @@
   .tip { position: absolute; pointer-events: none; display: none; padding: 8px 11px; border-radius: 12px; font-size: 12.5px; line-height: 1.5;
     white-space: nowrap; background: var(--glass-strong); border: 1px solid var(--edge); box-shadow: var(--shadow);
     -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: left .1s ease-out; }
+  .bm { cursor: help; border-bottom: 1px dotted var(--hair); }
   .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin-top: 8px; }
   .legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
   .cols { display: grid; grid-template-columns: 1.2fr 1px 1fr; gap: 24px; }
@@ -383,6 +387,25 @@
   .pdesc { margin: 8px 2px 0; font-size: 12.5px; color: var(--muted); }
   .sfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 26px; border-top: 1px solid var(--hair); }
   .usage { margin-top: 18px; padding: 18px 26px 20px; }
+  .sl-i { display: inline-grid; width: 15px; height: 15px; vertical-align: -2px; margin-right: 7px; } .sl-i svg { width: 15px; height: 15px; }
+  .adv { font-size: 12.5px; color: var(--text-2); text-decoration: none; } .adv:hover { color: var(--text-1); text-decoration: underline; }
+  .pdesc a { color: var(--accent); text-decoration: none; font-weight: 500; } .pdesc a:hover { text-decoration: underline; }
+  .tkline { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .tkline .btn { padding: 0 4px; }
+  /* the link form: dropdown, amount and buttons share one height (the app's 37px field) */
+  .iblinkf select { -webkit-appearance: none; appearance: none; height: 37px; box-sizing: border-box; font: 14px var(--num); color: var(--text-1);
+    background: var(--glass-strong) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%2371717a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 12px; border: 1px solid var(--edge); border-radius: 12px; padding: 0 34px 0 12px; width: 100%; }
+  .iblinkf input { height: 37px; box-sizing: border-box; } .iblinkf .btn { height: 37px; padding-top: 0; padding-bottom: 0; }
+  .ibok { color: var(--pos); font-size: 13px; } .ibbad { color: var(--neg); font-size: 13px; }
+  .ib-h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; } .ib-h h4 { margin: 0 0 12px; } .ib-act { margin-left: auto; display: flex; gap: 4px; }
+  .ibempty { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--text-2); }
+  .ibempty .btn, .ib-act .btn { flex: none; white-space: nowrap; }
+  .iblinkf { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto auto auto; gap: 10px; align-items: end; margin: 12px 0 6px; }
+  .ibstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .ibstats span { display: block; font-size: 11.5px; color: var(--muted); } .ibstats b { font-size: 15px; font-weight: 600; }
+  .ibt { width: 100%; border-collapse: collapse; font-size: 13px; } .ibt th { text-align: left; font-weight: 500; font-size: 11.5px; color: var(--muted); padding: 0 8px 6px 0; }
+  .ibt td { padding: 6px 8px 6px 0; border-top: 1px solid var(--hair); } .ibt .r { text-align: right; } .ibt .tag { margin: 0; }
+  .ibsend { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; } .ibsend .btn { flex: none; }
+  #ibsent { margin-top: 10px; }
   .uh { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; } .uh b { font-size: 13.5px; }
   .ucols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
   .ubig { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; } .ubig b { font-size: 26px; font-weight: 600; letter-spacing: -.02em; } .ubig span { color: var(--text-2); font-size: 13px; }
@@ -424,6 +447,7 @@
   @media (max-width: 880px) {
     .savebar { margin-left: -24px; }
     body.side-off .side { display: none; } .side { width: auto; max-height: none; } .list { overflow: visible; }
+    .iblinkf, .ibstats { grid-template-columns: 1fr 1fr; } .ibempty, .ibsend { flex-direction: column; align-items: stretch; }
     .shell, .cfg, .cols, .settings, .fields, .cards, .srow, .ucols { grid-template-columns: 1fr; } .srow { gap: 8px; } .side { position: static; } .rail { display: none; }
     .cols > .rule, .settings > .rule { display: none; } .topbar { grid-template-columns: 1fr auto; } .status { display: none; }
     .hold > button { grid-template-columns: 52px minmax(0, 1fr) 46px; } .hold .bar { display: none; } .why > div { padding-left: 0; }
@@ -557,6 +581,139 @@ addEventListener("resize", () => { $$(".seg").forEach(seg); listInd(); });
   new ResizeObserver(draw).observe(document.body); draw();
 })();
 
+/* ---------- Interactive Brokers: connect in Settings; link an index to an account; review and send its rebalance
+   (paper accounts only, market-on-close). The server and fcsl/broker.py enforce the same rules as this page. */
+let IB = null, ibAccounts = null;               // /api/broker (settings and links); accounts from the last Connect
+const ibPaper = id => String(id).toUpperCase().startsWith("DU");
+const ibTag = id => `<span class="tag ${ibPaper(id) ? "rec" : "warn"}">${ibPaper(id) ? "Paper" : "Live · read-only"}</span>`;
+async function ibLoad() { if (!IB) IB = await api("/api/broker"); return IB; }
+// Settings: Interactive Brokers Off / On. The app finds IB Gateway (recommended) or TWS on this computer by itself
+// (fcsl.broker AUTO_PORTS); address, port and client ID sit under Advanced for setups that changed them.
+const IB_GATEWAY_URL = "https://www.interactivebrokers.com/en/trading/ibgateway-stable.php";
+const IB_DESC = {
+  off: "No broker connection. Indices run as paper portfolios inside the app.",
+  on: `Connects to IB Gateway on this computer (TWS works too). Start it, log in, and turn on Configure › Settings › API › Settings › Enable ActiveX and Socket Clients. The app never sees your IBKR password. <a href="#" data-open="${IB_GATEWAY_URL}">Get IB Gateway</a>`,
+};
+let ibOn = false, ibAdv = false;
+function ibFromSettings() { ibOn = !!IB?.settings?.enabled; ibAdv = false; }
+function ibRows() {
+  if (!ibOn) return "";
+  const st = IB?.settings || {}, port = st.port === "auto" || st.port == null ? "" : st.port;
+  if (!ibAdv) return `<div class="srow"><div class="sl"></div><div class="sc"><a href="#" class="adv" id="ibadv">Advanced: address, port and client ID</a></div></div>`;
+  return `<div class="srow"><div class="sl">Address</div><div class="sc"><input id="ibhost" type="text" value="${esc(st.host || "127.0.0.1")}" spellcheck="false"></div></div>
+    <div class="srow"><div class="sl">Port<small>Leave empty to find IB Gateway or TWS automatically</small></div><div class="sc"><input id="ibport" type="number" min="1" max="65535" placeholder="Automatic" value="${esc(port)}"></div></div>
+    <div class="srow"><div class="sl">Client ID<small>Change only if another app uses ${esc(st.client_id ?? 17)}</small></div><div class="sc"><input id="ibcid" type="number" min="0" max="999" value="${esc(st.client_id ?? 17)}"></div></div>`;
+}
+function ibForm() {                              // what's on screen, as the server's settings
+  const st = IB?.settings || {}, port = $("#ibport") ? $("#ibport").value.trim() : (st.port ?? "auto");
+  return { enabled: ibOn, host: $("#ibhost")?.value.trim() || st.host || "127.0.0.1",
+           port: port === "" ? "auto" : port === "auto" ? "auto" : +port, client_id: +($("#ibcid")?.value || st.client_id || 17) };
+}
+async function loadIbBook(b) {
+  const el = $("#ibbook"); if (!el) return;
+  await ibLoad().catch(() => {});
+  if (!IB?.settings?.enabled) { el.remove(); return; }       // Interactive Brokers is off in Settings
+  const link = IB?.links?.[b.id];
+  if (!link) {
+    el.innerHTML = `<div class="ib-h"><h4>Interactive Brokers</h4></div>
+      <div class="ibempty"><span>Trade this index in an IBKR account: the app works out the orders, you review them, and they go to your paper account at the close.</span>
+        <button class="btn ghost sm" id="iblink">Link an account</button></div><div id="iblinkform"></div>`;
+    $("#iblink").onclick = () => { $("#iblink").hidden = true; ibLinkForm(b); };
+    return;
+  }
+  el.innerHTML = `<div class="ib-h"><h4>Interactive Brokers</h4><span class="muted">${esc(link.account)} ${ibTag(link.account)} · manages ${money(link.allocation)}</span>
+      <span class="ib-act"><button class="btn text sm" id="ibrefresh">Refresh</button><button class="btn text sm" id="ibchange">Change</button></span></div>
+    <div id="ibbody"><div class="muted">Reading your IBKR account…</div></div><div id="iblinkform"></div>`;
+  $("#ibchange").onclick = () => ibLinkForm(b, link);
+  $("#ibrefresh").onclick = () => loadIbBook(b);
+  let r; try { r = await api(`/api/broker/book/${encodeURIComponent(b.id)}`); } catch (e) { r = { error: e.message }; }
+  if (curBook()?.id !== b.id || !$("#ibbody")) return;
+  if (r.error) { $("#ibbody").innerHTML = `<div class="ibbad">${esc(r.error)}</div>`; return; }
+  const pl = r.plan, sm = r.account.summary || {}, paper = ibPaper(link.account), n = pl.orders.length;
+  $("#ibbody").innerHTML = `<div class="ibstats"><div><span>Account value</span><b>${money(sm.net_liquidation)}</b></div><div><span>Cash</span><b>${money(sm.cash)}</b></div>
+      <div><span>Buys</span><b>${money(pl.buy_value)}</b></div><div><span>Sells</span><b>${money(pl.sell_value)}</b></div></div>
+    ${n ? `<table class="ibt"><thead><tr><th>Order</th><th>Ticker</th><th class="r">Shares</th><th class="r">≈ Value</th><th class="r">Index holds → target</th></tr></thead><tbody>
+      ${pl.orders.map(o => `<tr><td><span class="tag ${o.action === "BUY" ? "rec" : "warn"}">${o.action === "BUY" ? "Buy" : "Sell"}</span></td><td><b>${esc(o.ticker)}</b></td>
+        <td class="r">${o.qty}</td><td class="r">${money(o.value)}</td><td class="r muted">${o.index_qty} → ${o.target_qty}</td></tr>`).join("")}</tbody></table>`
+      : `<div class="note">This index's part of the account already matches its weights. Nothing to send.</div>`}
+    ${pl.skipped?.length ? `<small class="muted">No price yet for ${esc(pl.skipped.join(", "))}; left out.</small>` : ""}
+    ${n ? (paper ? `<div class="ibsend"><small class="muted">Market-on-close orders fill at today's closing price if sent before about ${esc(IB.moc_cutoff)} New York time, otherwise at the next close. The index only ever sells shares it bought.</small>
+        <button class="btn primary" id="ibsend">Send ${plural(n, "order")} to paper account</button></div>`
+      : `<div class="note">Live accounts are read-only in this version: place these orders yourself in TWS if you want them.</div>`) : ""}
+    <div id="ibsent"></div>`;
+  $("#ibsend") && ($("#ibsend").onclick = async () => {
+    const lines = pl.orders.map(o => `${o.action === "BUY" ? "Buy" : "Sell"} ${o.qty} ${o.ticker} (≈ ${money(o.value)})`).join("\n");
+    if (!confirm(`Send these ${plural(n, "market-on-close order")} to paper account ${link.account}?\n\n${lines}`)) return;
+    const btn = $("#ibsend"); btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const res = await api("/api/broker/send", { book: b.id, orders: pl.orders });
+      const bad = res.sent.filter(o => o.status === "rejected");
+      $("#ibsent").innerHTML = `<div class="ibok">Sent ${plural(res.sent.length - bad.length, "order")} to ${esc(res.account)}; they fill at the close.${
+        bad.length ? ` Not sent: ${bad.map(o => `${esc(o.ticker)} (${esc(o.detail)})`).join(", ")}.` : ""}</div>`;
+      btn.textContent = "Sent";
+    } catch (e) { $("#ibsent").innerHTML = `<div class="ibbad">${esc(e.message)}</div>`; btn.disabled = false; btn.textContent = `Send ${plural(n, "order")} to paper account`; }
+  });
+}
+async function ibLinkForm(b, link) {
+  const f = $("#iblinkform"); f.innerHTML = `<div class="muted">Connecting to IBKR…</div>`;
+  let accts = ibAccounts;
+  if (!accts) {
+    try { const st = (await ibLoad()).settings; accts = ibAccounts = (await api("/api/broker/check", st)).accounts; }
+    catch (e) { f.innerHTML = `<div class="ibbad">${esc(e.message)} <a data-goto="settings">Check the IBKR settings</a>.</div>`; $$("[data-goto]", f).forEach(a => a.onclick = () => showView("settings")); return; }
+  }
+  f.innerHTML = `<div class="iblinkf"><label>Account<select id="ibacct">${accts.map(a => `<option value="${esc(a.id)}" ${link?.account === a.id ? "selected" : ""}>${esc(a.id)} · ${a.paper ? "Paper" : "Live (read-only)"}</option>`).join("")}</select></label>
+    <label>Amount this index manages (USD)<input type="number" id="iballoc" min="1" step="1000" value="${link?.allocation || b.start_nav || 100000}"></label>
+    <button class="btn primary sm" id="ibsave">Save</button>${link ? `<button class="btn text sm" id="ibunlink">Unlink</button>` : ""}<button class="btn text sm" id="ibcancel">Cancel</button></div>
+    <small class="muted">The index buys and sells within this amount, in whole shares, keeping 1% as cash. Other positions in the account are never touched.</small>`;
+  const save = async acct => {
+    try { IB = await api("/api/broker/link", { book: b.id, account: acct, allocation: +$("#iballoc").value }); loadIbBook(b); }
+    catch (e) { f.insertAdjacentHTML("beforeend", `<div class="ibbad">${esc(e.message)}</div>`); }
+  };
+  $("#ibsave").onclick = () => save($("#ibacct").value);
+  $("#ibunlink") && ($("#ibunlink").onclick = () => save(""));
+  $("#ibcancel").onclick = () => { f.innerHTML = ""; $("#iblink") && ($("#iblink").hidden = false); };
+}
+
+/* ---------- app updates (fcsl/app/updater.py): a notice when a newer release is out, one click to install it; with
+   "Update automatically" on, it installs when the app opens. Never during a run. */
+let UPD = null, updPoll = null;
+const DOWNLOAD_URL = "https://www.fincatch.io/findex/download";
+let updAuto = null;                                          // Settings: the choice on screen until Save
+const updDesc = () => (updAuto ?? UPD?.auto) ? "New versions install when the app opens, never during an update. Your indices and settings are kept."
+  : `The app tells you when a new version is out, and installs it when you click Update now.${UPD?.available ? ` Version ${esc(UPD.latest)} is ready.` : ""}`;
+async function checkUpdate(force) {
+  try { UPD = await api("/api/update" + (force ? "?force=1" : "")); } catch { return; }
+  if (UPD.available && UPD.auto && UPD.method !== "none" && UPD.state === "idle" && !S.job?.running) return startUpdate();
+  if (!S.job?.running) runBox();
+}
+function updHtml() {
+  const u = UPD; if (!u) return "";
+  if (u.state === "working" || u.state === "installing") return `<div class="upd"><span class="ico spin"></span>Updating to ${esc(u.version)}…${u.method === "windows" ? " The app reopens when it's done." : ""}</div>`;
+  if (u.state === "done") return `<div class="upd ok">Updated to ${esc(u.version)}. <a href="#" id="updrestart">Restart now</a></div>`;
+  if (u.state === "failed") return `<div class="upd bad">${esc(u.error || "The update didn't finish.")} <a href="#" id="updgo">Try again</a></div>`;
+  if (!u.available) return "";
+  return u.method === "none"
+    ? `<div class="upd">Version ${esc(u.latest)} is out. <a href="#" data-open="${DOWNLOAD_URL}">Download</a></div>`
+    : `<div class="upd">Version ${esc(u.latest)} is ready. <a href="#" id="updgo">Update now</a>${u.notes ? ` · <a href="#" data-open="${esc(u.notes)}">What's new</a>` : ""}</div>`;
+}
+function wireUpd() {
+  $("#updgo") && ($("#updgo").onclick = e => { e.preventDefault(); startUpdate(); });
+  $("#updrestart") && ($("#updrestart").onclick = async e => { e.preventDefault(); e.target.textContent = "Restarting…"; try { await api("/api/update/restart", {}); } catch {} });
+}
+async function startUpdate() {
+  try { UPD = { ...UPD, ...(await api("/api/update/apply", {})) }; }
+  catch (e) { UPD = { ...UPD, state: "failed", error: e.message }; runBox(); return; }
+  runBox(); clearInterval(updPoll);
+  updPoll = setInterval(async () => {                       // until Homebrew is done (Windows: the app closes itself)
+    try { UPD = await api("/api/update"); } catch { return; }
+    if (UPD.state !== "working" && UPD.state !== "installing") {
+      clearInterval(updPoll);
+      if (UPD.state === "done" && UPD.auto) { await api("/api/update/restart", {}).catch(() => {}); return; }
+    }
+    if (!S.job?.running) runBox();
+  }, 3000);
+}
+
 /* links out of the app open in the default browser (the server opens only FinCatch and GitHub pages) */
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-open]"); if (!a) return;
@@ -579,6 +736,8 @@ try { if (localStorage.getItem("fci.sideOff")) {          // opened hidden: no s
 /* ---------- boot ---------- */
 async function load() {
   S = await api("/api/state"); drafts = clone(S.books); statusBar();
+  await ibLoad().catch(() => {}); ibFromSettings();             // Interactive Brokers settings, before Settings renders
+  setTimeout(() => checkUpdate(), 1500); setInterval(() => checkUpdate(), 3 * 3600 * 1000);   // app updates
   if (S.keys.FINCATCH_API_KEY) api("/api/usage").then(u => {              // the plan behind the Recommended tag
     plan = u.tier || null; planLimits = u.limits || null; runBox();
     if ($("#depth") && rewireDepth) { rewireDepth(); $("#depth-note").textContent = depthNote(); }
@@ -708,10 +867,15 @@ function btOffer(b) {
     <button class="btn ghost runbt">Run backtest</button></div>`;
 }
 const showBt = () => { try { return localStorage.getItem("fci.bt") !== "0"; } catch { return true; } };
+function btBench(bt) {                           // the index's own benchmark over the backtest (from its rows if not stored)
+  const t = BENCH.ticker, stored = bt.bench?.[t]?.total_return, rows = (bt.rows || []).filter(r => r[t] != null);
+  const r = stored ?? (rows.length > 1 ? rows[rows.length - 1][t] / rows[0][t] - 1 : null);
+  return r == null ? "" : ` · <span title="${esc(benchTitle(BENCH))}">${esc(t)} ${pct(r)}</span>`;
+}
 function btSummary(bt, toggle) {
   const s = bt.stats || {}, again = bt.stale || !bt.complete;
   return `<div class="btsum">${toggle ? `<label class="btshow"><input type="checkbox" id="btshow" ${showBt() ? "checked" : ""}>Show backtest on chart</label>` : ""}<div><span class="tag bt">Backtest</span><b class="${s.total_return < 0 ? "neg" : "pos"}">${pct(s.total_return)}</b> from ${esc(fmtDate(bt.from))} to ${esc(fmtDate(bt.to))}
-      · SPY ${pct(bt.bench?.SPY?.total_return)} · QQQ ${pct(bt.bench?.QQQ?.total_return)} · worst drop ${pct(s.max_drawdown)}
+      · SPY ${pct(bt.bench?.SPY?.total_return)}${btBench(bt)} · worst drop ${pct(s.max_drawdown)}
       ${bt.stale ? `· <span class="warn">settings changed since</span>` : !bt.complete ? `· <span class="warn">stopped early</span>` : ""}
       ${again ? `<button class="btn text runbt">Run again</button>` : ""}</div>
     <small>${BT_NOTE}${bt.weekly_as_monthly ? " FinCatch signals are monthly, so weekly rebuilds were simulated monthly." : ""}</small></div>`;
@@ -729,11 +893,12 @@ function wireBacktest(b) {
   headCtl();
 }
 function overviewHtml(b, d) {
+  BENCH = d.benchmark || { ticker: "QQQ", name: "Nasdaq-100" };
   const s = d.summary || {}, day1 = d.nav.length < 2, start = b.start_nav || d.nav[0]?.nav;
   const vs = (k, v) => v == null ? "" : ` · ${k} <b>${pct(v)}</b>`;
   return `<div class="section">
       <div class="hero"><div><div class="big">${money(s.nav)}</div>
-        <div class="delta">${day1 ? `Started ${fmtDate(s.since)} with ${money(start)}` : `<b class="${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</b> since ${fmtDate(s.since)}${vs("SPY", s.SPY)}${vs("QQQ", s.QQQ)}`}</div></div>
+        <div class="delta">${day1 ? `Started ${fmtDate(s.since)} with ${money(start)}` : `<b class="${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</b> since ${fmtDate(s.since)}${vs("SPY", s.SPY)}${s[BENCH.ticker] == null ? "" : ` · <span class="bm" title="${esc(benchTitle(BENCH))}">${esc(BENCH.ticker)} <b>${pct(s[BENCH.ticker])}</b></span>`}`}</div></div>
         <div class="stats"><div class="stat"><span>Holdings</span><b>${d.positions.length}</b></div>
           <div class="stat"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div><div class="stat"><span>Updated</span><b>${fmtDate(d.as_of)}</b></div></div></div>
       ${day1 && !d.backtest?.rows?.length ? `<div class="note" style="margin-top:18px">Performance tracking begins after the next market close.</div>` : `<div class="chart" id="chart"></div>`}
@@ -744,13 +909,15 @@ function overviewHtml(b, d) {
       <div><h4>Holdings<span class="count">${d.positions.length}</span></h4><div id="sectors"></div><div id="rows"></div></div>
       <div class="rule"></div>
       <div><div class="act-h"><h4>Activity</h4><div class="seg mini-seg" id="actseg"><button data-a="adj" aria-selected="true">Adjustments</button><button data-a="all" aria-selected="false">All</button></div></div>
-        <ul class="tl fade" id="journal"></ul></div></div></div>`;
+        <ul class="tl fade" id="journal"></ul></div></div></div>
+    <div class="section ib" id="ibbook"></div>`;
 }
 function wireOverview(b, d) {
   const chart = () => $("#chart") && drawChart($("#chart"), d.nav, b.name, showBt() ? d.backtest?.rows || [] : []);
   chart();
   if ($("#btshow")) $("#btshow").onchange = e => { try { localStorage.setItem("fci.bt", e.target.checked ? "1" : "0"); } catch {} chart(); };
   wireBacktest(b);
+  loadIbBook(b);
   holdings(d);
   if ($("#gbody")) drawNetwork($("#gbody"), d);
   // one row per day: a headline for the day's most important event, counts, and the details on expand
@@ -820,19 +987,21 @@ function wireOverview(b, d) {
     swap($("#journal"), html(), wire);
   });
 }
+let BENCH = { ticker: "QQQ", name: "Nasdaq-100" };       // the open index's second benchmark (server: _benchmark)
+const benchTitle = bm => `${bm.name} (${bm.ticker})${bm.reason ? `: ${bm.reason}` : ""}${bm.method === "llm" ? " Chosen by the AI analyst." : bm.method === "rule" ? " Chosen from the index's sector mix." : ""}`;
 function drawChart(el, live, name, bt = []) {
   const rows = [...bt.map(r => ({ ...r, bt: true })), ...live], nb = bt.length, hasLive = live.length > 0;
   if (rows.length < 2) { el.innerHTML = `<div class="note">Performance tracking begins after the next market close.</div>`; return; }
   const W = 1000, H = 250, L = 6, R = 6, T = 10, B = 24;
   const series = [{ k: "nav", label: name, color: "var(--accent)", w: 2.5 }, { k: "SPY", label: "SPY", color: "var(--bench)", w: 1.5, dash: "5 4" },
-                  { k: "QQQ", label: "QQQ", color: "var(--bench-2)", w: 1.5, dash: "2 3" }].filter(s => rows[0][s.k] != null);
+                  { k: BENCH.ticker, label: `${BENCH.ticker} · ${BENCH.name}`, color: "var(--bench-2)", w: 1.5, dash: "2 3" }].filter(s => rows.some(r => r[s.k] != null));
   const vals = rows.flatMap(r => series.map(s => r[s.k]).filter(x => x != null));
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.1 || hi * 0.01; lo -= pad; hi += pad;
   const X = i => L + i * (W - L - R) / (rows.length - 1), Y = v => T + (hi - v) * (H - T - B) / (hi - lo);
   const every = Math.max(1, Math.ceil(rows.length / 6));
   const path = (k, a = 0, z = rows.length) => rows.slice(a, z).map((r, i) => `${i ? "L" : "M"}${X(a + i).toFixed(1)},${Y(r[k]).toFixed(1)}`).join("");
   const j = hasLive ? nb : rows.length - 1;          // where the backtest ends (the live start, or the end)
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of ${esc(name)} against SPY and QQQ${nb ? ", with a simulated backtest before the live record" : ""}">
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Value of ${esc(name)} against SPY and ${esc(BENCH.ticker)}${nb ? ", with a simulated backtest before the live record" : ""}">
     <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient>
     <clipPath id="reveal"><rect x="0" y="0" width="0" height="${H}"><animate attributeName="width" from="0" to="${W}" dur=".9s" fill="freeze" calcMode="spline" keySplines=".32 .72 0 1"/></rect></clipPath></defs>
     ${nb ? `<rect x="${X(0)}" y="${T}" width="${X(j) - X(0)}" height="${H - B - T}" fill="var(--track)" rx="6"/>
@@ -1039,7 +1208,8 @@ function configureHtml(b) {
         <div class="cards">${Object.entries(UNIV).map(([k, u]) => `<button class="opt" data-u="${k}" aria-pressed="${b.universe === k}"><b>${u.t}</b><small>${esc(univDesc(b, k))}</small></button>`).join("")}</div>
         <div class="collapse ${b.universe === "watchlist" ? "open" : ""}" id="wl"><div>
           <div class="chips-in" id="chips">${(b.tickers || []).map(chip).join("")}<input id="tkin" placeholder="Type or paste tickers, e.g. AAPL, MSFT" autocomplete="off" spellcheck="false"></div>
-          <div class="muted" style="margin-top:6px"><span id="tkn">${(b.tickers || []).length}</span> tickers · Enter or comma to add · 2 to 100</div></div></div></div>
+          <div class="muted tkline" style="margin-top:6px"><span><span id="tkn">${(b.tickers || []).length}</span> tickers · Enter or comma to add · 2 to 100</span>
+            <button class="btn text sm" id="tkimport" title="Add the stocks held in an Interactive Brokers account" ${IB?.settings?.enabled ? "" : "hidden"}>Import from IBKR</button></div><div id="tkimsg"></div></div></div></div>
       <div class="section" id="s-depth"><h4>Research depth</h4>
         <div class="cards" id="depth">${depthCards(b)}</div>
         <div class="muted" style="margin-top:8px" id="depth-note">${depthNote()}</div></div>
@@ -1116,6 +1286,22 @@ function wireConfigure(b) {
   // tickers: chips added and removed individually
   b.tickers = b.tickers || [];
   const tk = $("#tkin");
+  ibLoad().then(() => { $("#tkimport") && ($("#tkimport").hidden = !IB?.settings?.enabled); }).catch(() => {});
+  $("#tkimport").onclick = async () => {          // an IBKR account's US stock positions become watchlist tickers
+    const btn = $("#tkimport"), msg = $("#tkimsg"); btn.disabled = true; btn.textContent = "Reading IBKR…"; msg.innerHTML = "";
+    try {
+      const accts = ibAccounts || (ibAccounts = (await api("/api/broker/check", (await ibLoad()).settings)).accounts);
+      let acct = accts[0].id;
+      if (accts.length > 1) { acct = prompt(`Import positions from which account?\n${accts.map(a => a.id).join(", ")}`, acct); if (!acct) throw new Error(""); }
+      const r = await api(`/api/broker/account/${encodeURIComponent(acct.trim())}`);
+      if (r.error) throw new Error(r.error);
+      const tk = Object.keys(r.positions || {});
+      if (!tk.length) throw new Error(`${acct} holds no US stocks to import.`);
+      const before = (b.tickers || []).length; add(tk.join(","));
+      msg.innerHTML = `<small class="ibok">Added ${plural((b.tickers || []).length - before, "ticker")} from ${esc(acct)}.</small>`;
+    } catch (e) { if (e.message) msg.innerHTML = `<small class="ibbad">${esc(e.message)} <a data-goto="settings">IBKR settings</a></small>`; $$("[data-goto]", msg).forEach(a => a.onclick = () => showView("settings")); }
+    btn.disabled = false; btn.textContent = "Import from IBKR";
+  };
   const add = raw => {
     raw.split(/[\s,;]+/).map(x => x.trim().toUpperCase()).filter(x => /^[A-Z0-9][A-Z0-9.\-]{0,9}$/.test(x) && !b.tickers.includes(x)).forEach(x => {
       b.tickers.push(x); tk.insertAdjacentHTML("beforebegin", chip(x)); wireChip(tk.previousElementSibling);
@@ -1226,9 +1412,10 @@ function runBox() {
       ${j.stopped ? `<div class="muted" style="text-align:center">${j.action === "simulate" ? "Backtest stopped. Run it again to continue where it left off."
         : j.stopped_now ? "Stopped. The index it was on stays as of its last update; the next update redoes it."
         : "Stopped. The next update picks up where it left off."}</div>` : ""}
+      ${updHtml()}
       <button class="btn primary" id="go" ${S.keys.FINCATCH_API_KEY && active ? "" : "disabled"}>Update all</button>
       <div class="muted" style="text-align:center">${!active && S.books.length ? "Every index is paused" : last ? `Last updated ${fmtDate(last)}` : "Not run yet"}</div>`;
-    $("#go").onclick = runDaily; $("#log") && ($("#log").onclick = () => showLog());
+    $("#go").onclick = runDaily; $("#log") && ($("#log").onclick = () => showLog()); wireUpd();
     lockRunButtons(); return;
   }
   if (!$("#run .steps")) {
@@ -1358,6 +1545,7 @@ const ICONS = {
     <path fill="url(#gm)" d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10z"/></svg>`,
   anthropic: `<svg viewBox="0 0 24 24"><g stroke="#d97757" stroke-width="2.4" stroke-linecap="round">${[0, 30, 60, 90, 120, 150].map(a => `<line x1="12" y1="3.5" x2="12" y2="20.5" transform="rotate(${a} 12 12)"/>`).join("")}</g></svg>`,
   openai: `<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6">${[0, 60, 120, 180, 240, 300].map(a => `<rect x="9.2" y="3.2" width="5.6" height="10" rx="2.8" transform="rotate(${a} 12 12)"/>`).join("")}</g></svg>`,
+  ibkr: `<svg viewBox="0 0 24 24" role="img" aria-label="Interactive Brokers"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#d71920"/><text x="12" y="16.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="800" fill="#fff" letter-spacing="-.3" aria-hidden="true">IB</text></svg>`,
 };
 const PNAME = { none: "None", gemini: "Gemini", anthropic: "Claude", openai: "OpenAI-compatible" };
 const PDESC = { none: "Indices use their universe's own order: size for large caps, FinCatch's signal for news, your order for a watchlist.",
@@ -1412,12 +1600,23 @@ function renderSettings() {
             <p class="pdesc fade" id="pdesc">${PDESC[prov]}</p></div></div>
         <div class="fade" id="prows">${provRows()}</div>
       </div>
+      <div class="sgroup">
+        <div class="srow"><div class="sl"><span class="sl-i">${ICONS.ibkr}</span>Interactive Brokers<small>Optional · trade an index in your IBKR account</small></div>
+          <div class="sc"><div class="seg pseg" id="ibseg"><button data-ib="off" aria-selected="${!ibOn}">Off</button><button data-ib="on" aria-selected="${ibOn}">On</button></div>
+            <p class="pdesc fade" id="ibdesc">${IB_DESC[ibOn ? "on" : "off"]}</p></div></div>
+        <div class="fade" id="ibrows">${ibRows()}</div>
+      </div>
+      <div class="sgroup">
+        <div class="srow"><div class="sl">App updates<small>Version ${esc(S.version || "")}</small></div>
+          <div class="sc"><div class="seg pseg" id="updseg"><button data-u="off" aria-selected="${!UPD?.auto}">Ask first</button><button data-u="on" aria-selected="${!!UPD?.auto}">Update automatically</button></div>
+            <p class="pdesc" id="upddesc">${updDesc()}</p></div></div>
+      </div>
       <div class="sfoot"><button class="btn ghost" id="check">Test connection</button>
         <div style="display:flex;gap:8px;align-items:center"><span class="msg" id="smsg"></span><button class="btn ghost" id="sdiscard" hidden>Discard</button><button class="btn primary" id="ssave" hidden>Save</button></div></div>
     </section>
     <div class="results" id="results"></div>
     <section class="glass usage" id="usage"><div class="muted">Loading FinCatch usage…</div></section>`;
-  requestAnimationFrame(() => seg($("#provseg")));
+  requestAnimationFrame(() => { seg($("#provseg")); seg($("#ibseg")); seg($("#updseg")); });
   wireSettings();
 }
 function wireSettings() {
@@ -1434,7 +1633,21 @@ function wireSettings() {
     $$("#provseg button").forEach(x => x.setAttribute("aria-selected", x.dataset.p === prov)); seg($("#provseg"));
     swap($("#pdesc"), PDESC[prov]); swap($("#prows"), provRows(), wireKeys); dirtyS();
   });
-  $("#sdiscard").onclick = () => renderSettings();
+  const wireIb = () => {
+    $("#ibadv") && ($("#ibadv").onclick = e => { e.preventDefault(); ibAdv = true; swap($("#ibrows"), ibRows(), wireIb); });
+    $$("#ibrows input").forEach(i => i.oninput = dirtyS);
+  };
+  $$("#ibseg button").forEach(o => o.onclick = () => {
+    const on = o.dataset.ib === "on"; if (on === ibOn) return; ibOn = on;
+    $$("#ibseg button").forEach(x => x.setAttribute("aria-selected", (x.dataset.ib === "on") === ibOn)); seg($("#ibseg"));
+    swap($("#ibdesc"), IB_DESC[ibOn ? "on" : "off"]); swap($("#ibrows"), ibRows(), wireIb); dirtyS();
+  });
+  wireIb();
+  $$("#updseg button").forEach(o => o.onclick = () => {
+    const on = o.dataset.u === "on"; if (on === (updAuto ?? !!UPD?.auto)) return; updAuto = on;
+    $$("#updseg button").forEach(x => x.setAttribute("aria-selected", (x.dataset.u === "on") === on)); seg($("#updseg")); $("#upddesc").innerHTML = updDesc(); dirtyS();
+  });
+  $("#sdiscard").onclick = () => { ibFromSettings(); updAuto = null; renderSettings(); };
   $("#ssave").onclick = async () => {
     const body = { LLM_PROVIDER: prov };
     if ($("#fc").value.trim()) body.FINCATCH_API_KEY = $("#fc").value.trim();
@@ -1444,16 +1657,27 @@ function wireSettings() {
       if (prov === "openai") body.OPENAI_BASE_URL = $("#url").value.trim() || "https://api.openai.com/v1";
     }
     try {
+      const ib = ibForm(), cur = IB?.settings || {};
+      const ibChanged = ib.enabled !== !!cur.enabled || (ib.enabled && (ib.host !== cur.host || String(ib.port) !== String(cur.port ?? "auto") || ib.client_id !== +cur.client_id));
+      if (ibChanged) { IB = await api("/api/broker/settings", ib); ibAccounts = null; }
+      if (updAuto != null && updAuto !== !!UPD?.auto) { await api("/api/update/auto", { on: updAuto }); UPD = { ...UPD, auto: updAuto }; }
+      updAuto = null;
       const job = S.job; S = await api("/api/settings", body); S.job = job; statusBar(); runBox();
-      renderSettings(); $("#smsg").className = "msg ok"; $("#smsg").textContent = "Saved";
+      ibFromSettings(); renderSettings(); $("#smsg").className = "msg ok"; $("#smsg").textContent = "Saved";
       setTimeout(() => $("#smsg") && $("#smsg").textContent === "Saved" && ($("#smsg").textContent = ""), 1800);
-      if (curBook() && mode === "configure") renderBody();
+      if (curBook() && (mode === "configure" || ibChanged)) renderBody();   // the index's IBKR section follows the setting
     } catch (e) { $("#smsg").className = "msg err"; $("#smsg").textContent = e.message; }
   };
   $("#check").onclick = async () => {
     const saved = prov, box = $("#results");
     const row = (id, icon, name) => `<div class="res" id="${id}"><span class="ico spin"></span><span class="ri">${icon}</span><b>${name}</b><span class="rt">Checking…</span></div>`;
-    box.innerHTML = row("r-fc", ICONS.none, "FinCatch") + (saved === "none" ? "" : row("r-llm", ICONS[saved], PNAME[saved]));
+    const ib = ibForm();
+    box.innerHTML = row("r-fc", ICONS.none, "FinCatch") + (saved === "none" ? "" : row("r-llm", ICONS[saved], PNAME[saved]))
+      + (ib.enabled ? row("r-ib", ICONS.ibkr, "Interactive Brokers") : "");
+    if (ib.enabled) api("/api/broker/check", ib).then(r => {
+      ibAccounts = r.accounts;
+      set("r-ib", true, `Connected to ${r.program} · ${r.accounts.map(a => `${a.id} (${a.paper ? "paper" : "live, read-only"})`).join(", ")}`);
+    }).catch(e => set("r-ib", false, e.message));
     $("#check").disabled = true;
     const set = (id, ok, text) => { const r = $("#" + id); if (!r) return; $(".ico", r).className = `ico ${ok ? "ok" : "bad"}`; $(".rt", r).textContent = text; r.classList.toggle("bad", !ok); };
     const form = { LLM_PROVIDER: prov };                 // test what's on screen, saved or not

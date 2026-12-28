@@ -7,6 +7,7 @@ never sent back to the browser: the page only learns whether each one is set.
 from __future__ import annotations
 
 import json
+import os
 import signal
 import subprocess
 import sys
@@ -225,13 +226,48 @@ def _nav(bid: str) -> list[dict] | None:
     return [{k: (v if k == "date" else num(v)) for k, v in r.items()} for r in rows]
 
 
+def _benchmark(bid: str) -> dict:
+    """This index's second benchmark (fcsl.benchmarks, chosen by the engine); QQQ until it has been chosen."""
+    from ..benchmarks import CHOICES, DEFAULT, SHORT
+    f = PORTFOLIO / bid / "paper.json"
+    bm = (json.loads(f.read_text()).get("benchmark") if f.exists() else None) or {}
+    t = bm.get("ticker") if bm.get("ticker") in CHOICES else DEFAULT
+    return {"ticker": t, "name": SHORT.get(t, t), "about": CHOICES.get(t, ""), "reason": bm.get("reason"),
+            "method": bm.get("method")}
+
+
+def _fill_bench(rows: list[dict], t: str) -> list[dict]:
+    """Rows from before the benchmark was chosen have no price for it: take those from the engine's price cache."""
+    if not rows or all(r.get(t) for r in rows):
+        return rows
+    f = OUTPUT / "prices.parquet"
+    try:
+        import pandas as pd
+        s = pd.read_parquet(f, columns=[t])[t].dropna()
+        s.index = s.index.strftime("%Y-%m-%d")
+    except Exception:  # noqa: BLE001 — no cached prices: the line starts where the daily rows start
+        return rows
+    out, last = [], None
+    for r in rows:
+        if not r.get(t):
+            v = s.get(r["date"])
+            if v is None:                                 # weekend / holiday rows: the latest close before
+                prior = s.loc[:r["date"]]
+                v = float(prior.iloc[-1]) if len(prior) else None
+            r = {**r, t: v} if v else r
+        out.append(r)
+    return out
+
+
 def _summary(bid: str) -> dict | None:
     nav = _nav(bid)
     if not nav:
         return None
+    bm = _benchmark(bid)["ticker"]
+    nav = _fill_bench(nav, bm)
     first, last = nav[0], nav[-1]
     out = {"as_of": last["date"], "nav": round(last["nav"], 2), "since": first["date"], "ret": last["nav"] / first["nav"] - 1}
-    for b in ("SPY", "QQQ"):
+    for b in ("SPY", bm):
         if first.get(b) and last.get(b):
             out[b] = last[b] / first[b] - 1
     return out
@@ -308,7 +344,10 @@ def _backtest(bid: str, live: list[dict]) -> dict | None:
         before = [r for r in rows if r["date"] <= start]
         if before:
             j = before[-1]
-            scale = {k: first[k] / j[k] for k in ("nav", "SPY", "QQQ") if first.get(k) and j.get(k)}
+            bm = _benchmark(bid)["ticker"]
+            before = _fill_bench(before, bm)
+            j = before[-1]
+            scale = {k: first[k] / j[k] for k in ("nav", "SPY", bm) if first.get(k) and j.get(k)}
             rows = [{"date": r["date"], **{k: r[k] * scale[k] for k in scale if r.get(k) is not None}}
                     for r in before if r["date"] < start]
         else:
@@ -343,15 +382,16 @@ def book(bid: str) -> dict | None:
                     "stance": m.get("stance"), "conviction": m.get("conviction"), "thesis": m.get("thesis"),
                     "drivers": (m.get("drivers") or [])[:3], "risks": (m.get("risks") or [])[:3],
                     "red_flags": (m.get("red_flags") or [])[:2]})
-    series = []
+    series, bm = [], _benchmark(bid)
     if nav:
+        nav = _fill_bench(nav, bm["ticker"])
         base = nav[0]
         for r in nav:
             series.append({"date": r["date"], "nav": r["nav"],
-                           **{b: r[b] / base[b] * base["nav"] for b in ("SPY", "QQQ") if r.get(b) and base.get(b)}})
+                           **{b: r[b] / base[b] * base["nav"] for b in ("SPY", bm["ticker"]) if r.get(b) and base.get(b)}})
     out = {"id": bid, "as_of": st.get("last_run"), "cash": st["cash"] / total if total else 1,
            "signal_month": st.get("signal_month"), "positions": pos, "nav": series, "journal": _journal(bid),
-           "summary": _summary(bid), "backtest": _backtest(bid, series)}
+           "summary": _summary(bid), "backtest": _backtest(bid, series), "benchmark": bm}
     try:
         out["network"] = links.network(out, data=DATA)
     except Exception:  # noqa: BLE001 — the network is optional; the rest of the page still works
@@ -448,8 +488,58 @@ def _run_error(text: str) -> str:
     return "something went wrong during the run"
 
 
+# ------------------------------------------------------------------ Interactive Brokers (fcsl.broker)
+# Each call runs the engine's `broker` command (its own process: the IBKR library runs its own event loop) and reads
+# the one JSON line it prints. Orders reach IBKR only from /api/broker/send, with the exact list the page showed.
+def _broker(*args: str, timeout: int = 45) -> dict:
+    try:
+        r = subprocess.run(engine_cmd("broker", *args), capture_output=True, text=True, timeout=timeout,
+                           env=_child_env(), cwd=HOME, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except subprocess.TimeoutExpired:
+        return {"error": "TWS or IB Gateway didn't answer in time. Check that it is running and logged in."}
+    line = next((l for l in reversed(r.stdout.splitlines()) if l.startswith("@@json ")), None)
+    return json.loads(line[7:]) if line else {"error": "The IBKR connection stopped unexpectedly."}
+
+
+def _index_weights(bid: str) -> tuple[dict, dict]:
+    """The index's current weights (holdings at their latest marks, cash included in the total) and those marks."""
+    st = json.loads((PORTFOLIO / bid / "paper.json").read_text())
+    marks = st.get("marks") or {}
+    val = {t: q * marks[t] for t, q in st.get("positions", {}).items() if marks.get(t)}
+    nav = float(st.get("cash", 0)) + sum(val.values())
+    return ({t: v / nav for t, v in val.items()} if nav > 0 else {}), marks
+
+
+def broker_state() -> dict:
+    from .. import broker
+    s = broker.load_settings()
+    return {"settings": {k: s.get(k) for k in ("enabled", "host", "port", "client_id", "found_port")}, "links": s.get("links", {}),
+            "ports": broker.PORTS, "moc_cutoff": broker.MOC_CUTOFF_ET}
+
+
+def broker_book(bid: str) -> dict:
+    """This index next to its linked IBKR account: the account's cash and positions, and the orders that would move
+    the index's part of the account to its weights."""
+    from .. import broker
+    link = broker.load_settings().get("links", {}).get(bid)
+    if not link or not link.get("account"):
+        return {"link": None}
+    if not (PORTFOLIO / bid / "paper.json").exists():
+        return {"link": link, "error": "Start this index live first: there are no holdings to compare yet."}
+    acct = _broker("account", "--account", link["account"])
+    if acct.get("error"):
+        return {"link": link, "error": acct["error"]}
+    held = {t: p["qty"] for t, p in acct["positions"].items()}
+    led = broker.sync(bid, held)
+    weights, marks = _index_weights(bid)
+    plan = broker.plan(weights, marks, float(link.get("allocation") or 0), led["managed"], held)
+    return {"link": link, "account": acct, "managed": led["managed"], "plan": plan,
+            "last_sent": (led.get("orders") or [None])[-1]}
+
+
 _USAGE: dict = {"at": 0.0, "data": None}
-OPEN_OK = ("https://www.fincatch.io/", "https://console.fincatch.io/", "https://github.com/FinCatch/")   # /api/open
+OPEN_OK = ("https://www.fincatch.io/", "https://console.fincatch.io/", "https://github.com/FinCatch/",
+           "https://www.interactivebrokers.com/")   # /api/open
 
 
 def usage() -> dict:
@@ -545,6 +635,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(Job.status())
         if p == "/api/usage":
             return self._json(usage())
+        if p == "/api/update":                         # is a newer release out? (GitHub, cached 3 hours)
+            from . import updater
+            return self._json(updater.status(VERSION, force="force=1" in self.path))
+        if p == "/api/broker":
+            return self._json(broker_state())
+        if p.startswith("/api/broker/book/"):
+            return self._json(broker_book(p.rsplit("/", 1)[1]))
+        if p.startswith("/api/broker/account/"):     # positions, for importing them as a watchlist
+            return self._json(_broker("account", "--account", p.rsplit("/", 1)[1]))
         if p.startswith("/api/book/"):
             b = book(p.rsplit("/", 1)[1])
             return self._json(b) if b else self._json({"error": "this index has not run yet"}, 404)
@@ -580,6 +679,71 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/stop":
                 Job.stop_now() if body.get("now") else Job.stop()
                 return self._json(Job.status())
+            if p == "/api/broker/check":               # try these settings (on screen, saved or not); nothing is saved
+                try:
+                    host, cid = str(body.get("host") or "127.0.0.1").strip(), int(body.get("client_id", 17))
+                    port = "auto" if body.get("port") in (None, "", "auto") else str(int(body.get("port")))
+                except (TypeError, ValueError):
+                    return self._json({"error": "Check the port and client ID under Advanced."}, 400)
+                r = _broker("check", "--host", host, "--port", port, "--client-id", str(cid))
+                return self._json(r, 400 if r.get("error") else 200)
+            if p == "/api/broker/settings":            # Settings > Interactive Brokers: Save
+                from .. import broker
+                try:
+                    broker.save_settings(body.get("host"), body.get("port"), body.get("client_id"), enabled=bool(body.get("enabled")))
+                except (broker.BrokerError, TypeError, ValueError) as e:
+                    return self._json({"error": str(e) if isinstance(e, broker.BrokerError) else "Check the port and client ID under Advanced."}, 400)
+                return self._json(broker_state())
+            if p == "/api/broker/link":                # this index <-> an IBKR account and the amount it manages
+                from .. import broker
+                bid, acct = str(body.get("book") or ""), str(body.get("account") or "")
+                if bid not in {b["id"] for b in _books_spec()["books"]}:
+                    return self._json({"error": "This index no longer exists."}, 400)
+                s = broker.load_settings()
+                links = dict(s.get("links", {}))
+                if not acct:
+                    links.pop(bid, None)
+                else:
+                    try:
+                        alloc = float(body.get("allocation") or 0)
+                    except (TypeError, ValueError):
+                        alloc = -1
+                    if not alloc > 0:
+                        return self._json({"error": "Enter the amount this index should manage, in USD."}, 400)
+                    links[bid] = {"account": acct, "allocation": round(alloc, 2)}
+                broker.save_settings(s["host"], s["port"], s["client_id"], links)    # keeps enabled as it is
+                return self._json(broker_state())
+            if p == "/api/broker/send":                # the reviewed orders, to the linked PAPER account (MOC)
+                from .. import broker
+                bid = str(body.get("book") or "")
+                link = broker.load_settings().get("links", {}).get(bid)
+                if not link:
+                    return self._json({"error": "Link this index to an IBKR account first."}, 400)
+                if not broker.is_paper(link["account"]):
+                    return self._json({"error": "Orders can only go to a paper account. Live accounts are read-only."}, 400)
+                orders = body.get("orders") or []
+                if not orders:
+                    return self._json({"error": "There are no orders to send."}, 400)
+                f = broker.BROKER / f"{bid}.pending.json"
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(json.dumps(orders))
+                r = _broker("place", "--book", bid, "--account", link["account"], "--orders", str(f))
+                f.unlink(missing_ok=True)
+                return self._json(r, 400 if r.get("error") else 200)
+            if p == "/api/update/apply":               # install the newest release (never during a run)
+                from . import updater
+                if Job.proc and Job.proc.poll() is None:
+                    return self._json({"error": "Wait for the current run to finish, then update."}, 409)
+                r = updater.apply(VERSION, lambda: os._exit(0))
+                return self._json(r, 400 if r.get("error") and r.get("state") != "working" else 200)
+            if p == "/api/update/auto":                # Settings: update automatically
+                from . import updater
+                return self._json(updater.set_auto(bool(body.get("on"))))
+            if p == "/api/update/restart":             # after a Homebrew update: open the new version, close this one
+                from . import updater
+                updater.restart()
+                threading.Timer(0.6, lambda: os._exit(0)).start()
+                return self._json({"ok": True})
             if p == "/api/open":                       # a link out of the app, in the default browser
                 url = str(body.get("url") or "")
                 if not url.startswith(OPEN_OK):

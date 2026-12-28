@@ -203,10 +203,15 @@ def main():
     d.add_argument("--book", action="append",
                    help="run only these live books (bigcap, lenses, news, or the app's own; default: all)")
     sub.add_parser("export")
+    br = sub.add_parser("broker", help="Interactive Brokers for the app: check | account | place (prints one JSON line)")
+    br.add_argument("args", nargs=argparse.REMAINDER)
     st = sub.add_parser("strategy"); st.add_argument("action", choices=["run", "new"]); st.add_argument("target")
     b = sub.add_parser("backtest"); b.add_argument("--refresh", action="store_true")
     sm = sub.add_parser("simulate", help="backtest one of the app's indices with its AI analyst"); sm.add_argument("book")
     a = p.parse_args()
+    if a.cmd == "broker":                       # needs no config or market data: answer fast
+        from .broker import main as broker_main
+        raise SystemExit(broker_main(a.args))
     cfg = load_config()
     if a.cmd == "simulate":
         from .simulate import run as simulate

@@ -21,7 +21,7 @@ def selftest() -> int:
     import urllib.request
 
     os.environ["FCI_HOME"] = tempfile.mkdtemp(prefix="fci-selftest-")
-    import httpx, numpy, pandas, pyarrow, pydantic, scipy.optimize, webview, yfinance  # noqa: F401,E401
+    import httpx, ib_async, numpy, pandas, pyarrow, pydantic, scipy.optimize, webview, yfinance  # noqa: F401,E401
     if sys.platform == "win32":
         import webview.platforms.winforms  # noqa: F401  (the Windows window: pythonnet + WebView2)
     assert sys.flags.utf8_mode, "the build must run in UTF-8 mode"

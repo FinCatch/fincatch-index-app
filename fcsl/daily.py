@@ -356,6 +356,12 @@ def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = No
         shadows = state.get("shadows", {})
         p = _prices(list(state["positions"]) + [t for sh in shadows.values() for t in sh["positions"]]
                     + list(cfg["benchmarks"]), day).loc[:day].iloc[-1]
+        if APP_MODE and (b in rebuild or not state.get("benchmark")):    # the index's own second benchmark
+            state["benchmark"] = _pick_benchmark(state, s, p, day)
+            lines.append(f"compared with {state['benchmark']['ticker']} ({state['benchmark']['method']}): "
+                         f"{state['benchmark']['reason']}")
+        if (bm := (state.get("benchmark") or {}).get("ticker")) and bm not in p.index:
+            p = pd.concat([p, _prices([bm], day).loc[:day].iloc[-1][[bm]]])   # full history, cached for the chart
         nav = _nav(state, p)
         _append_nav(book, _nav_row(state, p, day, cfg))
         state["marks"] = {t: round(float(p[t]), 4) for t in state["positions"] if pd.notna(p.get(t))}   # for the app
@@ -520,9 +526,28 @@ def _live_ic(state: dict, day) -> dict | None:
 
 
 def _nav_row(state: dict, p: pd.Series, day, cfg: dict) -> dict:
+    bm = (state.get("benchmark") or {}).get("ticker")
+    marks = list(cfg["benchmarks"]) + ([bm] if bm and bm not in cfg["benchmarks"] else [])
     return {"date": str(day.date()), "nav": round(_nav(state, p), 2),
             **{f"{k}_nav": round(_nav(sh, p), 2) for k, sh in state.get("shadows", {}).items()},
-            "beta": state.get("beta"), **{x: round(float(p[x]), 2) for x in cfg["benchmarks"]}}
+            "beta": state.get("beta"), **{x: round(float(p[x]), 2) for x in marks if pd.notna(p.get(x))}}
+
+
+def _pick_benchmark(state: dict, s: Settings, p: pd.Series, day) -> dict:
+    """The second benchmark for this index (fcsl.benchmarks): the AI analyst picks from a fixed list when one is
+    configured, a sector rule otherwise."""
+    from . import benchmarks
+    w = {t: q * float(p[t]) for t, q in state.get("positions", {}).items() if pd.notna(p.get(t))}
+    sector_of = market.sectors(list(w))
+    try:
+        llm = LLM()
+    except LLMError:
+        llm = None
+    about = {"bigcap": "the largest US companies", "lenses": "companies in focus in FinCatch's news lenses",
+             "screen": "companies with the strongest FinCatch event sentiment", "watchlist": "the owner's own watchlist"}
+    desc = f"{about.get(s.universe, s.universe)}; holds up to {s.target_n} names" + (
+        f"; the owner's instructions: {s.instructions}" if s.instructions else "")
+    return {**benchmarks.choose(w, sector_of, desc, llm), "as_of": str(day.date())}
 
 
 def changed_books(books: list[str] | None = None) -> dict[str, pd.Timestamp]:
@@ -552,6 +577,7 @@ def fast_forward(cfg: dict, days: list[pd.Timestamp], books: list[str] | None = 
     states = {b: _load(PORTFOLIO / b) for b in books}
     tickers = {t for s in states.values() for t in s["positions"]}
     tickers |= {t for s in states.values() for sh in s.get("shadows", {}).values() for t in sh["positions"]}
+    tickers |= {s["benchmark"]["ticker"] for s in states.values() if (s.get("benchmark") or {}).get("ticker")}
     report("Updating prices")
     px = _prices(sorted(tickers) + list(cfg["benchmarks"]) + ["SPY"], today, refresh=True)
     for k, b in enumerate(books, 1):

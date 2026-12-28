@@ -47,9 +47,16 @@ Name: "{autodesktop}\FinCatch Index"; Filename: "{app}\FinCatch Index.exe"; Task
 [Run]
 Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing Microsoft Edge WebView2..."; Check: NeedsWebView2; Flags: waituntilterminated
 Filename: "{app}\FinCatch Index.exe"; Description: "Open FinCatch Index"; Flags: nowait postinstall skipifsilent
+; the app's updater runs this installer with /VERYSILENT /RELAUNCH and closes: reopen the app when it's done
+Filename: "{app}\FinCatch Index.exe"; Flags: nowait; Check: Relaunch
 
 [Code]
 const WV2 = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}';
+
+function Relaunch: Boolean;
+begin
+  Result := WizardSilent and (Pos('/RELAUNCH', Uppercase(GetCmdTail)) > 0);
+end;
 
 function HasVersion(Root: Integer; Key: String): Boolean;
 var V: String;

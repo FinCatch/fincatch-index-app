@@ -8,7 +8,7 @@ from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_sub
 
 root = os.path.abspath(os.path.join(SPECPATH, "..", ".."))
 datas, binaries, hidden = collect_data_files("fcsl"), [], collect_submodules("fcsl")
-for pkg in ("webview", "clr_loader", "pythonnet", "curl_cffi", "yfinance", "certifi"):
+for pkg in ("webview", "clr_loader", "pythonnet", "curl_cffi", "yfinance", "certifi", "ib_async", "eventkit", "nest_asyncio"):
     d, b, h = collect_all(pkg)
     datas, binaries, hidden = datas + d, binaries + b, hidden + h
 
