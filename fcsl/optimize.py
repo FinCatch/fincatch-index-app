@@ -37,6 +37,7 @@ class OptSettings:
     lookback_days: int = 120
     shrink: float = 0.5
     min_position: float = 0.005      # drop dust positions below 0.5%
+    cash_buffer: float = 0.0         # keep this share in cash (the app's Advanced settings); the rest is invested
     beta_band: tuple[float, float] | None = None   # e.g. (0.9, 1.1): portfolio beta to SPY
     max_semis_beta: float | None = None            # e.g. 0.3: beta to SMH's move beyond the market
     max_hub: float | None = None                   # max exposure to one graph hub (needs `hubs` in optimize)
@@ -124,7 +125,8 @@ def _solve(memos, hist, names, sector_of, prev, s: OptSettings, views, hubs) -> 
     cap = s.max_weight
     secs = pd.Series({t: sector_of.get(t, "Unknown") for t in names})
     counts = secs.value_counts()
-    budget = min(1.0, sum(cap * n if sec == "Unknown" else min(s.max_sector, cap * n) for sec, n in counts.items()))
+    budget = min(1.0 - s.cash_buffer,
+                 sum(cap * n if sec == "Unknown" else min(s.max_sector, cap * n) for sec, n in counts.items()))
 
     def objective(w):
         # return and risk of the invested part as if it were the whole portfolio: otherwise a small budget makes

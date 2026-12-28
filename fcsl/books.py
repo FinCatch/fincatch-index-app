@@ -11,7 +11,8 @@ UNIVERSES = ("bigcap", "lenses", "screen", "watchlist")
 CADENCES = ("weekly", "monthly", "quarterly")
 # what a backtest depends on (fcsl.simulate); the app marks a backtest out of date when any of these changes
 BACKTEST_INPUTS = ("universe", "tickers", "target_n", "max_weight", "max_sector_weight", "risk_controlled",
-                   "hold_buffer", "instructions", "rebalance", "cost_bps", "start_nav", "research")
+                   "hold_buffer", "instructions", "rebalance", "cost_bps", "start_nav", "research",
+                   "beta_low", "beta_high", "semis_cap", "min_position", "cash_buffer", "turnover_cost")
 BACKTEST_MONTHS = 6
 SHORTLIST = {"bigcap": 40, "lenses": 45, "screen": 40}      # candidates the analyst reads per month (fcsl.universe;
                                                               # lenses: up to 45, fewer when the lenses overlap)
@@ -34,7 +35,9 @@ def backtest_estimate(b: dict) -> dict:
     return {"months": BACKTEST_MONTHS, "rebalances": rebalances, "memos": per * rebalances,
             "calls_per_name": CALLS_PER_NAME[depth], "per_rebuild": per}
 TUNABLE = ("target_n", "shortlist_n", "max_weight", "min_weight", "max_sector_weight", "risk_controlled",
-           "hold_buffer", "instructions", "tickers", "rebalance")   # plus start_nav and cost_bps, read by fcsl.daily
+           "hold_buffer", "instructions", "tickers", "rebalance",
+           "beta_low", "beta_high", "semis_cap", "min_position", "cash_buffer", "turnover_cost", "exit_sensitivity")
+EXITS = ("cautious", "normal", "patient")   # plus start_nav and cost_bps, read by fcsl.daily
 _TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,9}$")
 _ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 
@@ -83,6 +86,19 @@ def validate(books: list[dict]) -> None:
             raise ValueError(f"{who}: Max per name must be between 1% and 100%.")
         if not 0.05 <= sec <= 1:
             raise ValueError(f"{who}: Max per sector must be between 5% and 100%.")
+        lo, hi, sc = b.get("beta_low", 0.9), b.get("beta_high", 1.1), b.get("semis_cap", 0.3)
+        if not 0.3 <= lo < hi <= 2.0:
+            raise ValueError(f"{who}: the market beta range must run from a lower to a higher number between 0.3 and 2.")
+        if not 0 <= sc <= 1.5:
+            raise ValueError(f"{who}: the semiconductor beta cap must be between 0 and 1.5.")
+        if not 0.0005 <= b.get("min_position", 0.005) <= 0.05:
+            raise ValueError(f"{who}: the smallest position must be between 0.05% and 5%.")
+        if not 0 <= b.get("cash_buffer", 0.0) <= 0.5:
+            raise ValueError(f"{who}: cash kept back must be between 0% and 50%.")
+        if b.get("turnover_cost") is not None and not 0 <= b["turnover_cost"] <= 0.05:
+            raise ValueError(f"{who}: choose how strongly to avoid turnover.")
+        if b.get("exit_sensitivity", "normal") not in EXITS:
+            raise ValueError(f"{who}: choose Cautious, Normal or Patient for selling on bad news.")
         # caps that can't add up to 100% are allowed: the rest stays in cash, and Config says so before saving
 
 

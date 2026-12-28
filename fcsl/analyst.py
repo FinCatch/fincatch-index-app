@@ -49,6 +49,14 @@ class Settings:
     graph_cap: float | None = None    # rank sizing: max exposure to any one customer/supplier hub (fcsl.graph)
     instructions: str = ""            # extra guidance for the agent analyst, set by the index owner (fci app)
     tickers: tuple = ()               # universe "watchlist": the owner's own candidates (fci app)
+    # Advanced (fci app): the numbers behind "Market and semis limits", sizing and turnover, and how readily bad news
+    # sells a holding. The defaults are the house settings, so an index that never opens Advanced behaves as before.
+    beta_low: float = 0.9
+    beta_high: float = 1.1
+    semis_cap: float = 0.3
+    min_position: float = 0.005
+    cash_buffer: float = 0.0
+    exit_sensitivity: str = "normal"   # cautious | normal | patient (fcsl.daily.EXIT_LEVELS)
     light: bool = False               # Light research depth (fci app, small API plans): 2 FinCatch calls a candidate,
                                       # 20 candidates, no supply-chain news in daily reviews
     rebalance: str = "monthly"        # how often the live index is rebuilt: weekly | monthly | quarterly (fci app)
@@ -220,11 +228,16 @@ Caps = list[tuple[dict[str, str | None], float]]   # (ticker -> group label or N
 
 
 def limits(s: Settings):
-    """The optimizer settings an index is actually sized under (its own caps, not the house defaults), for
-    explaining which limit a trade hit."""
-    from .optimize import RISK_CONTROLLED, OptSettings
-    return replace(RISK_CONTROLLED if s.risk_controlled else OptSettings(), max_weight=s.max_weight,
-                   max_sector=s.max_sector_weight, max_cycle=s.max_cycle_weight)
+    """The optimizer settings an index is sized under: its own caps, sizing and (when on) market and semis limits.
+    Used for sizing and for explaining which limit a trade hit, so the two always agree."""
+    from .optimize import OptSettings
+    o = replace(OptSettings(), max_weight=s.max_weight, max_sector=s.max_sector_weight, max_cycle=s.max_cycle_weight,
+                min_position=s.min_position, cash_buffer=s.cash_buffer)
+    if s.turnover_cost is not None:
+        o = replace(o, turnover_cost=s.turnover_cost)
+    if s.risk_controlled:
+        o = replace(o, beta_band=(s.beta_low, s.beta_high), max_semis_beta=s.semis_cap)
+    return o
 
 
 def group_caps(sector_of: dict[str, str], s: Settings) -> Caps:
@@ -296,12 +309,12 @@ def rank_weights(avg_rank: pd.Series, memos: dict[str, dict], px, asof, sector_o
                  opt=None, hubs: pd.DataFrame | None = None) -> tuple[pd.Series, pd.Series]:
     """Committee ranks -> z-score views -> optimizer over the top target_n non-avoid names.
     Pure (no LLM), so the backtest can re-size saved rankings under other risk settings."""
-    from .optimize import RISK_CONTROLLED, OptSettings, optimize
+    from .optimize import optimize
     avg_rank = avg_rank.sort_values()
     ranked = [t for t in avg_rank.index if memos[t]["stance"] != "avoid"]
     views = (-avg_rank[ranked]).sub((-avg_rank[ranked]).mean()).div((-avg_rank[ranked]).std() or 1).clip(-3, 3)
-    opt = replace(opt or (RISK_CONTROLLED if s.risk_controlled else OptSettings()), max_weight=s.max_weight,
-                  max_sector=s.max_sector_weight, max_cycle=s.max_cycle_weight)
+    opt = replace(opt, max_weight=s.max_weight, max_sector=s.max_sector_weight, max_cycle=s.max_cycle_weight) \
+        if opt is not None else limits(s)        # a backtest re-sizing under other settings passes its own
     if s.turnover_cost is not None:
         opt = replace(opt, turnover_cost=s.turnover_cost)
     if s.graph_cap is not None:
@@ -420,12 +433,10 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
                                                       PortfolioDecision, system)
             weights, fixes = enforce(decision, memos, sector_of, s)
             if s.sizing == "optimizer":
-                from .optimize import RISK_CONTROLLED, OptSettings, optimize
+                from .optimize import optimize
                 pm_weights = weights
-                base = RISK_CONTROLLED if s.risk_controlled else OptSettings()
                 weights = optimize({t: m.model_dump() for t, m in memos.items()}, px, asof, sector_of, prev_weights,
-                                   replace(base, max_weight=s.max_weight, max_sector=s.max_sector_weight,
-                                           max_cycle=s.max_cycle_weight))
+                                   limits(s))
                 fixes = ["sized by mean-variance optimizer (PM proposal kept as pm_weights)"]
         if s.sizing != "pm":
             from .explain import explain

@@ -78,6 +78,14 @@ RULE_EXIT = {"type": "company_catalyst", "certainty": "confirmed", "max_sentimen
              # and those must be at least this share of the name's material news: a mega cap has several strongly
              # negative items among dozens of others on most days, which on their own are noise, not a reason to sell
              "min_share": 0.3}
+# how readily bad news sells a holding, per index (Config > Advanced): the no-LLM rule's thresholds (RULE_EXIT's
+# min_hits / min_share), the AI analyst's conviction needed for an "avoid" to sell, and whether a "neutral" read with
+# this many red flags sells too. "normal" is RULE_EXIT and the house behaviour.
+EXIT_LEVELS = {
+    "cautious": {"min_hits": 1, "min_share": 0.2, "avoid_conviction": 1, "neutral_red_flags": 2},
+    "normal": {"min_hits": RULE_EXIT["min_hits"], "min_share": RULE_EXIT["min_share"], "avoid_conviction": 1, "neutral_red_flags": None},
+    "patient": {"min_hits": 3, "min_share": 0.45, "avoid_conviction": 4, "neutral_red_flags": None},
+}
 MATERIAL = {"min_relevance": 0.5, "min_abs_sentiment": 0.5, "certainties": {"confirmed", "projected"}}
 # catching up after a gap (the app's fast-forward, see fast_forward): up to FULL_WEIGHT_SESSIONS missed sessions every
 # event counts fully; beyond that an event's weight halves every HALF_LIFE sessions of age, and one weighing less
@@ -220,11 +228,13 @@ class Reviewer:
             bad = [h for h in hits if h.get("type") == r["type"] and h["certainty"] == r["certainty"]
                    and h["sentiment"] <= r["max_sentiment"] and h["relevance"] >= r["min_relevance"]]
             bad_w, all_w = sum(h["weight"] for h in bad), sum(h["weight"] for h in hits) or 1
-            if bad_w >= r["min_hits"] and bad_w / all_w >= r["min_share"]:   # weights are 1 unless the gap is long
+            low = EXIT_LEVELS["cautious"]          # each index applies its own bar in _review_book
+            if bad_w >= low["min_hits"] and bad_w / all_w >= low["min_share"]:   # weights are 1 unless the gap is long
                 out["memo"] = StockMemo(ticker=t, stance="avoid", conviction=4, evidence_quality="medium",
                                         thesis=f"{len(bad)} confirmed, strongly negative company events since the last review.",
                                         drivers=[], risks=[], red_flags=[h["summary"] for h in bad[:2]],
                                         cited_event_ids=[str(h["id"]) for h in bad[:3]])
+                out["rule"] = {"bad_w": bad_w, "share": bad_w / all_w}
                 return out
             return out if ch else None
         pack = gather(t, self.day, self.px, self.fc, refresh=True, light=t not in self.full)
@@ -407,7 +417,8 @@ def pending_sessions(books: list[str] | None = None, max_sessions: int = 30) -> 
 
 # the settings that decide what an index holds and how much; changing any of them rebuilds it at the next update
 SPEC = ("universe", "target_n", "shortlist_n", "max_weight", "min_weight", "max_sector_weight", "risk_controlled",
-        "instructions", "tickers", "hold_buffer")
+        "instructions", "tickers", "hold_buffer", "beta_low", "beta_high", "semis_cap", "min_position", "cash_buffer",
+        "turnover_cost")
 
 
 def _due(state: dict, s: Settings, day, signal_month: str) -> bool:
@@ -609,6 +620,16 @@ def _append_nav(book: Path, row: dict) -> None:
     write_atomic(f, frame=df, fmt="csv")
 
 
+def _sells(memo, rule: dict | None, level: str) -> bool:
+    """Whether a review sells this holding for an index with this selling bar (EXIT_LEVELS)."""
+    lv = EXIT_LEVELS.get(level, EXIT_LEVELS["normal"])
+    if rule is not None:                        # no LLM: the rule's figures against this index's thresholds
+        return rule["bad_w"] >= lv["min_hits"] and rule["share"] >= lv["min_share"]
+    if memo.stance == "avoid":
+        return memo.conviction >= lv["avoid_conviction"]
+    return lv["neutral_red_flags"] is not None and memo.stance == "neutral" and len(memo.red_flags or []) >= lv["neutral_red_flags"]
+
+
 def _review_book(book: Path, state: dict, reviewer: Reviewer, day, cfg, s: Settings = Settings()) -> list[str]:
     from .progress import report
     lines, exits = [], {}
@@ -619,6 +640,13 @@ def _review_book(book: Path, state: dict, reviewer: Reviewer, day, cfg, s: Setti
         if r is None:
             continue
         hits, ch, bad_chain, memo = r["hits"], r["chain"], r["bad_chain"], r["memo"]
+        if memo is not None and not _sells(memo, r.get("rule"), s.exit_sensitivity):
+            if memo.stance == "avoid":          # below this index's selling bar: held, and recorded as such
+                memo = memo.model_copy(update={"stance": "neutral", "thesis": memo.thesis + " Below this index's "
+                                              "selling bar (Advanced: selling on bad news), so it is held."})
+        elif memo is not None and memo.stance != "avoid":   # a cautious index also sells a neutral read with red flags
+            memo = memo.model_copy(update={"stance": "avoid", "thesis": memo.thesis + " This index sells on red flags "
+                                          "alone (Advanced: selling on bad news is Cautious)."})
         if memo is None:
             _journal(book, day, "chain_watch", ticker=t, chain=ch[:5])
             lines.append(f"{t}: positive news at {', '.join(sorted({h['partner'] for h in ch}))} (logged)")

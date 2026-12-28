@@ -51,7 +51,7 @@
   .ev .ev-warn::before { content: "⚠ "; }
   .tag.rec { margin: 0; line-height: 18px; padding: 0 8px; background: color-mix(in srgb, var(--pos) 16%, transparent); color: var(--pos); font-weight: 600; vertical-align: middle; }
   .tag.warn { background: color-mix(in srgb, var(--neg) 22%, transparent); color: var(--neg); }
-  body:has(.savebar:not(.clean)) .ver { opacity: 0; }   /* the save bar takes that corner while there are changes */
+  body:has(.savebar:not(.clean)) .ver, body:has(.savebar:not(.clean)) .ver a { opacity: 0; pointer-events: none; }   /* the save bar takes that corner */
   .ver { position: fixed; right: 14px; bottom: 10px; z-index: 5; pointer-events: none; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; transition: opacity .2s; }
   .muted { color: var(--muted); font-size: 12.5px; } .neg { color: var(--neg); } .pos { color: var(--pos); }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -176,9 +176,10 @@
   .logdlg pre { outline: none; margin: 0; padding: 14px 18px; overflow: auto; font: 11.5px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: var(--text-2); }
   .run-err { font-size: 12.5px; color: var(--neg); }
   .run .eta { font-size: 12px; margin-top: -4px; font-variant-numeric: tabular-nums; }
-  .upd { font-size: 12.5px; color: var(--text-2); text-align: center; line-height: 1.45; } .upd a { color: var(--accent); text-decoration: none; font-weight: 500; }
-  .upd a:hover { text-decoration: underline; } .upd.ok { color: var(--pos); } .upd.bad { color: var(--neg); }
-  .upd .ico.spin { position: relative; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+  .ver a { pointer-events: auto; color: var(--accent); text-decoration: none; font-weight: 600; } .ver a.sub { font-weight: 500; color: var(--text-2); }
+  .ver a:hover { text-decoration: underline; } .ver .upd.ok { color: var(--pos); } .ver .upd.bad { color: var(--neg); }
+  .ver.has-upd { padding: 5px 10px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--edge); box-shadow: var(--shadow); color: var(--text-2); }
+  .ver .ico.spin { position: relative; display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; }
   .upsell { font-size: 12px; color: var(--muted); margin-top: -6px; } .upsell a { color: var(--accent); text-decoration: none; font-weight: 500; } .upsell a:hover { text-decoration: underline; }
 
   .pane { min-height: 520px; overflow: clip; }   /* clip, not hidden: hidden would make the pane the scroller and break the sticky Config rail */
@@ -191,6 +192,13 @@
   .section { padding: 22px 0; border-top: 1px solid var(--hair); } .section:first-child { padding-top: 0; border-top: 0; }
   .section h4 { margin: 0 0 12px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
   .cfg .section { scroll-margin-top: 84px; }
+  .advtog { all: unset; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 10px; width: 100%; }
+  .advtog span { font-size: 12.5px; font-weight: 600; color: var(--text-2); } .advtog small { font-size: 12px; color: var(--muted); }
+  .advtog i { width: 8px; height: 8px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform .3s var(--ease); align-self: center; }
+  .advtog[aria-expanded="true"] i { transform: rotate(-135deg); } .advtog:hover span { color: var(--text-1); }
+  .advg { padding-top: 18px; } .advg + .advg { margin-top: 6px; border-top: 1px solid var(--hair); }
+  .advh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; } .advh b { font-size: 13px; }
+  .fields.dim { opacity: .45; pointer-events: none; } .advsec .lab-wrap.wide { grid-column: 1 / -1; } .advsec .seg button { white-space: nowrap; }
   .h4row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; } .h4row h4 { margin: 0; }
   .section h4 .count { color: var(--muted); font-weight: 500; margin-left: 6px; }
 
@@ -522,8 +530,25 @@ const SLIDERS = [
   { k: "hold_buffer", label: "Keep current names", hint: "A name you hold stays while it ranks within Max holdings + this many, so small rank changes don't force a trade", min: 0, max: 40, step: 1, unit: "" },
 ];
 const COST = { k: "cost_bps", label: "Trading cost per trade", hint: "Charged on the amount bought and sold at each rebalance or exit. 0 for none; 0.05% is 5 basis points", min: 0, max: 1, step: 0.01, scale: 0.01, unit: "%" };
-const ALL_SLIDERS = [...SLIDERS, COST];
-const DEFAULTS = { target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10, cost_bps: 0, rebalance: "monthly", risk_controlled: true };
+// Advanced (fcsl.analyst.Settings): the numbers behind Market and semis limits, and sizing
+const ADV_LIMITS = [
+  { k: "beta_low", label: "Lowest market beta", hint: "The index moves at least this much with the S&P 500 (1 = in step)", min: 0.5, max: 1.2, step: 0.05, unit: "" },
+  { k: "beta_high", label: "Highest market beta", hint: "…and at most this much", min: 0.8, max: 1.6, step: 0.05, unit: "" },
+  { k: "semis_cap", label: "Semiconductor beta cap", hint: "How far the index may lean on chip stocks beyond the market; 0 for none", min: 0, max: 1, step: 0.05, unit: "" },
+];
+const ADV_SIZING = [
+  { k: "min_position", label: "Smallest position", hint: "Holdings the optimizer sizes below this are dropped", min: 0.1, max: 3, step: 0.1, scale: 100, unit: "%" },
+  { k: "cash_buffer", label: "Cash kept back", hint: "Never invested; the limits above apply to the whole index", min: 0, max: 20, step: 0.5, scale: 100, unit: "%" },
+];
+const TURNOVER = { less: { t: "Trade more", v: 0.0005 }, normal: { t: "Normal", v: null }, more: { t: "Trade less", v: 0.006 } };
+const EXITS = {
+  cautious: { t: "Cautious", d: "Sells on the first strongly negative confirmed news, and when the analyst's read turns cautious with red flags." },
+  normal: { t: "Normal", d: "Sells when the analyst turns negative, or (without one) when strongly negative news is a large share of a holding's news." },
+  patient: { t: "Patient", d: "Sells only on a confident negative read, or (without an analyst) repeated strongly negative news. Rides out more noise." },
+};
+const ALL_SLIDERS = [...SLIDERS, COST, ...ADV_LIMITS, ...ADV_SIZING];
+const DEFAULTS = { target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10, cost_bps: 0, rebalance: "monthly", risk_controlled: true,
+  beta_low: 0.9, beta_high: 1.1, semis_cap: 0.3, min_position: 0.005, cash_buffer: 0, turnover_cost: null, exit_sensitivity: "normal" };
 const places = s => (String(s.step).split(".")[1] || "").length;      // 0.01 -> 2, so 0.05% survives rounding
 const CADENCE = { weekly: "Rebuilt on the first trading day of each week. About four times the analyst cost of monthly.",
   monthly: "Rebuilt on the first trading day of each month, when the new FinCatch signal arrives.",
@@ -684,17 +709,21 @@ const updDesc = () => (updAuto ?? UPD?.auto) ? "New versions install when the ap
 async function checkUpdate(force) {
   try { UPD = await api("/api/update" + (force ? "?force=1" : "")); } catch { return; }
   if (UPD.available && UPD.auto && UPD.method !== "none" && UPD.state === "idle" && !S.job?.running) return startUpdate();
-  if (!S.job?.running) runBox();
+  renderVer();
 }
-function updHtml() {
+function updHtml() {                              // the update notice, after the version at the bottom right
   const u = UPD; if (!u) return "";
-  if (u.state === "working" || u.state === "installing") return `<div class="upd"><span class="ico spin"></span>Updating to ${esc(u.version)}…${u.method === "windows" ? " The app reopens when it's done." : ""}</div>`;
-  if (u.state === "done") return `<div class="upd ok">Updated to ${esc(u.version)}. <a href="#" id="updrestart">Restart now</a></div>`;
-  if (u.state === "failed") return `<div class="upd bad">${esc(u.error || "The update didn't finish.")} <a href="#" id="updgo">Try again</a></div>`;
+  if (u.state === "working" || u.state === "installing") return ` · <span class="upd"><span class="ico spin"></span>Updating to ${esc(u.version)}…${u.method === "windows" ? " The app reopens when it's done." : ""}</span>`;
+  if (u.state === "done") return ` · <span class="upd ok">Updated to ${esc(u.version)}</span> · <a href="#" id="updrestart">Restart now</a>`;
+  if (u.state === "failed") return ` · <span class="upd bad">${esc(u.error || "The update didn't finish.")}</span> <a href="#" id="updgo">Try again</a>`;
   if (!u.available) return "";
   return u.method === "none"
-    ? `<div class="upd">Version ${esc(u.latest)} is out. <a href="#" data-open="${DOWNLOAD_URL}">Download</a></div>`
-    : `<div class="upd">Version ${esc(u.latest)} is ready. <a href="#" id="updgo">Update now</a>${u.notes ? ` · <a href="#" data-open="${esc(u.notes)}">What's new</a>` : ""}</div>`;
+    ? ` · <a href="#" data-open="${DOWNLOAD_URL}">Download ${esc(u.latest)}</a>`
+    : ` · <a href="#" id="updgo">Update to ${esc(u.latest)}</a>${u.notes ? ` · <a href="#" class="sub" data-open="${esc(u.notes)}">What's new</a>` : ""}`;
+}
+function renderVer() {
+  $("#ver").innerHTML = S?.version ? `FinCatch Index v${esc(S.version)}${updHtml()}` : "";
+  $("#ver").classList.toggle("has-upd", !!(UPD && (UPD.available || UPD.state !== "idle"))); wireUpd();
 }
 function wireUpd() {
   $("#updgo") && ($("#updgo").onclick = e => { e.preventDefault(); startUpdate(); });
@@ -702,15 +731,15 @@ function wireUpd() {
 }
 async function startUpdate() {
   try { UPD = { ...UPD, ...(await api("/api/update/apply", {})) }; }
-  catch (e) { UPD = { ...UPD, state: "failed", error: e.message }; runBox(); return; }
-  runBox(); clearInterval(updPoll);
+  catch (e) { UPD = { ...UPD, state: "failed", error: e.message }; renderVer(); return; }
+  renderVer(); clearInterval(updPoll);
   updPoll = setInterval(async () => {                       // until Homebrew is done (Windows: the app closes itself)
     try { UPD = await api("/api/update"); } catch { return; }
     if (UPD.state !== "working" && UPD.state !== "installing") {
       clearInterval(updPoll);
       if (UPD.state === "done" && UPD.auto) { await api("/api/update/restart", {}).catch(() => {}); return; }
     }
-    if (!S.job?.running) runBox();
+    renderVer();
   }, 3000);
 }
 
@@ -742,7 +771,7 @@ async function load() {
     plan = u.tier || null; planLimits = u.limits || null; runBox();
     if ($("#depth") && rewireDepth) { rewireDepth(); $("#depth-note").textContent = depthNote(); }
   }).catch(() => {});
-  $("#ver").textContent = S.version ? `FinCatch Index v${S.version}` : "";
+  renderVer();
   cur = drafts[0]?.id ?? null;
   if (!S.keys.FINCATCH_API_KEY) view = "settings";
   renderList(); renderHead(); renderBody(true); renderSettings(); showView(view, true); runBox();
@@ -1195,6 +1224,20 @@ function sliderHtml(s0, b) {
   return `<div class="sld"><span class="lab"><label for="sl-${s.k}">${s.label}</label><span class="numv"><input type="number" data-num="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" aria-label="${s.label}">${s.unit}</span></span>
     <input type="range" id="sl-${s.k}" data-k="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" style="--p:${(v - s.min) / Math.max(1e-9, s.max - s.min) * 100}%"><small>${s.hint}</small></div>`;
 }
+const advOpen = () => { try { return localStorage.getItem("fci.adv") === "1"; } catch { return false; } };
+const advSeg = (id, opts, cur) => `<div class="seg" id="${id}">${Object.entries(opts).map(([k, o]) => `<button data-v="${k}" aria-selected="${k === cur}">${o.t}</button>`).join("")}</div>`;
+const turnKey = b => b.turnover_cost == null ? "normal" : b.turnover_cost < 0.002 ? "less" : "more";
+function advHtml(b) {
+  const rc = b.risk_controlled !== false;
+  return `<div class="advg"><div class="advh"><b>Market and semis limits</b><button class="btn text sm" data-advreset="limits">Use default</button></div>
+      ${rc ? "" : `<div class="hint-box">Turn on Market and semis limits in Sizing and risk to use these.</div>`}
+      <div class="fields ${rc ? "" : "dim"}">${ADV_LIMITS.map(x => sliderHtml(x, b)).join("")}</div></div>
+    <div class="advg"><div class="advh"><b>Trading and sizing</b><button class="btn text sm" data-advreset="sizing">Use default</button></div>
+      <div class="fields">${ADV_SIZING.map(x => sliderHtml(x, b)).join("")}
+        <div class="lab-wrap wide"><span class="lab">Turnover</span>${advSeg("turnseg", TURNOVER, turnKey(b))}<small>How strongly the optimizer avoids trades that barely change the index</small></div></div></div>
+    <div class="advg"><div class="advh"><b>Selling on bad news</b><button class="btn text sm" data-advreset="exits">Use default</button></div>
+      ${advSeg("exitseg", EXITS, b.exit_sensitivity || "normal")}<p class="pdesc" id="exitdesc">${EXITS[b.exit_sensitivity || "normal"].d}</p></div>`;
+}
 function configureHtml(b) {
   const llm = llmOn(), saved = !!S.summaries[b.id];
   return `<div class="cfg"><ol class="rail" id="rail"><span class="fill"></span>${RAIL.map(r => `<li data-go="${r.id}"><span class="d"></span><div><b>${r.t}</b>${r.d ? `<small>${r.d}</small>` : ""}</div></li>`).join("")}</ol>
@@ -1226,6 +1269,8 @@ function configureHtml(b) {
             `<button data-c="${k}" aria-selected="${(b.rebalance || "monthly") === k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div>
             <small id="cad-why">${CADENCE[b.rebalance || "monthly"]} Holdings are still reviewed against new events at every update.</small></div>
           <label class="switch wide"><span class="sw-t"><span>Market and semis limits</span><small>Keeps the index's beta to the S&amp;P 500 between 0.9 and 1.1, and its semiconductor beta at most 0.3</small></span><input type="checkbox" id="rc" ${b.risk_controlled !== false ? "checked" : ""}></label></div></div>
+      <div class="section advsec" id="s-adv"><button class="advtog" id="advtog" aria-expanded="${advOpen()}"><span>Advanced</span><small>Market and semis limits, sizing, and selling on bad news</small><i></i></button>
+        <div class="collapse ${advOpen() ? "open" : ""}" id="advbody"><div>${advHtml(b)}</div></div></div>
       ${saved ? `<div class="section rbnow" id="s-rebal"><div><b>Rebalance now</b>
         <small>Rebuilds this index on the latest close instead of waiting for its ${esc(b.rebalance || "monthly")} rebalance: fresh candidates, ${llm ? "new analyst memos," : "ranked in the universe's order,"} and new weights under your limits. ${rebalCost(b)} Your regular schedule stays the same.</small></div>
         <button class="btn ghost" id="rebal">Rebalance now</button></div>` : ""}
@@ -1353,8 +1398,36 @@ function wireConfigure(b) {
     if ((b.max_weight ?? DEFAULTS.max_weight) * (b.target_n ?? 15) < 1) setSlider(b, "max_weight", Math.min(50, Math.ceil(100 / b.target_n)));
   }
   $("#rc").onchange = () => { b.risk_controlled = $("#rc").checked; touch(); };
+  // Advanced: open/close (remembered), segments, beta range kept in order, and per-group defaults
+  $("#advtog").onclick = () => {
+    const open = !$("#advbody").classList.contains("open"); $("#advbody").classList.toggle("open", open); $("#advtog").setAttribute("aria-expanded", open);
+    try { localStorage.setItem("fci.adv", open ? "1" : "0"); } catch {}
+    if (open) requestAnimationFrame(() => { seg($("#turnseg")); seg($("#exitseg")); });
+  };
+  const segPick = (id, f) => $$(`#${id} button`).forEach(o => o.onclick = () => {
+    $$(`#${id} button`).forEach(x => x.setAttribute("aria-selected", x === o)); seg($("#" + id)); f(o.dataset.v); touch(); });
+  segPick("turnseg", v => { b.turnover_cost = TURNOVER[v].v; });
+  segPick("exitseg", v => { b.exit_sensitivity = v; $("#exitdesc").textContent = EXITS[v].d; });
+  const keepOrder = k => {                     // the lowest beta stays below the highest
+    const lo = +(b.beta_low ?? DEFAULTS.beta_low), hi = +(b.beta_high ?? DEFAULTS.beta_high);   // older indices store neither
+    if (lo >= hi) k === "beta_low" ? setSlider(b, "beta_high", lo + 0.05) : setSlider(b, "beta_low", hi - 0.05);
+  };
+  $$('input[data-k="beta_low"], input[data-k="beta_high"], input[data-num="beta_low"], input[data-num="beta_high"]').forEach(i =>
+    i.addEventListener(i.type === "range" ? "input" : "change", () => keepOrder(i.dataset.k || i.dataset.num)));
+  $$("[data-advreset]").forEach(x => x.onclick = () => {
+    const g = x.dataset.advreset;
+    if (g === "limits") ADV_LIMITS.forEach(y => setSlider(b, y.k, DEFAULTS[y.k]));
+    if (g === "sizing") { ADV_SIZING.forEach(y => setSlider(b, y.k, DEFAULTS[y.k] * y.scale)); b.turnover_cost = null;
+      $$("#turnseg button").forEach(y => y.setAttribute("aria-selected", y.dataset.v === "normal")); seg($("#turnseg")); }
+    if (g === "exits") { b.exit_sensitivity = "normal"; $("#exitdesc").textContent = EXITS.normal.d;
+      $$("#exitseg button").forEach(y => y.setAttribute("aria-selected", y.dataset.v === "normal")); seg($("#exitseg")); }
+    touch();
+  });
+  if (advOpen()) requestAnimationFrame(() => { seg($("#turnseg")); seg($("#exitseg")); });
+  $("#rc").addEventListener("change", () => { $("#advbody .fields")?.classList.toggle("dim", !$("#rc").checked);
+    const hb = $("#advbody .advg .hint-box"); if (hb) hb.hidden = $("#rc").checked; });
   $("#defaults").onclick = () => {          // the form only: nothing changes until Save
-    ALL_SLIDERS.forEach(x => setSlider(b, x.k, DEFAULTS[x.k] * (x.scale || 1)));
+    [...SLIDERS, COST].forEach(x => setSlider(b, x.k, DEFAULTS[x.k] * (x.scale || 1)));
     if (b.universe === "watchlist") capHoldings();
     b.rebalance = DEFAULTS.rebalance; $$("#cad button").forEach(y => y.setAttribute("aria-selected", y.dataset.c === b.rebalance)); seg($("#cad"));
     $("#cad-why").textContent = `${CADENCE[b.rebalance]} Holdings are still reviewed against new events at every update.`;
@@ -1412,10 +1485,9 @@ function runBox() {
       ${j.stopped ? `<div class="muted" style="text-align:center">${j.action === "simulate" ? "Backtest stopped. Run it again to continue where it left off."
         : j.stopped_now ? "Stopped. The index it was on stays as of its last update; the next update redoes it."
         : "Stopped. The next update picks up where it left off."}</div>` : ""}
-      ${updHtml()}
       <button class="btn primary" id="go" ${S.keys.FINCATCH_API_KEY && active ? "" : "disabled"}>Update all</button>
       <div class="muted" style="text-align:center">${!active && S.books.length ? "Every index is paused" : last ? `Last updated ${fmtDate(last)}` : "Not run yet"}</div>`;
-    $("#go").onclick = runDaily; $("#log") && ($("#log").onclick = () => showLog()); wireUpd();
+    $("#go").onclick = runDaily; $("#log") && ($("#log").onclick = () => showLog());
     lockRunButtons(); return;
   }
   if (!$("#run .steps")) {
