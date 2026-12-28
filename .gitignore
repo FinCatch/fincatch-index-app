@@ -4,3 +4,5 @@ __pycache__/
 build/
 dist/
 .env
+packaging/windows/Output/
+packaging/windows/MicrosoftEdgeWebview2Setup.exe

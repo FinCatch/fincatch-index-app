@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 import yfinance as yf
 
-from . import DATA, OUTPUT
+from . import DATA, OUTPUT, write_atomic
 
 PRICE_CACHE = OUTPUT / "prices.parquet"
 VOLUME_CACHE = OUTPUT / "volumes.parquet"
@@ -43,23 +44,31 @@ def prices_volumes(tickers: list[str], start: str, end: str, refresh: bool = Fal
             print(f"[market] no price data: {missing}", file=sys.stderr)
         px = new_px.combine_first(px) if not px.empty else new_px
         vol = new_vol.combine_first(vol) if not vol.empty else new_vol
-        px.to_parquet(PRICE_CACHE)
-        vol.to_parquet(VOLUME_CACHE)
+        write_atomic(PRICE_CACHE, frame=px, fmt="parquet")
+        write_atomic(VOLUME_CACHE, frame=vol, fmt="parquet")
     cols = [t for t in tickers if t in px.columns]
     return px[cols], vol[cols]
+
+
+def _each(fn, todo: list[str]) -> dict:
+    """fn(ticker) for every ticker, 8 at a time: Yahoo answers one company per request, and a whole universe
+    one by one took half an hour when the monthly caches expired together."""
+    with ThreadPoolExecutor(8) as ex:
+        return dict(zip(todo, ex.map(fn, todo)))
 
 
 def sectors(tickers: list[str]) -> dict[str, str]:
     cache = json.loads(SECTOR_CACHE.read_text()) if SECTOR_CACHE.exists() else {}
     todo = [t for t in tickers if t not in cache]
-    for t in todo:
+    def one(t):
         try:
             info = yf.Ticker(t).info
-            cache[t] = info.get("sector") or info.get("quoteType") or "Unknown"
+            return info.get("sector") or info.get("quoteType") or "Unknown"
         except Exception:
-            cache[t] = "Unknown"
+            return "Unknown"
+    cache |= _each(one, todo)
     if todo:
-        SECTOR_CACHE.write_text(json.dumps(dict(sorted(cache.items())), indent=1))
+        write_atomic(SECTOR_CACHE, json.dumps(dict(sorted(cache.items())), indent=1))
     return {t: cache.get(t, "Unknown") for t in tickers}
 
 
@@ -68,13 +77,14 @@ def shares(tickers: list[str]) -> dict[str, float]:
     price they approximate past market cap (buybacks/issuance over a year are a few percent)."""
     cache = json.loads(SHARES_CACHE.read_text()) if SHARES_CACHE.exists() else {}
     todo = [t for t in tickers if t not in cache]
-    for t in todo:
+    def one(t):
         try:
-            cache[t] = float(yf.Ticker(t).fast_info["shares"])
+            return float(yf.Ticker(t).fast_info["shares"])
         except Exception:
-            cache[t] = None
+            return None
+    cache |= _each(one, todo)
     if todo:
-        SHARES_CACHE.write_text(json.dumps(dict(sorted(cache.items())), indent=1))
+        write_atomic(SHARES_CACHE, json.dumps(dict(sorted(cache.items())), indent=1))
     return {t: cache[t] for t in tickers if cache.get(t)}
 
 
@@ -84,16 +94,17 @@ def shares_history(tickers: list[str]) -> dict[str, pd.Series]:
     cache = json.loads(SHARES_HISTORY.read_text()) if SHARES_HISTORY.exists() else {}
     today = pd.Timestamp.today().normalize()
     todo = [t for t in tickers if t not in cache or today - pd.Timestamp(cache[t]["fetched"]) > pd.Timedelta(days=31)]
-    for t in todo:
+    def one(t):
         try:
             s = yf.Ticker(t).get_shares_full(start=HISTORY_START)
             s = s.groupby(s.index.tz_localize(None).normalize()).last() if s is not None and len(s) else pd.Series(dtype=float)
         except Exception as e:                       # one bad ticker never stops the screen
             print(f"[market] shares history {t}: {e}", file=sys.stderr)
             s = pd.Series(dtype=float)
-        cache[t] = {"fetched": str(today.date()), "shares": {str(d.date()): float(v) for d, v in s.items()}}
+        return {"fetched": str(today.date()), "shares": {str(d.date()): float(v) for d, v in s.items()}}
+    cache |= _each(one, todo)
     if todo:
-        SHARES_HISTORY.write_text(json.dumps(dict(sorted(cache.items()))))
+        write_atomic(SHARES_HISTORY, json.dumps(dict(sorted(cache.items()))))
     return {t: pd.Series(cache[t]["shares"], dtype=float).rename(index=pd.Timestamp).sort_index()
             for t in tickers if cache.get(t, {}).get("shares")}
 
@@ -110,16 +121,17 @@ def company_info(tickers: list[str]) -> dict[str, dict]:
     cache = json.loads(COMPANY_INFO.read_text()) if COMPANY_INFO.exists() else {}
     today = pd.Timestamp.today().normalize()
     todo = [t for t in tickers if t not in cache or today - pd.Timestamp(cache[t]["fetched"]) > pd.Timedelta(days=31)]
-    for t in todo:
+    def one(t):
         try:
             i = yf.Ticker(t).info
-            cache[t] = {"fetched": str(today.date()), "country": i.get("country"), "name": i.get("longName"),
-                        "market_cap": i.get("marketCap"), "type": i.get("quoteType")}
+            return {"fetched": str(today.date()), "country": i.get("country"), "name": i.get("longName"),
+                    "market_cap": i.get("marketCap"), "type": i.get("quoteType")}
         except Exception as e:
             print(f"[market] info {t}: {e}", file=sys.stderr)
-            cache[t] = {"fetched": str(today.date())}
+            return {"fetched": str(today.date())}
+    cache |= _each(one, todo)
     if todo:
-        COMPANY_INFO.write_text(json.dumps(dict(sorted(cache.items())), indent=1))
+        write_atomic(COMPANY_INFO, json.dumps(dict(sorted(cache.items())), indent=1))
     return {t: cache[t] for t in tickers if t in cache}
 
 

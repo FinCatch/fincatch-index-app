@@ -22,7 +22,7 @@ from typing import Literal
 import pandas as pd
 from pydantic import BaseModel, Field
 
-from . import OUTPUT, market, signals, universe
+from . import OUTPUT, market, signals, universe, write_atomic
 from .evidence import gather
 from .fincatch import Client
 from .llm import LLM, LLMError
@@ -217,6 +217,14 @@ def enforce(decision: PortfolioDecision, memos: dict[str, StockMemo], sector_of:
 Caps = list[tuple[dict[str, str | None], float]]   # (ticker -> group label or None = uncapped, cap)
 
 
+def limits(s: Settings):
+    """The optimizer settings an index is actually sized under (its own caps, not the house defaults), for
+    explaining which limit a trade hit."""
+    from .optimize import RISK_CONTROLLED, OptSettings
+    return replace(RISK_CONTROLLED if s.risk_controlled else OptSettings(), max_weight=s.max_weight,
+                   max_sector=s.max_sector_weight, max_cycle=s.max_cycle_weight)
+
+
 def group_caps(sector_of: dict[str, str], s: Settings) -> Caps:
     return [({t: (None if sec == "Unknown" else sec) for t, sec in sector_of.items()}, s.max_sector_weight)]
 
@@ -278,7 +286,8 @@ def _rank_size(llm, asof, memos, table, px, sector_of, prev_weights, s: Settings
     avg_rank, rankings = committee_rank(llm, asof, memos, table)
     weights, views = rank_weights(avg_rank, {t: m.model_dump() for t, m in memos.items()}, px, asof, sector_of,
                                   prev_weights, s)
-    return weights, {"avg_rank": avg_rank.round(2).to_dict(), "passes": rankings, "views": views.round(3).to_dict()}
+    return weights, {"avg_rank": avg_rank.round(2).to_dict(), "passes": rankings, "views": views.round(3).to_dict(),
+                     "notes": weights.attrs.get("notes", [])}
 
 
 def rank_weights(avg_rank: pd.Series, memos: dict[str, dict], px, asof, sector_of, prev_weights, s: Settings,
@@ -299,19 +308,33 @@ def rank_weights(avg_rank: pd.Series, memos: dict[str, dict], px, asof, sector_o
         opt = replace(opt, max_hub=s.graph_cap)
     held = set(prev_weights[prev_weights > 0].index) if prev_weights is not None else set()
     keep = ranked[:s.target_n] + [t for t in ranked[s.target_n:s.target_n + s.hold_buffer] if t in held]
+    first, widened_for_risk = list(keep), False
     while True:
         weights = optimize({t: memos[t] for t in keep}, px, asof, sector_of, prev_weights, opt, views=views[keep],
                            hubs=hubs)
+        info = dict(weights.attrs)
         if weights.empty:                  # no usable price history: hold the committee's picks equally
             weights = fit_weights(pd.Series(1.0, index=keep), s, [], group_caps(sector_of, s))
-        # sector caps can strand cash when the top picks crowd into two sectors: add the next-ranked
-        # name from a sector with room, until fully invested
+        unmet = info.get("unmet") or []
+        # the risk limits can't be met with these names: widen the choice to the next-ranked candidate.
+        # Sector caps can strand cash when the top picks crowd into two sectors, or a pick has too little
+        # price history: add the next-ranked name from a sector with room, until fully invested
         full = {sec for sec, w in weights.groupby(lambda t: sector_of.get(t, "Unknown")).sum().items()
                 if w >= s.max_sector_weight - 1e-3}
-        nxt = next((t for t in ranked if t not in keep and sector_of.get(t, "Unknown") not in full), None)
-        if weights.sum() >= 0.995 or nxt is None:
+        nxt = next((t for t in ranked if t not in keep and (unmet or sector_of.get(t, "Unknown") not in full)), None)
+        if (weights.sum() >= 0.995 and not unmet) or nxt is None:
             break
+        widened_for_risk = widened_for_risk or bool(unmet)
         keep.append(nxt)
+    notes = [f"{t} left out: only {n} of the last {info.get('lookback', 120)} sessions have prices (needs 80%)"
+             for t, n in (info.get("short_history") or {}).items()]
+    added = [t for t in keep if t not in first and t in weights.index]
+    if added:
+        notes.append(f"added {', '.join(added)} from further down the ranking to "
+                     + ("meet the market and semis limits" if widened_for_risk else "use the room the caps left"))
+    if unmet:
+        notes.append("WARNING: no mix of the candidates meets the market and semis limits: " + "; ".join(unmet))
+    weights.attrs = {"notes": notes, "unmet": unmet}
     return weights, views
 
 
@@ -327,6 +350,10 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
         nxt = spy[spy > pd.Period(month, "M").end_time]
         asof = nxt[0] if len(nxt) else spy[-1]
 
+    removed = {}
+    if s.universe == "watchlist":       # the owner's list is the whole universe: names taken off it are sold
+        removed = {t: "Removed from your watchlist." for t in incumbents or [] if t not in set(s.tickers)}
+        incumbents = [t for t in incumbents or [] if t not in removed]
     fc = Client()
     table = universe.build(s.universe, month, cfg, asof, incumbents, s.shortlist_n, fc, tickers=s.tickers)
     px, _ = universe._prices(list(table.index) + incumbents + ["SPY", "SMH"], asof)   # SMH: semis exposure limit
@@ -340,7 +367,7 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
     try:
         llm = LLM()
     except LLMError as e:                 # no LLM configured: FinCatch data only (fci app without an LLM key)
-        return _run_quant(month, s, asof, out, table, shortlist, px, sector_of, prev_weights, fc, str(e))
+        return _run_quant(month, s, asof, out, table, shortlist, px, sector_of, prev_weights, fc, str(e), removed)
     with ThreadPoolExecutor(max_workers=6) as ex:     # I/O bound; the client paces itself under the rate limit
         from .progress import Counter
         bar = Counter("Reading FinCatch evidence", len(shortlist))
@@ -367,7 +394,7 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
         memo = r[0]
         memo.ticker = p["ticker"]          # never trust the model to echo the key back
         memos[p["ticker"]] = memo
-    (out / "memos.json").write_text(json.dumps({t: m.model_dump() for t, m in memos.items()}, indent=1))
+    write_atomic(out / "memos.json", json.dumps({t: m.model_dump() for t, m in memos.items()}, indent=1))
     if len(failed) > MAX_MEMO_FAILURES * len(shortlist):   # too thin to rank on: keep the old index, retry later
         raise LLMError(f"{len(failed)} of {len(shortlist)} analyst memos failed; not rebuilding on the rest "
                        f"(first error: {next(r for r in results if isinstance(r, LLMError))})")
@@ -378,7 +405,8 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
         if s.sizing == "rank":
             weights, committee = _rank_size(llm, asof, memos, table, px, sector_of, prev_weights, s)
             views = pd.Series(committee["views"])
-            fixes = [f"committee ranked {len(memos)} memos; optimizer sized the top {s.target_n} non-avoid names"]
+            fixes = [f"committee ranked {len(memos)} memos; optimizer sized the top {s.target_n} non-avoid names",
+                     *committee.get("notes", [])]
         else:
             system = PM_SYSTEM.format(n=s.target_n, wmin=s.min_weight, wmax=s.max_weight, sec=s.max_sector_weight,
                                       cyc=s.max_cycle_weight)
@@ -396,7 +424,7 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
         if s.sizing != "pm":
             from .explain import explain
             trades = explain(prev_weights, weights, {t: m.model_dump() for t, m in memos.items()}, px, asof,
-                             sector_of, views=views)
+                             sector_of, limits(s), exit_reasons=removed, views=views)
     except LLMError as e:   # fall back to the deterministic order of the shortlist
         fixes = [f"{s.sizing} step failed ({e}); fell back to shortlist top {s.target_n}"]
         top = [t for t in table.index if t not in failed][:s.target_n]
@@ -411,12 +439,12 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
               "committee": committee, "trades": trades,
               "decision": decision.model_dump() if decision else None,
               "fincatch_calls": fc.calls, "llm_usage": llm.usage}
-    (out / "decision.json").write_text(json.dumps(result, indent=1))
+    write_atomic(out / "decision.json", json.dumps(result, indent=1))
     return result
 
 
 def _run_quant(month, s: Settings, asof, out: Path, table: pd.DataFrame, shortlist: list[str], px, sector_of,
-               prev_weights, fc, why: str) -> dict:
+               prev_weights, fc, why: str, removed: dict[str, str] | None = None) -> dict:
     """No-LLM mode: the universe's own FinCatch order (signal rank, lens score or size) stands in for the
     committee ranking, and the same optimizer and guardrails size the top target_n names."""
     from .explain import explain
@@ -428,17 +456,18 @@ def _run_quant(month, s: Settings, asof, out: Path, table: pd.DataFrame, shortli
                  "drivers": [], "risks": [], "red_flags": [], "evidence_quality": "medium", "cited_event_ids": [],
                  "expected_excess_return_pct": 0.0} for t in shortlist}
     weights, views = rank_weights(avg_rank, memos, px, asof, sector_of, prev_weights, s)
-    (out / "memos.json").write_text(json.dumps(memos, indent=1))
-    trades = explain(prev_weights, weights, memos, px, asof, sector_of, views=views)
+    write_atomic(out / "memos.json", json.dumps(memos, indent=1))
+    trades = explain(prev_weights, weights, memos, px, asof, sector_of, limits(s), exit_reasons=removed, views=views)
     result = {"version": s.version, "signal_month": month, "as_of": str(asof.date()), "llm": None,
               "pm_provider": None, "universe": s.universe, "shortlist": shortlist,
               "sources": table["source"].dropna().to_dict() if "source" in table else {},
               "memo_failures": [], "weights": weights.to_dict(), "cash": round(1 - float(weights.sum()), 4),
-              "guardrail_fixes": [f"no LLM ({why}); the universe's own order sized by the optimizer, top {s.target_n}"],
+              "guardrail_fixes": [f"no LLM ({why}); the universe's own order sized by the optimizer, top {s.target_n}",
+                                  *weights.attrs.get("notes", [])],
               "sizing": "rank", "pm_weights": None,
               "committee": {"avg_rank": avg_rank.round(2).to_dict(), "passes": [], "views": views.round(3).to_dict()},
               "trades": trades, "decision": None, "fincatch_calls": fc.calls, "llm_usage": {}}
-    (out / "decision.json").write_text(json.dumps(result, indent=1))
+    write_atomic(out / "decision.json", json.dumps(result, indent=1))
     return result
 
 

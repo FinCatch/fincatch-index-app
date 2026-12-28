@@ -18,6 +18,8 @@ SEED = ROOT if (ROOT / "config.json").exists() else Path(__file__).resolve().par
 def _app_home() -> Path:
     if sys.platform == "darwin":
         return Path.home() / "Library" / "Application Support" / "FinCatch Index"
+    if sys.platform == "win32":
+        return Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "FinCatch Index"
     return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "fincatch-index"
 
 
@@ -29,6 +31,17 @@ DATA = HOME / "data"
 SIGNALS = DATA / "signals"
 OUTPUT = HOME / "output"
 PORTFOLIO = HOME / "portfolio"
+
+
+def write_atomic(path: Path, data=None, *, frame=None, fmt: str = "text") -> None:
+    """Write via a temp file and rename, so a run stopped mid-write (Stop now, a crash) never leaves a torn file.
+    data: text; frame: a DataFrame written as fmt "parquet" or "csv"."""
+    tmp = path.with_name(path.name + ".tmp")
+    if frame is not None:
+        frame.to_parquet(tmp) if fmt == "parquet" else frame.to_csv(tmp, index=False)
+    else:
+        tmp.write_text(data)
+    tmp.replace(path)
 
 
 def load_config(path: Path | None = None) -> dict:

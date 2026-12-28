@@ -91,29 +91,54 @@ def optimize(memos: dict[str, dict], px: pd.DataFrame, asof: pd.Timestamp, secto
     """`views` (ticker -> z-score) overrides the memo-derived scores, so any signal can drive sizing.
     `hubs` (names x hubs, fcsl.graph.dependence) with `s.max_hub` caps exposure to every shared neighbour."""
     hist = px.loc[:asof].pct_change().tail(s.lookback_days)
-    names = [t for t in memos if t in hist.columns and memos[t].get("stance") != "avoid"]
-    cov_d = shrunk_cov(hist[names], s.shrink)
-    names = list(cov_d.index)
-    if not names:
-        return pd.Series(dtype=float)
-    cov = cov_d.values * 21                                     # monthly
+    wanted = [t for t in memos if memos[t].get("stance") != "avoid"]
+    names = list(shrunk_cov(hist[[t for t in wanted if t in hist.columns]], s.shrink).index)
+    # names left out for too little price history (shrunk_cov needs 80% of the lookback), for the journal
+    short = {t: int(hist[t].notna().sum()) if t in hist.columns else 0 for t in wanted if t not in names}
+    w, unmet = pd.Series(dtype=float), []
+    prev = prev if prev is not None else pd.Series(dtype=float)
+    for _ in range(4):        # dust dropped -> re-solve on the rest, so every limit still holds afterwards
+        if not names:
+            break
+        w, unmet = _solve(memos, hist, names, sector_of, prev, s, views, hubs)
+        dust = [t for t in names if w.get(t, 0) < s.min_position]
+        if not dust or len(dust) == len(names):
+            break
+        names = [t for t in names if t not in dust]
+    w = w[w >= s.min_position] if len(w) else w
+    w.attrs.update(short_history=short, unmet=unmet, lookback=s.lookback_days)
+    return w
+
+
+def _solve(memos, hist, names, sector_of, prev, s: OptSettings, views, hubs) -> tuple[pd.Series, list[str]]:
+    """One SLSQP solve over `names`. The per-name cap is never raised: when the name and sector caps can't add
+    up to 100%, the rest is cash. Returns weights (rounded down, so no total or cap is exceeded) and the risk
+    limits the result still misses (the solver can fail on an impossible set of names)."""
+    cov = shrunk_cov(hist[names], s.shrink).reindex(index=names, columns=names).fillna(0).values * 21   # monthly
     sigma = np.sqrt(np.diag(cov))
     z = (views if views is not None else memo_scores({t: memos[t] for t in names})).reindex(names).fillna(0).values
     alpha = s.ic * sigma * z
-    w_prev = (prev.reindex(names).fillna(0).values if prev is not None else np.zeros(len(names)))
+    w_prev = prev.reindex(names).fillna(0).values
     eps = 1e-6
 
-    def objective(w):
-        dw = w - w_prev
-        return -(alpha @ w) + 0.5 * s.risk_aversion * (w @ cov @ w) + s.turnover_cost * np.sqrt(dw * dw + eps).sum()
+    cap = s.max_weight
+    secs = pd.Series({t: sector_of.get(t, "Unknown") for t in names})
+    counts = secs.value_counts()
+    budget = min(1.0, sum(cap * n if sec == "Unknown" else min(s.max_sector, cap * n) for sec, n in counts.items()))
 
-    cons = [{"type": "eq", "fun": lambda w: w.sum() - 1.0}]
-    for sec in {sector_of.get(t, "Unknown") for t in names} - {"Unknown"}:
-        idx = np.array([sector_of.get(t) == sec for t in names])
+    def objective(w):
+        # return and risk of the invested part as if it were the whole portfolio: otherwise a small budget makes
+        # risk look negligible and the solver piles into the top name
+        dw, x = w - w_prev, w / budget
+        return -(alpha @ x) + 0.5 * s.risk_aversion * (x @ cov @ x) + s.turnover_cost * np.sqrt(dw * dw + eps).sum()
+    cons = [{"type": "eq", "fun": lambda w: w.sum() - budget}]
+    for sec in set(secs) - {"Unknown"}:
+        idx = (secs == sec).values
         cons.append({"type": "ineq", "fun": lambda w, i=idx: s.max_sector - w[i].sum()})
     cyc = np.array([memos[t].get("cycle_exposure") == "high" for t in names])
     if cyc.any() and s.max_cycle < 1:
         cons.append({"type": "ineq", "fun": lambda w, i=cyc: s.max_cycle - w[i].sum()})
+    betas = None
     if s.beta_band or s.max_semis_beta is not None:
         if not {"SPY", "SMH"} <= set(hist.columns):
             raise ValueError("exposure limits need SPY and SMH prices in px")
@@ -124,23 +149,31 @@ def optimize(memos: dict[str, dict], px: pd.DataFrame, asof: pd.Timestamp, secto
                      {"type": "ineq", "fun": lambda w, b=betas.market.values: hi - b @ w}]
         if s.max_semis_beta is not None:
             cons.append({"type": "ineq", "fun": lambda w, b=betas.semis.values: s.max_semis_beta - b @ w})
-    cap = max(s.max_weight, 1.0 / len(names))
     if s.max_hub is not None and hubs is not None:
         dep = hubs.reindex(index=names).fillna(0.0)
         dep = dep.loc[:, dep.clip(upper=1.0).mul(cap).sum() > s.max_hub]     # only hubs that could breach
         hub_cap = max(s.max_hub, cap)                                     # never below holding one name in full
         for h in dep.columns:
             cons.append({"type": "ineq", "fun": lambda w, d=dep[h].values: hub_cap - d @ w})
-    x0 = np.full(len(names), 1.0 / len(names))
+    x0 = np.full(len(names), budget / len(names))
     res = minimize(objective, x0, method="SLSQP", bounds=[(0, cap)] * len(names), constraints=cons,
                    options={"maxiter": 500, "ftol": 1e-10})
-    w = pd.Series(np.clip(res.x, 0, None), index=names)
-    w = w[w >= s.min_position]
-    # dropping dust and renormalising can nudge names over a cap: re-fit with the same guardrail code
-    from .analyst import Settings, fit_weights, group_caps
-    g = Settings(max_weight=cap, max_sector_weight=s.max_sector)
-    cycle = {t: "AI/semis cycle" if memos[t].get("cycle_exposure") == "high" else None for t in w.index}
-    return fit_weights(w, g, [], group_caps(sector_of, g) + [(cycle, s.max_cycle)]).round(4)
+    w = pd.Series(np.clip(res.x, 0, cap), index=names)
+    for sec in set(secs) - {"Unknown"}:                # the solver's tolerance can leave a cap a hair over
+        tot = w[(secs == sec).values].sum()
+        if tot > s.max_sector:
+            w[(secs == sec).values] *= s.max_sector / tot
+    if w.sum() > 1:
+        w /= w.sum()
+    w = pd.Series(np.floor(w.values * 1e4 + 1e-9) / 1e4, index=names)   # round down: never over a limit
+    unmet = []
+    if betas is not None and w.sum() > 0:
+        mkt, semi = float(betas.market.values @ w.values), float(betas.semis.values @ w.values)
+        if s.beta_band and not (s.beta_band[0] - 2e-3 <= mkt <= s.beta_band[1] + 2e-3):
+            unmet.append(f"market beta {mkt:.2f} is outside {s.beta_band[0]:g} to {s.beta_band[1]:g}")
+        if s.max_semis_beta is not None and semi > s.max_semis_beta + 2e-3:
+            unmet.append(f"semiconductor beta {semi:.2f} is above {s.max_semis_beta:g}")
+    return w, unmet
 
 
 def history(version: str, px: pd.DataFrame, sector_of: dict[str, str], s: OptSettings = OptSettings()) -> dict[str, pd.Series]:

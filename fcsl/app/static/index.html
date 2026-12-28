@@ -7,7 +7,7 @@
 <link rel="icon" href="/logo.png">
 <script>if (new URLSearchParams(location.search).has("native")) document.documentElement.classList.add("native");</script>
 <style>
-  /* Liquid glass. In the Mac app the window itself is translucent (macOS vibrancy) and the page is
+  /* Light theme only, on every device. Liquid glass. In the Mac app the window itself is translucent (macOS vibrancy) and the page is
      transparent; in a browser a soft colour field stands in behind the same glass panels.
      Interaction rule: nothing redraws the whole page. Lists, tabs and panels update in place and
      content swaps crossfade. */
@@ -26,28 +26,32 @@
     --ease: cubic-bezier(.32, .72, 0, 1);
     color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --text-1: #f5f6f8; --text-2: rgba(235, 238, 245, .66); --muted: rgba(235, 238, 245, .45);
-      --glass: rgba(40, 44, 56, .44); --glass-strong: rgba(52, 56, 70, .62); --glass-hover: rgba(58, 62, 78, .5);
-      --edge: rgba(255, 255, 255, .09); --hair: rgba(255, 255, 255, .08); --track: rgba(255, 255, 255, .08);
-      --shadow: 0 12px 40px rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .3);
-      --accent: #4a95f0; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --g1: #6c717c; --g2: #555a64; --g3: #41454e;
-      --bench: #9a9faa; --bench-2: #666b75; --neg: #ef7672; --pos: #45c08a;
-      --field: radial-gradient(1200px 700px at 10% -10%, #15284a 0%, transparent 60%),
-               radial-gradient(900px 600px at 100% 0%, #0f3a33 0%, transparent 55%),
-               radial-gradient(900px 700px at 60% 110%, #2a1a44 0%, transparent 60%), #0a0c12;
-      color-scheme: dark;
-    }
-  }
   * { box-sizing: border-box; } [hidden] { display: none !important; }
-  html, body { margin: 0; min-height: 100%; overscroll-behavior-y: none; }   /* no rubber-band: the bounce makes the sticky frosted bar flicker in WebKit */
+  html, body { margin: 0; min-height: 100%; }
+  /* the page's own scrollbar would take a column of its own; a thin bar floats over the page instead (see sbar) */
+  html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; width: 0; }
+  .sbar { position: fixed; right: 2px; top: 0; width: 12px; z-index: 40; cursor: default; touch-action: none; opacity: 0; transition: opacity .35s; }
+  .sbar.on, .sbar:hover, .sbar.drag { opacity: 1; transition-duration: .12s; }   /* only while scrolling, hovered or dragged */
+  .sbar::before { content: ""; position: absolute; inset: 0 3px; border-radius: 999px; background: rgba(20, 22, 30, .18); transition: background .15s, inset .15s; }
+  .sbar:hover::before, .sbar.drag::before { inset: 0 2px; background: rgba(20, 22, 30, .38); }
+  .sbar[hidden] { display: none; }   /* no overscroll-behavior here: in WebKit it stops mouse-wheel scrolling over the panes */
   body { background: var(--field); background-attachment: fixed; color: var(--text-1);
     font: 14px/1.5 var(--num); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
-  html.native, html.native body { background: transparent; }
+  html.native { background: transparent; }
+  /* the Mac window: the same colour field as the browser, translucent over the window's frosted material */
+  html.native body { background: radial-gradient(1200px 700px at 10% -10%, rgba(214, 228, 255, .85) 0%, transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(214, 243, 230, .95) 0%, transparent 55%),
+    radial-gradient(900px 700px at 60% 110%, rgba(240, 226, 255, .8) 0%, transparent 60%), rgba(244, 245, 248, .35);
+    background-attachment: fixed; }
   button { font: inherit; color: inherit; }
   .glass { background: var(--glass); border: 1px solid var(--edge); border-radius: 22px; box-shadow: var(--shadow);
     -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%); }
+  .ev .ev-note, .ev .ev-warn { display: block; font-size: 12px; margin-top: 3px; }
+  .ev .ev-note { color: var(--muted); } .ev .ev-warn { color: var(--neg); font-weight: 500; }
+  .ev .ev-warn::before { content: "⚠ "; }
+  .tag.warn { background: color-mix(in srgb, var(--neg) 22%, transparent); color: var(--neg); }
+  body:has(.savebar:not(.clean)) .ver { opacity: 0; }   /* the save bar takes that corner while there are changes */
+  .ver { position: fixed; right: 14px; bottom: 10px; z-index: 5; pointer-events: none; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; transition: opacity .2s; }
   .muted { color: var(--muted); font-size: 12.5px; } .neg { color: var(--neg); } .pos { color: var(--pos); }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @keyframes turn { to { transform: rotate(360deg); } }
@@ -103,6 +107,9 @@
   .lab-wrap small { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
   .section.dz { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 8px 0 22px; padding: 16px 18px; border-radius: 14px;
     border: 1px solid color-mix(in srgb, var(--neg) 45%, transparent); background: color-mix(in srgb, var(--neg) 6%, transparent); }
+  .section.rbnow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .rbnow b { display: block; font-size: 13px; } .rbnow small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .rbnow .btn { flex: none; }
   .dz b { display: block; font-size: 13px; color: var(--neg); } .dz small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
   .btn[disabled] { opacity: .45; pointer-events: none; }
   .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -274,7 +281,14 @@
   .hint-box a { color: var(--accent); font-weight: 500; text-decoration: none; cursor: pointer; }
   .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; align-items: start; }
   label { display: grid; gap: 6px; font-size: 12.5px; color: var(--text-2); }
-  .lab { display: flex; justify-content: space-between; } .lab b { font-size: 13px; font-weight: 600; color: var(--text-1); }
+  .lab { display: flex; justify-content: space-between; align-items: center; } .lab b { font-size: 13px; font-weight: 600; color: var(--text-1); }
+  .sld { display: grid; gap: 6px; font-size: 12.5px; color: var(--text-2); } .sld small { font-size: 11.5px; color: var(--muted); margin-top: -4px; line-height: 1.4; }
+  .sld .lab label { display: inline; }
+  .numv { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 600; color: var(--text-1); }
+  .numv input { width: 56px; padding: 3px 6px; text-align: right; font: inherit; font-weight: 600; border-radius: 8px; border: 1px solid transparent; background: transparent; -moz-appearance: textfield; }
+  .numv input:hover { border-color: var(--hair); } .numv input:focus { border-color: var(--accent); background: var(--glass-strong); outline: none; }
+  .numv input::-webkit-inner-spin-button, .numv input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .cashwarn { grid-column: 1 / -1; margin: 0; }
   label small { font-size: 11.5px; color: var(--muted); margin-top: -4px; }
   input[type=text], input[type=password], input[type=number], textarea { font: 14px var(--num); color: var(--text-1);
     background: var(--glass-strong); border: 1px solid var(--edge); border-radius: 12px; padding: 9px 12px; width: 100%;
@@ -405,6 +419,8 @@
   </div>
   <div class="view" id="v-settings" hidden></div>
 </main>
+<footer class="ver" id="ver"></footer>
+<div class="sbar" id="sbar" hidden aria-hidden="true"></div>
 <script>
 "use strict";
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -433,10 +449,10 @@ const DEFAULT_MODEL = { gemini: "gemini-3.1-flash-lite", anthropic: "claude-opus
 const EXAMPLES = ["Favour net cash balance sheets", "Prefer recurring revenue", "Be sceptical of guidance that depends on one customer",
   "Penalise pending litigation or regulatory probes", "Avoid companies diluting shareholders", "Weigh management commentary over headlines"];
 const SLIDERS = [
-  { k: "target_n", label: "Holdings", hint: "Names held", min: 1, max: 60, step: 1, fmt: v => v },
-  { k: "max_weight", label: "Max per name", hint: "Cap on any one stock", min: 1, max: 50, step: 0.5, scale: 100, fmt: v => `${v}%` },
-  { k: "max_sector_weight", label: "Max per sector", hint: "Cap on any one sector", min: 5, max: 100, step: 1, scale: 100, fmt: v => `${v}%` },
-  { k: "hold_buffer", label: "Hold buffer", hint: "Keep holdings ranked within top N + this", min: 0, max: 40, step: 1, fmt: v => v },
+  { k: "target_n", label: "Max holdings", hint: "Up to this many top-ranked names; the optimizer may hold fewer", min: 1, max: 60, step: 1, unit: "" },
+  { k: "max_weight", label: "Max per name", hint: "Cap on any one stock", min: 1, max: 50, step: 0.5, scale: 100, unit: "%" },
+  { k: "max_sector_weight", label: "Max per sector", hint: "Cap on any one sector", min: 5, max: 100, step: 1, scale: 100, unit: "%" },
+  { k: "hold_buffer", label: "Keep current names", hint: "A name you hold stays while it ranks within Max holdings + this many, so small rank changes don't force a trade", min: 0, max: 40, step: 1, unit: "" },
 ];
 const DEFAULTS = { target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10, rebalance: "monthly" };
 const CADENCE = { weekly: "Rebuilt on the first trading day of each week. About four times the analyst cost of monthly.",
@@ -476,9 +492,29 @@ function listInd() {
 }
 addEventListener("resize", () => { $$(".seg").forEach(seg); listInd(); });
 
+/* ---------- page scrollbar: a thin thumb over the page, synced with scrolling, draggable ---------- */
+(() => {
+  const bar = $("#sbar"), pad = 4;
+  const geo = () => { const d = document.documentElement, ih = innerHeight, sh = d.scrollHeight;
+    const h = Math.max(36, (ih - 2 * pad) * ih / sh); return { ih, sh, h, room: ih - 2 * pad - h, max: sh - ih }; };
+  const draw = () => { const g = geo(); bar.hidden = g.max <= 1; if (bar.hidden) return;
+    bar.style.height = `${g.h}px`; bar.style.transform = `translateY(${pad + (scrollY / g.max) * g.room}px)`; };
+  let from = null;
+  bar.addEventListener("pointerdown", e => { from = { y: e.clientY, top: scrollY }; bar.setPointerCapture(e.pointerId); bar.classList.add("drag"); e.preventDefault(); });
+  bar.addEventListener("pointermove", e => { if (!from) return; const g = geo(); scrollTo(0, from.top + (e.clientY - from.y) * g.max / Math.max(1, g.room)); });
+  const end = () => { from = null; bar.classList.remove("drag"); };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+  let fade;
+  const show = () => { bar.classList.add("on"); clearTimeout(fade); fade = setTimeout(() => bar.classList.remove("on"), 1000); };
+  addEventListener("scroll", () => { draw(); show(); }, { passive: true }); addEventListener("resize", draw);
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse" && innerWidth - e.clientX < 18 && !bar.hidden) show(); }, { passive: true });
+  new ResizeObserver(draw).observe(document.body); draw();
+})();
+
 /* ---------- boot ---------- */
 async function load() {
   S = await api("/api/state"); drafts = clone(S.books); statusBar();
+  $("#ver").textContent = S.version ? `FinCatch Index v${S.version}` : "";
   cur = drafts[0]?.id ?? null;
   if (!S.keys.FINCATCH_API_KEY) view = "settings";
   renderList(); renderHead(); renderBody(true); renderSettings(); showView(view, true); runBox();
@@ -590,6 +626,10 @@ async function renderBody(first) {
 
 /* ---------- overview ---------- */
 const plural = (n, w, many) => `${n} ${n === 1 ? w : many || w + "s"}`;
+const rebalCost = b => {           // one rebuild: one memo per candidate with an LLM; FinCatch screen calls only without
+  const e = S.estimates?.[b.id], per = e && e.rebalances ? Math.round(e.memos / e.rebalances) : 0;
+  return llmOn() ? (per ? `It uses about ${per} analyst memos and ${per * 4} FinCatch calls.` : "") : "Without an LLM it only uses FinCatch calls and takes a minute or two.";
+};
 const btCost = id => { const e = S.estimates?.[id]; return e ? `${plural(e.rebalances, "rebuild")}, about ${e.memos} analyst memos and ${e.memos * 4} FinCatch calls` : ""; };
 const btMinutes = id => Math.max(2, Math.round((S.estimates?.[id]?.memos || 0) / 15));   // ~1.5 min per 12 memos measured, months run in sequence
 const BT_NOTE = "Simulated: each rebuild ran this index's AI analyst on FinCatch evidence as of that date. Exits on news between rebuilds aren't simulated, and the model may already know how some of these months turned out. Not a track record.";
@@ -653,18 +693,22 @@ function wireOverview(b, d) {
     g.adj = g.reb.length + g.ex.length > 0;
   });
   const STANCE = { overweight: "pos", neutral: "", avoid: "neg" };
+  const cap1 = t => t ? t[0].toUpperCase() + t.slice(1) : t;
   const dayHtml = (g, open) => {
     const mix = Object.entries(g.rev.reduce((m, x) => (m[x.stance || "reviewed"] = (m[x.stance || "reviewed"] || 0) + 1, m), {}))
       .sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`).join(" · ");
     const head = g.ex.length ? g.ex.map(x => x.title).join(" · ") : g.reb.length ? g.reb[0].title
       : g.cu.length ? `${g.cu[0].title} · no trades` : `No trades · ${plural(g.rev.length || g.watch.length, "holding")} reviewed`;
-    const tag = g.ex.length ? `<span class="tag trade">Trade</span>` : g.reb.length ? `<span class="tag rebalance">Rebalance</span>` : `<span class="tag">Review</span>`;
+    const tag = (g.reb.some(x => x.warnings?.length) ? `<span class="tag warn" title="A risk limit could not be met">Limit missed</span>` : "") +
+      (g.ex.length ? `<span class="tag trade">Trade</span>` : g.reb.length ? `<span class="tag rebalance">Rebalance</span>` : `<span class="tag">Review</span>`);
     const counts = g.adj ? [g.reb.length && g.ex.length ? "rebalance" : "", g.ex.length > 1 ? plural(g.ex.length, "trade") : "",
         g.rev.length ? plural(g.rev.length, "review") : "", g.watch.length ? plural(g.watch.length, "supply-chain note") : ""].filter(Boolean).join(" · ")
       : [mix, g.watch.length ? plural(g.watch.length, "supply-chain note") : ""].filter(Boolean).join(" · ");
     const body = [
       ...g.cu.map(x => `<div class="ev"><b>${esc(x.title)}</b><span>${esc(x.detail)}</span></div>`),
-      ...g.reb.map(x => `<div class="ev"><b>${esc(x.title)}</b><span>${esc(x.detail)}</span></div>`),
+      ...g.reb.map(x => `<div class="ev"><b>${esc(x.title)}</b><span>${esc(x.detail)}</span>${
+        (x.warnings || []).map(w => `<span class="ev-warn">${esc(cap1(w))}</span>`).join("")}${
+        (x.notes || []).map(n => `<span class="ev-note">${esc(cap1(n))}</span>`).join("")}</div>`),
       ...g.ex.map(x => `<div class="ev"><b>${esc(x.title)}</b><span>${esc(x.detail)}</span></div>`),
       g.rev.length ? `<div class="ev"><b>Reviewed after new events</b><span class="legend-s"><i class="pos"></i>overweight <i></i>neutral <i class="neg"></i>avoid · click for the agent's view</span><div class="rchips">${g.rev.map((x, i) =>
           `<button class="rchip" data-i="${i}" title="${esc(x.stance || "")}${x.conviction ? `, conviction ${x.conviction} of 5` : ""}. ${esc(GLOSS[x.stance] || "")}"><i class="${STANCE[x.stance] ?? ""}"></i>${esc(x.ticker)}${x.conviction ? `<small>${x.conviction}/5</small>` : ""}</button>`).join("")}</div>
@@ -872,6 +916,20 @@ function sliderFor(s, b) {
   if (s.k !== "target_n" || b.universe !== "watchlist") return s;
   return { ...s, max: Math.max(2, (b.tickers || []).length) };
 }
+function setSlider(b, k, v) {                   // one value, three places: the slider, the typed box and the index
+  const s = sliderFor(SLIDERS.find(x => x.k === k), b), r = $(`input[data-k="${k}"]`), n = $(`input[data-num="${k}"]`);
+  if (!Number.isFinite(v)) v = (b[k] ?? DEFAULTS[k]) * (s.scale || 1);
+  v = Math.min(s.max, Math.max(s.min, Math.round(v / s.step) * s.step)); v = +v.toFixed(1);
+  if (r) { r.max = s.max; r.value = v; r.style.setProperty("--p", `${(v - s.min) / Math.max(1, s.max - s.min) * 100}%`); }
+  if (n) { n.max = s.max; n.value = v; }
+  b[k] = v / (s.scale || 1); cashNote(b);
+}
+function cashNote(b) {                          // caps that can't add up to 100% leave cash: say so before saving
+  const el = $("#cashwarn"); if (!el) return;
+  const n = b.target_n ?? DEFAULTS.target_n, w = b.max_weight ?? DEFAULTS.max_weight, room = n * w;
+  el.hidden = room >= 0.999;
+  el.textContent = el.hidden ? "" : `${n} ${n === 1 ? "name" : "names"} at most ${+(w * 100).toFixed(1)}% each adds up to ${Math.round(room * 100)}%, so at least ${100 - Math.round(room * 100)}% stays in cash. Raise Max holdings or Max per name to invest it all.`;
+}
 function configureHtml(b) {
   const llm = llmOn(), saved = !!S.summaries[b.id];
   return `<div class="cfg"><ol class="rail" id="rail"><span class="fill"></span>${RAIL.map(r => `<li data-go="${r.id}"><span class="d"></span><div><b>${r.t}</b>${r.d ? `<small>${r.d}</small>` : ""}</div></li>`).join("")}</ol>
@@ -893,14 +951,18 @@ function configureHtml(b) {
         <div class="examples">${EXAMPLES.map(x => `<button class="ex ${(b.instructions || "").includes(x) ? "used" : ""}" ${llm ? "" : "disabled"}>+ ${esc(x)}</button>`).join("")}</div></div>
       <div class="section" id="s-size"><h4>Sizing and risk</h4>
         <div class="fields">${SLIDERS.map(s0 => { const s = sliderFor(s0, b), v = Math.min((b[s.k] ?? DEFAULTS[s.k]) * (s.scale || 1), s.max);
-          return `<label><span class="lab">${s.label}<b data-out="${s.k}">${s.fmt(+v.toFixed(1))}</b></span>
-            <input type="range" data-k="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" style="--p:${(v - s.min) / Math.max(1, s.max - s.min) * 100}%"><small>${s.hint}</small></label>`; }).join("")}
+          return `<div class="sld"><span class="lab"><label for="sl-${s.k}">${s.label}</label><span class="numv"><input type="number" data-num="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${+v.toFixed(1)}" aria-label="${s.label}">${s.unit}</span></span>
+            <input type="range" id="sl-${s.k}" data-k="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" style="--p:${(v - s.min) / Math.max(1, s.max - s.min) * 100}%"><small>${s.hint}</small></div>`; }).join("")}
+          <div class="hint-box cashwarn" id="cashwarn" hidden></div>
           <label>Trading cost per trade (%)<input type="number" id="fee" min="0" max="2" step="0.01" value="${+((b.cost_bps || 0) / 100).toFixed(2)}">
             <small>Charged on the amount bought and sold at each rebalance or exit. 0 for none; 0.05 is 5 basis points.</small></label>
           <div class="lab-wrap"><span class="lab">Rebalance</span><div class="seg" id="cad">${Object.keys(CADENCE).map(k =>
             `<button data-c="${k}" aria-selected="${(b.rebalance || "monthly") === k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div>
             <small id="cad-why">${CADENCE[b.rebalance || "monthly"]} Holdings are still reviewed against new events at every update.</small></div>
           <label class="switch wide"><span class="sw-t"><span>Market and semis limits</span><small>Keeps the index's beta to the S&amp;P 500 between 0.9 and 1.1, and its semiconductor beta at most 0.3</small></span><input type="checkbox" id="rc" ${b.risk_controlled !== false ? "checked" : ""}></label></div></div>
+      ${saved ? `<div class="section rbnow" id="s-rebal"><div><b>Rebalance now</b>
+        <small>Rebuilds this index on the latest close instead of waiting for its ${esc(b.rebalance || "monthly")} rebalance: fresh candidates, ${llm ? "new analyst memos," : "ranked in the universe's order,"} and new weights under your limits. ${rebalCost(b)} Your regular schedule stays the same.</small></div>
+        <button class="btn ghost" id="rebal">Rebalance now</button></div>` : ""}
       <div class="section dz"><div><b>Danger zone</b>
         <small>Deleting this index stops it running and removes it from your list. Its history stays on disk, but you can't bring it back from the app.</small></div>
         <button class="btn destroy" id="del">Delete index</button></div>
@@ -925,6 +987,13 @@ function wireConfigure(b) {
   nm.oninput = () => { b.name = nm.value; checkName(); touch(); $("#head h1").textContent = b.name || "Untitled"; };
   checkName();
   if ($("#cap")) $("#cap").oninput = () => { b.start_nav = +$("#cap").value; touch(); };
+  $("#rebal") && ($("#rebal").onclick = () => {
+    if (dirty) return alert("Save or discard your changes first: the rebalance uses the saved settings.");
+    if (S.job.running) return alert("Wait for the current run to finish.");
+    if (b.enabled === false) return alert("This index is paused; turn on Active to rebalance it.");
+    if (!confirm(`Rebalance "${b.name}" now? It catches up to the latest close, then rebuilds the holdings. ${rebalCost(b)}`)) return;
+    startRun("rebalance", b.id);
+  });
   $("#del").onclick = async () => {
     if (!confirm(`Delete "${b.name}"? It stops running and leaves this list; its history stays on disk.`)) return;
     const i = drafts.indexOf(b); drafts.splice(i, 1); const el = $(`.item[data-id="${CSS.escape(b.id)}"]`);
@@ -966,21 +1035,17 @@ function wireConfigure(b) {
   });
   $$("[data-goto]").forEach(a => a.onclick = () => showView(a.dataset.goto));
   // sliders
-  $$("input[type=range]").forEach(r => r.oninput = () => {
-    const s = sliderFor(SLIDERS.find(x => x.k === r.dataset.k), b);
-    r.style.setProperty("--p", `${(r.value - s.min) / Math.max(1, s.max - s.min) * 100}%`);
-    $(`[data-out="${s.k}"]`).textContent = s.fmt(+(+r.value).toFixed(1));
-    b[s.k] = +r.value / (s.scale || 1); touch();
+  $$("input[type=range]").forEach(r => r.oninput = () => { setSlider(b, r.dataset.k, +r.value); touch(); });
+  $$("input[data-num]").forEach(n => {                 // type a value: snapped to the slider's range and step on Enter or blur
+    n.onchange = () => { setSlider(b, n.dataset.num, n.value === "" ? NaN : +n.value); touch(); };
+    n.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); n.blur(); } };
   });
+  cashNote(b);
   function capHoldings() {                      // a watchlist can't hold more names than it lists
     const r = $("input[data-k=target_n]"), s = sliderFor(SLIDERS[0], b);
     r.max = s.max; if ((b.target_n ?? 15) > s.max) b.target_n = s.max;
-    r.value = b.target_n ?? 15; r.style.setProperty("--p", `${(r.value - s.min) / Math.max(1, s.max - s.min) * 100}%`);
-    $(`[data-out="target_n"]`).textContent = r.value;
-    if ((b.max_weight ?? DEFAULTS.max_weight) * (b.target_n ?? 15) < 1) {
-      b.max_weight = Math.min(.5, Math.ceil(100 / b.target_n) / 100); const w = $("input[data-k=max_weight]");
-      w.value = b.max_weight * 100; w.style.setProperty("--p", `${(w.value - 1) / 49 * 100}%`); $(`[data-out="max_weight"]`).textContent = `${w.value}%`;
-    }
+    setSlider(b, "target_n", b.target_n ?? 15);
+    if ((b.max_weight ?? DEFAULTS.max_weight) * (b.target_n ?? 15) < 1) setSlider(b, "max_weight", Math.min(50, Math.ceil(100 / b.target_n)));
   }
   $("#rc").onchange = () => { b.risk_controlled = $("#rc").checked; touch(); };
   $("#fee").oninput = () => { b.cost_bps = Math.max(0, Math.min(200, Math.round((+$("#fee").value || 0) * 10000) / 100)); touch(); };
@@ -1034,6 +1099,7 @@ function runBox() {
     const failed = j.action && j.exit_code, active = S.books.some(b => b.enabled !== false);
     el.innerHTML = `${failed ? `<div class="run-err">Couldn't finish: ${esc(j.error || "see the log")}. <a class="btn text" id="log" style="padding:0">View log</a></div>` : ""}
       ${j.stopped ? `<div class="muted" style="text-align:center">${j.action === "simulate" ? "Backtest stopped. Run it again to continue where it left off."
+        : j.stopped_now ? "Stopped. The index it was on stays as of its last update; the next update redoes it."
         : "Stopped. The next update picks up where it left off."}</div>` : ""}
       <button class="btn primary" id="go" ${S.keys.FINCATCH_API_KEY && active ? "" : "disabled"}>Update all</button>
       <div class="muted" style="text-align:center">${!active && S.books.length ? "Every index is paused" : last ? `Last updated ${fmtDate(last)}` : "Not run yet"}</div>`;
@@ -1043,9 +1109,13 @@ function runBox() {
   if (!$("#run .steps")) {
     el.innerHTML = `<div class="run-h"><b id="rt"></b><span class="muted" id="rc2"></span></div><span class="bar"><span id="rb"></span></span><ol class="steps" id="rs"></ol>
       <button class="btn ghost sm" id="stop">Stop</button>`;
-    $("#stop").onclick = async () => { try { S.job = await api("/api/stop", {}); runBox(); } catch (e) { alert(e.message); } };
+    $("#stop").onclick = async () => {        // first press: stop after this index; second: stop now
+      try { S.job = await api("/api/stop", S.job.stopping ? { now: true } : {}); runBox(); } catch (e) { alert(e.message); } };
   }
-  const st = $("#stop"); st.disabled = !!j.stopping; st.textContent = j.stopping ? "Stopping after this index…" : "Stop";
+  const st = $("#stop"); st.textContent = j.stopping ? "Stop now" : "Stop";
+  st.title = j.stopping ? "End the run immediately; the index it is on is redone at the next update" : "Stop after the index it is on";
+  let sn = $("#stopnote"); if (!sn) { st.insertAdjacentHTML("beforebegin", `<div class="muted" id="stopnote" style="text-align:center"></div>`); sn = $("#stopnote"); }
+  sn.textContent = j.stopping ? (j.action === "simulate" ? "Stopping after this month…" : "Stopping after this index…") : "";
   const sess = p.session;
   $("#rt").textContent = (who ? `${who} · ` : "") + (sess ? sess.label.replace(/Trading day (\S+)/, (_, d) => `Updating ${fmtDate(d)}`) : "Starting…");
   $("#rc2").textContent = sess && sess.n > 1 ? `${sess.i} of ${sess.n}` : "";
@@ -1128,8 +1198,7 @@ function renderSettings() {
       <div class="sfoot"><button class="btn ghost" id="check">Test connection</button>
         <div style="display:flex;gap:8px;align-items:center"><span class="msg" id="smsg"></span><button class="btn ghost" id="sdiscard" hidden>Discard</button><button class="btn primary" id="ssave" disabled>Save</button></div></div>
     </section>
-    <div class="results" id="results"></div>
-    <p class="muted" style="text-align:center;margin-top:10px">Keys stay on this computer and are never shown again.</p>`;
+    <div class="results" id="results"></div>`;
   requestAnimationFrame(() => seg($("#provseg")));
   wireSettings();
 }

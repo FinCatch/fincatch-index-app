@@ -113,30 +113,36 @@ def cmd_daily(a, cfg):
         from .progress import report
         report("No active indices", 1, 1, level="session")
         return print("nothing to run: every index is paused")
+    force = set(a.book or []) if a.rebalance else set()
+    if a.rebalance and not a.book:
+        raise SystemExit("--rebalance needs --book: which index to rebalance now")
     if not a.catch_up:
-        return print(run(cfg, pd.Timestamp(a.date) if a.date else None, a.book))
+        return print(run(cfg, pd.Timestamp(a.date) if a.date else None, a.book, force))
     # the app fast-forwards a gap (P&L first, then one review); the house worker replays each day so its
     # record keeps every exit on the day it happened
     days = pending_sessions(a.book, max_sessions=10_000 if APP_MODE else 30)
     if not days:
-        from .daily import changed_books
+        from .daily import changed_books, last_session
         from .progress import report
-        if todo := changed_books(a.book):           # settings changed: rebuild now on the last close
+        todo = changed_books(a.book)
+        if force:                                   # Rebalance now on an up-to-date index: rebuild on its last close
+            todo |= {b: last_session(b) for b in force}
+        if todo:                                    # settings changed: rebuild now on the last close
             day = max(todo.values())
             report(f"Trading day {day.date()}", 1, 1, level="session")
-            return print(run(cfg, day, list(todo)), flush=True)
+            return print(run(cfg, day, list(todo), force), flush=True)
         report("Already up to date", 1, 1, level="session")
         return print("up to date: no completed US session since the last run")
     from .progress import report
     from .progress import stop_requested
     if APP_MODE and len(days) > 1:
-        return print(fast_forward(cfg, days, a.book), flush=True)
+        return print(fast_forward(cfg, days, a.book, force), flush=True)
     for k, d in enumerate(days, 1):     # every missed session in order, so exits and rebalances land on their day
         if stop_requested():
             report("Stopped", k - 1, len(days), level="session")
             return print(f"stopped on request after {k - 1} of {len(days)} trading days", flush=True)
         report(f"Trading day {d.date()}", k, len(days), level="session")
-        print(run(cfg, d, a.book), flush=True)
+        print(run(cfg, d, a.book, force if d == days[-1] else set()), flush=True)
     report("Up to date", len(days), len(days), level="session")
 
 
@@ -192,6 +198,8 @@ def main():
     d = sub.add_parser("daily"); d.add_argument("--date")
     d.add_argument("--catch-up", action="store_true",
                    help="run every completed US session since the last run (for schedulers; safe to run any time)")
+    d.add_argument("--rebalance", action="store_true",
+                   help="rebuild the --book index(es) now, on the latest close, whatever their schedule")
     d.add_argument("--book", action="append",
                    help="run only these live books (bigcap, lenses, news, or the app's own; default: all)")
     sub.add_parser("export")

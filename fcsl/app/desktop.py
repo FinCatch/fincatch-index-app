@@ -56,13 +56,16 @@ def run(port: int = 8765) -> None:
         if srv is not None:
             threading.Event().wait()   # keep serving until Ctrl+C
         return
-    _brand_process()
-    win = webview.create_window(NAME, url + "?native=1", width=1240, height=880, min_size=(900, 620),
-                                transparent=True, vibrancy=True, background_color="#000000")
-    win.events.shown += lambda: _glass(win)
+    if sys.platform == "darwin":       # liquid glass under a transparent title bar (macOS only)
+        _brand_process()
+        win = webview.create_window(NAME, url + "?native=1", width=1240, height=880, min_size=(900, 620),
+                                    transparent=True, vibrancy=True, background_color="#000000")
+        win.events.shown += lambda: _glass(win)
+    else:                              # Windows: a normal window (Edge WebView2)
+        win = webview.create_window(NAME, url, width=1240, height=880, min_size=(900, 620))
     if srv is not None:
         win.events.closed += srv.shutdown
-    webview.start(_set_icon)
+    webview.start(_set_icon if sys.platform == "darwin" else None)
 
 
 def _glass(win) -> None:
@@ -84,6 +87,7 @@ def _glass(win) -> None:
         w = win.native
         if w is None:
             return
+        w.setAppearance_(AppKit.NSAppearance.appearanceNamed_(AppKit.NSAppearanceNameAqua))   # light, whatever the Mac uses
         w.setStyleMask_(w.styleMask() | AppKit.NSWindowStyleMaskFullSizeContentView)
         w.setTitlebarAppearsTransparent_(True)
         w.setTitleVisibility_(AppKit.NSWindowTitleHidden)

@@ -21,7 +21,7 @@ import json
 
 import pandas as pd
 
-from . import DATA
+from . import DATA, write_atomic
 from .fincatch import Client, FinCatchError
 
 RELATIONSHIPS = DATA / "relationships"
@@ -47,7 +47,7 @@ def relationships(c: Client, ticker: str, role: str, today: pd.Timestamp | None 
         rows = []
     rows = [{k: r.get(k) for k in ("ticker", "name", "kind", "relationship_count", "first_seen", "last_seen")} for r in rows]
     RELATIONSHIPS.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps({"fetched": str(today.date()), "rows": rows}, indent=1))
+    write_atomic(f, json.dumps({"fetched": str(today.date()), "rows": rows}, indent=1))
     return rows
 
 

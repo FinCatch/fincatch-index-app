@@ -130,7 +130,17 @@ def _child_env() -> dict:
     env["PYTHONPATH"] = os.pathsep.join([site, *filter(None, [os.environ.get("PYTHONPATH")])])
     if read_env().get("LLM_PROVIDER", "none") == "none":
         env["LLM_PROVIDER"] = "none"
+    env["PYTHONUTF8"] = "1"            # Windows defaults to a legacy code page; the books and notes are UTF-8
+    env["PYTHONUNBUFFERED"] = "1"      # progress lines reach the app as they happen
     return env
+
+
+def engine_cmd(*args: str) -> list[str]:
+    """How to run `python -m fcsl ARGS` from this app. The Windows build has no separate Python: it ships a
+    second executable, fci-engine.exe, for these jobs (fcsl/app/winmain.py, packaging/windows/fci.spec)."""
+    if getattr(sys, "frozen", False):                   # the Windows build's console-less engine, beside the app
+        return [str(Path(sys.executable).with_name("fci-engine" + (".exe" if sys.platform == "win32" else ""))), *args]
+    return [sys.executable, "-u", "-m", "fcsl", *args]
 
 
 def cmd_daily(a):

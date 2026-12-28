@@ -18,7 +18,7 @@ import shutil
 
 import pandas as pd
 
-from . import HOME, PORTFOLIO, signals, universe
+from . import HOME, PORTFOLIO, signals, universe, write_atomic
 from .analyst import run as analyst_run
 from .books import BACKTEST_MONTHS as MONTHS, backtest_inputs as inputs
 from .backtest import _hold, schedule, stats
@@ -111,6 +111,6 @@ def run(cfg: dict, bid: str) -> dict:
         "weekly_as_monthly": s.rebalance == "weekly",       # signals are monthly, so weekly is simulated monthly
         "fincatch_calls": calls,
     }
-    (PORTFOLIO / bid / "backtest.json").write_text(json.dumps(result))
+    write_atomic(PORTFOLIO / bid / "backtest.json", json.dumps(result))
     report("Backtest saved", done, len(sched), level="session")
     return result

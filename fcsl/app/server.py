@@ -7,6 +7,7 @@ never sent back to the browser: the page only learns whether each one is set.
 from __future__ import annotations
 
 import json
+import signal
 import subprocess
 import sys
 import threading
@@ -21,7 +22,7 @@ import re
 
 from .. import DATA, HOME, OUTPUT, PORTFOLIO, SEED, links
 from ..books import backtest_estimate, backtest_inputs, memos_path, validate
-from .cli import KEYS, _child_env, read_env, write_env
+from .cli import KEYS, _child_env, engine_cmd, read_env, write_env
 
 STATIC = Path(__file__).resolve().parent / "static"
 LOGO = SEED / "web" / "logo.png"
@@ -41,7 +42,15 @@ def _version() -> str:
 VERSION = _version()
 JOB_LOG = HOME / "logs" / "app-job.log"
 STOP_FILE = HOME / "logs" / "stop-request"        # see fcsl/progress.stop_requested
-ACTIONS = {"daily": ["daily", "--catch-up"], "usage": ["usage"], "simulate": ["simulate"]}
+ACTIONS = {"daily": ["daily", "--catch-up"], "usage": ["usage"], "simulate": ["simulate"],
+           "rebalance": ["daily", "--catch-up", "--rebalance"]}      # Rebalance now: catch up, then rebuild one index
+
+
+def _signame(code: int) -> str:
+    try:
+        return signal.Signals(-code).name
+    except ValueError:
+        return f"signal {-code}"
 
 
 class Job:
@@ -53,6 +62,7 @@ class Job:
     code: int | None = None
     stopping = False
     book: str | None = None                       # the one index this run is for (None: every active index)
+    killed = False                                # ended by Stop now, not by a failure
 
     @classmethod
     def stop(cls) -> None:
@@ -60,6 +70,15 @@ class Job:
         if cls.proc and cls.proc.poll() is None:
             STOP_FILE.touch()
             cls.stopping = True
+
+    @classmethod
+    def stop_now(cls) -> None:
+        """End the run at once. Each index's state is saved whole or not at all and caches are written by rename
+        (see fcsl.write_atomic), so the index it was on stays as of its last update and the next update redoes it."""
+        with cls.lock:
+            if cls.proc and cls.proc.poll() is None:
+                cls.stopping = cls.killed = True
+                cls.proc.terminate()
 
     @classmethod
     def start(cls, action: str, book: str | None = None) -> str | None:
@@ -70,10 +89,10 @@ class Job:
             JOB_LOG.parent.mkdir(parents=True, exist_ok=True)
             log = JOB_LOG.open("w")
             STOP_FILE.unlink(missing_ok=True)
-            cls.proc = subprocess.Popen([sys.executable, "-u", "-m", "fcsl", *args], stdout=log,
+            cls.proc = subprocess.Popen(engine_cmd(*args), stdout=log,
                                         stderr=subprocess.STDOUT, env={**_child_env(), "FCI_STOP_FILE": str(STOP_FILE)},
-                                        cwd=HOME)
-            cls.action, cls.started, cls.code, cls.stopping, cls.book = action, time.time(), None, False, book
+                                        cwd=HOME, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            cls.action, cls.started, cls.code, cls.stopping, cls.book, cls.killed = action, time.time(), None, False, book, False
         return None
 
     @classmethod
@@ -102,7 +121,7 @@ class Job:
                     steps[-1].update(pr)
                 else:
                     steps.append({**pr, "key": key})
-        failed = not running and cls.code not in (None, 0)
+        failed = not running and cls.code not in (None, 0) and not cls.killed
         for k, st in enumerate(steps):
             st["state"] = "done" if (k < len(steps) - 1 or not running) and not (failed and k == len(steps) - 1) else \
                 ("failed" if failed else "active")
@@ -123,13 +142,22 @@ class Job:
                     if cls.action == "simulate" else "nothing was traded, and the next update picks up from here")
             error = (f"your {quota['service']} quota is used up; {what} once it resets" if quota.get("used_up") else
                      f"{quota['service']} is rate-limiting this key; {what}. Try again in a few minutes")
+        elif failed and cls.code < 0:                   # killed by a signal: the engine had no chance to print why
+            error = (f"the run was stopped from outside the app ({_signame(cls.code)}) before it finished; "
+                     "days already finished are kept, and the next update picks up from there")
         elif failed:
             err = [l for l in text.splitlines() if re.match(r"^[A-Za-z_.]*(Error|Exception|Exit)\b.*:", l)]
             error = _plain(err[-1].split(":", 1)[1].strip() if err else "the run stopped unexpectedly", "FinCatch")
         log = "\n".join(l for l in text.splitlines() if not l.startswith(("@@progress ", "@@quota "))
                         and "possibly delisted" not in l and not l.startswith("$"))[-6000:]
+        if failed:                                      # never an empty log: say how the run ended and where
+            last = next((f"{p.get('label')}" for p in reversed([session, *steps]) if p), None)
+            log += ("\n\n" if log else "") + (f"The run ended with exit code {cls.code}"
+                    + (f" ({_signame(cls.code)})" if cls.code < 0 else "")
+                    + (f" during: {last}" if last else "") + ".")
         return {"running": running, "action": cls.action, "book": cls.book, "started": cls.started, "exit_code": cls.code, "log": log,
-                "stopping": running and cls.stopping, "stopped": not running and cls.stopping and not failed, "quota": quota,
+                "stopping": running and cls.stopping, "stopped": not running and cls.stopping and not failed, "stopped_now": not running and cls.killed,
+                "quota": quota,
                 "progress": {"session": session, "steps": [{k: v for k, v in st.items() if k != "key"} for st in steps],
                              "fraction": frac}, "error": error}
 
@@ -204,7 +232,8 @@ def _journal(bid: str) -> list[dict]:
         elif k == "catch_up":
             n = j.get("sessions", 0)
             title = f"Caught up {n} trading days"
-            since = date.fromisoformat(j["since"]).strftime("%b %-d") if j.get("since") else "the last update"
+            d = date.fromisoformat(j["since"]) if j.get("since") else None
+            since = f"{d:%b} {d.day}" if d else "the last update"     # (%-d is not portable to Windows)
             detail = (f"Prices marked to market from {since} with no trades, then one review of all news since then"
                       + ("; older news counted for less" if j.get("weighted") else ""))
         elif k == "chain_watch":
@@ -214,7 +243,11 @@ def _journal(bid: str) -> list[dict]:
             title, detail = k.replace("_", " ").capitalize(), ""
         trades = [{"ticker": t.get("ticker"), "action": t.get("action"), "reason": t.get("reason")}
                   for t in j.get("trades") or [] if isinstance(t, dict)]
+        # what the sizing had to work around (short price history, names added, limits it couldn't meet)
+        notes = [f for f in j.get("fixes") or [] if not f.startswith(("committee ranked", "no LLM (", "sized by"))]
         out.append({"date": j["date"], "kind": k, "title": title, "detail": detail, "text": f"{title}. {detail}",
+                    "notes": [n for n in notes if not n.startswith("WARNING")],
+                    "warnings": [n.removeprefix("WARNING: ") for n in notes if n.startswith("WARNING")],
                     "trades": trades[:30], "ticker": j.get("ticker"), "stance": j.get("stance"),
                     "conviction": j.get("conviction")})
     return out[::-1][:500]
@@ -436,14 +469,14 @@ class Handler(BaseHTTPRequestHandler):
                 bid, books = body.get("book"), {b["id"]: b for b in _books_spec()["books"]}
                 if bid is not None and bid not in books:
                     return self._json({"error": "unknown index"}, 400)
-                if body["action"] == "simulate" and not bid:
-                    return self._json({"error": "which index to backtest?"}, 400)
-                if body["action"] == "daily" and bid and books[bid].get("enabled") is False:
+                if body["action"] in ("simulate", "rebalance") and not bid:
+                    return self._json({"error": f"which index to {'backtest' if body['action'] == 'simulate' else 'rebalance'}?"}, 400)
+                if body["action"] in ("daily", "rebalance") and bid and books[bid].get("enabled") is False:
                     return self._json({"error": "this index is paused; turn on Active to update it"}, 400)
                 err = Job.start(body["action"], bid)
                 return self._json({"error": err} if err else Job.status(), 409 if err else 200)
             if p == "/api/stop":
-                Job.stop()
+                Job.stop_now() if body.get("now") else Job.stop()
                 return self._json(Job.status())
             if p == "/api/check":
                 return self._json(check_keys(body))
@@ -463,15 +496,28 @@ def _running(port: int) -> tuple[str, str] | None:
         return None
 
 
+class _Server(ThreadingHTTPServer):
+    # Windows lets SO_REUSEADDR bind a port another process is listening on, so two app windows could share
+    # one: there, ask for the port exclusively instead
+    allow_reuse_address = sys.platform != "win32"
+
+    def server_bind(self):
+        if sys.platform == "win32":
+            import socket
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def bind(port: int = 8765) -> tuple[ThreadingHTTPServer | None, str]:
     """A server on the first free port from `port`, or (None, url) when this app folder is already open
     on one of them (then show that one instead of starting a second)."""
     import errno
     for p in range(port, port + 20):
         try:
-            return ThreadingHTTPServer(("127.0.0.1", p), Handler), f"http://127.0.0.1:{p}/"
+            return _Server(("127.0.0.1", p), Handler), f"http://127.0.0.1:{p}/"
         except OSError as e:
-            if e.errno != errno.EADDRINUSE:
+            # (an exclusive bind on Windows refuses a port in use with an access error instead)
+            if e.errno not in (errno.EADDRINUSE, errno.EACCES, getattr(errno, "WSAEACCES", -1)):
                 raise
             if _running(p) == (str(HOME), VERSION):    # same folder and version: show that one
                 return None, f"http://127.0.0.1:{p}/"

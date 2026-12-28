@@ -76,9 +76,9 @@ def explain(prev: pd.Series | None, new: pd.Series, memos: dict[str, dict], px: 
                 why.append(f"Sizing: view {tilt} the shortlist average (z {r.z:+.1f}), volatility {r.vol:.0%}, "
                            f"{r.risk_share:.0%} of portfolio risk.")
             sec = sector_of.get(t, "Unknown")
-            if sec in sector_tot and sector_tot[sec] >= s.max_sector - 1e-3:
+            if s.max_sector < 1 and sec in sector_tot and sector_tot[sec] >= s.max_sector - 1e-3:
                 why.append(f"{sec} is at the {s.max_sector:.0%} sector cap, which limits this position.")
-            if b >= s.max_weight - 1e-3:
+            if s.max_weight < 1 and b >= s.max_weight - 1e-3:
                 why.append(f"At the {s.max_weight:.0%} single-name cap.")
             if action in ("ADD", "TRIM") and len(why) == 0:
                 why.append("Rebalanced back toward its target after price moves.")

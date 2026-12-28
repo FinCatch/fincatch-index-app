@@ -16,7 +16,7 @@ from collections import Counter
 import numpy as np
 import pandas as pd
 
-from . import DATA
+from . import DATA, write_atomic
 from .fincatch import Client, FinCatchError
 
 EVIDENCE = DATA / "evidence"
@@ -166,7 +166,7 @@ def gather_extended(ticker: str, asof: pd.Timestamp, client: Client, refresh: bo
             errors.append(f"{key}: {e}")
     ext["errors"] = errors
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(ext, indent=1))
+    write_atomic(path, json.dumps(ext, indent=1))
     return ext
 
 
@@ -195,5 +195,5 @@ def _gather_core(ticker: str, asof: pd.Timestamp, px: pd.DataFrame, client: Clie
     pack["events"] = _top_events(pack["events"])
     pack["market"] = _market(px, ticker, asof)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(pack, indent=1))
+    write_atomic(path, json.dumps(pack, indent=1))
     return pack

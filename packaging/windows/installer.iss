@@ -1,0 +1,65 @@
+; Inno Setup script for FinCatch-Index-Setup.exe (the build workflow passes /DAppVer=X.Y.Z).
+; Installs for the current user only (no admin prompt) into %LOCALAPPDATA%\Programs\FinCatch Index, adds a
+; Start menu shortcut, installs Microsoft's WebView2 runtime if this PC lacks it (the app window needs it),
+; and opens the app. The user's indices and keys live in %LOCALAPPDATA%\FinCatch Index and survive
+; upgrades and uninstalls.
+#ifndef AppVer
+  #define AppVer "0.0.0"
+#endif
+
+[Setup]
+AppId={{6F3E2A41-9C0B-4D7E-8A52-1B9F0C7D3E64}
+AppName=FinCatch Index
+AppVersion={#AppVer}
+AppPublisher=FinCatch
+AppPublisherURL=https://www.fincatch.io/findex
+DefaultDirName={localappdata}\Programs\FinCatch Index
+DisableProgramGroupPage=yes
+DisableDirPage=yes
+PrivilegesRequired=lowest
+OutputDir=Output
+OutputBaseFilename=FinCatch-Index-Setup
+SetupIconFile=..\..\fcsl\app\static\AppIcon.ico
+UninstallDisplayIcon={app}\FinCatch Index.exe
+UninstallDisplayName=FinCatch Index
+Compression=lzma2
+SolidCompression=yes
+WizardStyle=modern
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+CloseApplications=yes
+
+[Tasks]
+Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
+
+[InstallDelete]
+; libraries from the previous version, so an upgrade never mixes two versions' files
+Type: filesandordirs; Name: "{app}\_internal"
+
+[Files]
+Source: "..\..\dist\FinCatch Index\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+Source: "MicrosoftEdgeWebview2Setup.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: NeedsWebView2
+
+[Icons]
+Name: "{autoprograms}\FinCatch Index"; Filename: "{app}\FinCatch Index.exe"
+Name: "{autodesktop}\FinCatch Index"; Filename: "{app}\FinCatch Index.exe"; Tasks: desktopicon
+
+[Run]
+Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing Microsoft Edge WebView2..."; Check: NeedsWebView2; Flags: waituntilterminated
+Filename: "{app}\FinCatch Index.exe"; Description: "Open FinCatch Index"; Flags: nowait postinstall skipifsilent
+
+[Code]
+const WV2 = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}';
+
+function HasVersion(Root: Integer; Key: String): Boolean;
+var V: String;
+begin
+  Result := RegQueryStringValue(Root, Key, 'pv', V) and (V <> '') and (V <> '0.0.0.0');
+end;
+
+function NeedsWebView2: Boolean;
+begin
+  Result := not (HasVersion(HKLM, 'SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\' + WV2)
+              or HasVersion(HKLM, 'SOFTWARE\Microsoft\EdgeUpdate\Clients\' + WV2)
+              or HasVersion(HKCU, 'Software\Microsoft\EdgeUpdate\Clients\' + WV2));
+end;

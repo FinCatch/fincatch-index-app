@@ -29,7 +29,7 @@ import pandas as pd
 
 from dataclasses import replace
 
-from . import APP_MODE, HOME, PORTFOLIO, chain, market, signals
+from . import APP_MODE, HOME, PORTFOLIO, chain, market, signals, write_atomic
 from .books import TUNABLE, memos_path, validate
 from .analyst import ANALYST_SYSTEM, LIVE, RISK_CTL, Settings, StockMemo, _memo_prompt, run as llm_select
 from .capture import capture
@@ -71,7 +71,10 @@ if APP_MODE and (HOME / "books.json").exists():          # the app's books repla
     DEFAULT_BOOKS = list(BOOKS)
 REPORTS = PORTFOLIO / "reports"
 # no-LLM exit rule: two or more confirmed, highly relevant, strongly negative company events since the last review
-RULE_EXIT = {"type": "company_catalyst", "certainty": "confirmed", "max_sentiment": -0.7, "min_relevance": 0.8, "min_hits": 2}
+RULE_EXIT = {"type": "company_catalyst", "certainty": "confirmed", "max_sentiment": -0.7, "min_relevance": 0.8, "min_hits": 2,
+             # and those must be at least this share of the name's material news: a mega cap has several strongly
+             # negative items among dozens of others on most days, which on their own are noise, not a reason to sell
+             "min_share": 0.3}
 MATERIAL = {"min_relevance": 0.5, "min_abs_sentiment": 0.5, "certainties": {"confirmed", "projected"}}
 # catching up after a gap (the app's fast-forward, see fast_forward): up to FULL_WEIGHT_SESSIONS missed sessions every
 # event counts fully; beyond that an event's weight halves every HALF_LIFE sessions of age, and one weighing less
@@ -121,6 +124,8 @@ def _cost(book: Path, cfg: dict) -> float:
 def _trade_to(state: dict, weights: pd.Series, prices: pd.Series, cost_bps: float) -> float:
     """Rebalance paper positions to target weights at `prices`; returns turnover."""
     nav = _nav(state, prices)
+    if weights.sum() > 1:                        # never borrow: a rounding overshoot is scaled back
+        weights = weights / weights.sum()
     cur = pd.Series({t: sh * prices[t] / nav for t, sh in state["positions"].items()}, dtype=float)
     turnover = weights.subtract(cur, fill_value=0).abs().sum()
     nav_after = nav * (1 - turnover * cost_bps / 1e4)
@@ -208,7 +213,8 @@ class Reviewer:
             r = RULE_EXIT
             bad = [h for h in hits if h.get("type") == r["type"] and h["certainty"] == r["certainty"]
                    and h["sentiment"] <= r["max_sentiment"] and h["relevance"] >= r["min_relevance"]]
-            if sum(h["weight"] for h in bad) >= r["min_hits"]:          # weights are 1 unless the gap is long
+            bad_w, all_w = sum(h["weight"] for h in bad), sum(h["weight"] for h in hits) or 1
+            if bad_w >= r["min_hits"] and bad_w / all_w >= r["min_share"]:   # weights are 1 unless the gap is long
                 out["memo"] = StockMemo(ticker=t, stance="avoid", conviction=4, evidence_quality="medium",
                                         thesis=f"{len(bad)} confirmed, strongly negative company events since the last review.",
                                         drivers=[], risks=[], red_flags=[h["summary"] for h in bad[:2]],
@@ -227,7 +233,8 @@ class Reviewer:
         return out
 
 
-def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = None) -> str:
+def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = None, force: set[str] = frozenset()) -> str:
+    """force: indices to rebuild on this day whatever their schedule (the app's Rebalance now)."""
     from .progress import report
     fc = Client()
     report("Checking FinCatch")
@@ -245,13 +252,14 @@ def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = No
     # an index already updated for this day is left alone (a run stopped partway through a day resumes cleanly),
     # unless its settings changed since it was built: then it is rebuilt on this day's close
     books = [b for b in books if not (states[b].get("last_run") and pd.Timestamp(states[b]["last_run"]) >= day)
-             or _spec_changed(states[b], BOOKS[b])]
+             or _spec_changed(states[b], BOOKS[b]) or b in force]
     if not books:
         return f"# FinCatch index daily — {day.date()}\n\n- already up to date\n"
     signal_month = (pd.Period(day, "M") - 1).strftime("%Y-%m")
     # rebuild on a new month, or as soon as the owner changed what the index picks or how it sizes
     rebuild = {b: BOOKS[b].rebalance for b in books if _due(states[b], BOOKS[b], day, signal_month)}
     rebuild |= {b: "settings" for b in books if b not in rebuild and _spec_changed(states[b], BOOKS[b])}
+    rebuild |= {b: "manual" for b in books if b not in rebuild and b in force}
 
     reviewing = [b for b in books if b not in rebuild]
     reviewer = None
@@ -268,10 +276,11 @@ def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = No
         book, state, s = PORTFOLIO / b, states[b], BOOKS[b]
         lines.append(f"**{b}** ({s.version})")
         if b in rebuild:
-            report(f"Building {b}: " + ("rebalancing for new settings" if rebuild[b] == "settings" else f"{rebuild[b]} rebalance"))
+            report(f"Building {b}: " + {"settings": "rebalancing for new settings", "manual": "rebalancing now"}.get(
+                rebuild[b], f"{rebuild[b]} rebalance"))
             lines += _rebalance(book, state, s, signal_month, day, cfg, fc, reason=rebuild[b])
         else:
-            lines += _review_book(book, state, reviewer, day, cfg)
+            lines += _review_book(book, state, reviewer, day, cfg, s)
         shadows = state.get("shadows", {})
         p = _prices(list(state["positions"]) + [t for sh in shadows.values() for t in sh["positions"]]
                     + list(cfg["benchmarks"]), day).loc[:day].iloc[-1]
@@ -320,7 +329,7 @@ def pending_sessions(books: list[str] | None = None, max_sessions: int = 30) -> 
 
 # the settings that decide what an index holds and how much; changing any of them rebuilds it at the next update
 SPEC = ("universe", "target_n", "shortlist_n", "max_weight", "min_weight", "max_sector_weight", "risk_controlled",
-        "instructions", "tickers")
+        "instructions", "tickers", "hold_buffer")
 
 
 def _due(state: dict, s: Settings, day, signal_month: str) -> bool:
@@ -334,7 +343,31 @@ def _due(state: dict, s: Settings, day, signal_month: str) -> bool:
 
 
 def _spec(s: Settings) -> dict:
-    return {k: (sorted(v) if isinstance(v, (tuple, list)) else v) for k in SPEC if (v := getattr(s, k, None)) is not None}
+    """Tickers keep the owner's order: with no LLM that order is the ranking."""
+    return {k: (list(v) if isinstance(v, (tuple, list)) else v) for k in SPEC if (v := getattr(s, k, None)) is not None}
+
+
+def _llm_ranks() -> bool:
+    try:
+        LLM()
+        return True
+    except LLMError:
+        return False
+
+
+def _same_spec(old: dict, new: dict) -> bool:
+    """Settings added to SPEC later are adopted, not treated as a change (that would rebuild every index).
+    Watchlist order only matters when there is no LLM to rank the names."""
+    ordered = not _llm_ranks()
+    for k, v in new.items():
+        if k not in old:
+            continue
+        a = old[k]
+        if k == "tickers" and not ordered:
+            a, v = sorted(a), sorted(v)
+        if a != v:
+            return False
+    return True
 
 
 def _spec_changed(state: dict, s: Settings) -> bool:
@@ -347,7 +380,7 @@ def _spec_changed(state: dict, s: Settings) -> bool:
         if not off_list:
             state["spec"] = _spec(s)
         return off_list
-    return state["spec"] != _spec(s)
+    return not _same_spec(state["spec"], _spec(s))
 
 
 def _rebalance(book: Path, state: dict, s: Settings, signal_month: str, day, cfg, fc, reason: str = "monthly") -> list[str]:
@@ -384,8 +417,9 @@ def _rebalance(book: Path, state: dict, s: Settings, signal_month: str, day, cfg
              fixes=r["guardrail_fixes"], trades=r.get("trades", []), beta=state["beta"],
              **({"live_ic": live_ic} if live_ic else {}))
     return lines + [f"{'rebalance for new settings' if reason == 'settings' else f'{reason} rebalance'} on {signal_month} signal: {len(w)} names, turnover {turnover:.0%}, "
-                    f"beta {state['beta']:.2f}"] + ([f"last month's ranking IC {live_ic['ic']:+.2f} over "
-                                                     f"{live_ic['n']} names"] if live_ic else [])
+                    f"beta {state['beta']:.2f}"] + ([f"previous ranking's IC {live_ic['ic']:+.2f} over "
+                                                     f"{live_ic['n']} names"] if live_ic else []) \
+        + [f for f in r["guardrail_fixes"] if f.startswith("WARNING")]
 
 
 def _live_ic(state: dict, day) -> dict | None:
@@ -395,6 +429,8 @@ def _live_ic(state: dict, day) -> dict | None:
     if not rk.get("avg_rank"):
         return None
     a = pd.Timestamp(rk["as_of"])
+    if (day - a).days < 7:                       # no meaningful return window yet (e.g. rebuilt the same day)
+        return None
     names = list(rk["avg_rank"])
     px = _prices(names + ["SPY"], day).loc[:day]
     hist = px.loc[:a].pct_change().tail(120)
@@ -404,8 +440,11 @@ def _live_ic(state: dict, day) -> dict | None:
     both = pd.concat([-pd.Series(rk["avg_rank"], dtype=float), pd.Series(res, dtype=float)], axis=1).dropna()
     if len(both) < 8:
         return None
+    ic = both.iloc[:, 0].corr(both.iloc[:, 1], method="spearman")
+    if pd.isna(ic):
+        return None
     return {"from": rk["as_of"], "to": str(day.date()), "n": len(both),
-            "ic": round(float(both.iloc[:, 0].corr(both.iloc[:, 1], method="spearman")), 3)}
+            "ic": round(float(ic), 3)}
 
 
 def _nav_row(state: dict, p: pd.Series, day, cfg: dict) -> dict:
@@ -424,7 +463,12 @@ def changed_books(books: list[str] | None = None) -> dict[str, pd.Timestamp]:
     return out
 
 
-def fast_forward(cfg: dict, days: list[pd.Timestamp], books: list[str] | None = None) -> str:
+def last_session(book: str) -> pd.Timestamp:
+    """The session an up-to-date index was last run on (where Rebalance now rebuilds it)."""
+    return pd.Timestamp(_load(PORTFOLIO / book)["last_run"])
+
+
+def fast_forward(cfg: dict, days: list[pd.Timestamp], books: list[str] | None = None, force: set[str] = frozenset()) -> str:
     """The app's catch-up after a gap: mark every missed session to market with the holdings unchanged (prices only,
     seconds), then one ordinary run on the latest session whose review covers all news since the last review, with
     older news weighed down when the gap is long (see Reviewer._weigh). Exits and any monthly rebalance land on that
@@ -456,7 +500,7 @@ def fast_forward(cfg: dict, days: list[pd.Timestamp], books: list[str] | None = 
         report("Stopped", 1, 2, level="session")
         return f"stopped on request: marked to market through {mark[-1].date() if mark else today.date()}, not reviewed"
     report(f"Trading day {today.date()}", 2, 2, level="session")
-    return run(cfg, today, books)
+    return run(cfg, today, books, force)
 
 
 def _append_nav(book: Path, row: dict) -> None:
@@ -464,10 +508,10 @@ def _append_nav(book: Path, row: dict) -> None:
     f = book / "nav.csv"
     df = pd.read_csv(f) if f.exists() else pd.DataFrame()
     df = pd.concat([df[df.date.astype(str) != row["date"]] if len(df) else df, pd.DataFrame([row])], ignore_index=True)
-    df.to_csv(f, index=False)
+    write_atomic(f, frame=df, fmt="csv")
 
 
-def _review_book(book: Path, state: dict, reviewer: Reviewer, day, cfg) -> list[str]:
+def _review_book(book: Path, state: dict, reviewer: Reviewer, day, cfg, s: Settings = Settings()) -> list[str]:
     from .progress import report
     lines, exits = [], {}
     held = list(state["positions"])
@@ -494,18 +538,21 @@ def _review_book(book: Path, state: dict, reviewer: Reviewer, day, cfg) -> list[
                    f"{bad_chain[0]['summary'][:120]}")
             exits[t] = f"{src}; the analyst turned negative: {flag}"
     if exits:
-        lines += _replace(book, state, exits, day, cfg)
+        lines += _replace(book, state, exits, day, cfg, s)
     return lines
 
 
-def _replace(book: Path, state: dict, exits: dict[str, str], day, cfg) -> list[str]:
+def _replace(book: Path, state: dict, exits: dict[str, str], day, cfg, s: Settings = Settings()) -> list[str]:
     """Sell exits; fund the best unheld names from this month's decision (committee rank when there is one,
-    else 'overweight' memos by conviction), sector cap kept."""
+    else 'overweight' memos by conviction), under the index's own name and sector caps. With no LLM every memo
+    is neutral and the rank is the universe's own order, so the next-ranked candidate replaces."""
     from .analyst import fit_weights, group_caps
     memos_f = memos_path(state)
     memos = json.loads(memos_f.read_text())
     dec_f = memos_f.parent / "decision.json"
-    avg_rank = ((json.loads(dec_f.read_text()).get("committee") or {}).get("avg_rank") or {}) if dec_f.exists() else {}
+    dec = json.loads(dec_f.read_text()) if dec_f.exists() else {}
+    avg_rank = (dec.get("committee") or {}).get("avg_rank") or {}
+    ranked_only = dec_f.exists() and dec.get("llm") is None and bool(avg_rank)    # no-LLM build
     px = _prices(list(memos) + list(state["positions"]) + ["SPY"], day)
     prices = px.loc[:day].iloc[-1]
     nav = _nav(state, prices)
@@ -518,21 +565,27 @@ def _replace(book: Path, state: dict, exits: dict[str, str], day, cfg) -> list[s
     jf = book / "journal.jsonl"
     sold = {t for l in (jf.read_text().splitlines() if jf.exists() else []) if l.strip()
             for j in [json.loads(l)] if j.get("kind") == "exit" and j.get("date", "") >= since for t in j.get("exits", [])}
-    pool = [m for t, m in memos.items() if m["stance"] == "overweight" and t not in w.index
+    if s.universe == "watchlist":
+        memos = {t: m for t, m in memos.items() if t in set(s.tickers) or t in w.index or t in exits}
+    pool = [m for t, m in memos.items() if (m["stance"] == "overweight" or ranked_only and m["stance"] != "avoid")
+            and t not in w.index
             and t not in exits and t not in sold and t in px.columns]
     pool.sort(key=lambda m: avg_rank.get(m["ticker"], 1e9) if avg_rank else -m["conviction"])
     picks = [m["ticker"] for m in pool[:len(exits)]]
     for t in picks:
         w[t] = freed / len(picks)
-    w = fit_weights(w, Settings(), [], group_caps(market.sectors(list(w.index)), Settings()))
+    w = fit_weights(w, s, [], group_caps(market.sectors(list(w.index)), s)).clip(lower=0)
+    if w.sum() > 1:
+        w = w / w.sum()
     _trade_to(state, w, prices, _cost(book, cfg))
     if "twin" in state.get("shadows", {}):
         etf_px = _prices(list(market.SECTOR_ETF.values()) + ["SPY"], day).loc[:day].iloc[-1]
         twin = market.sector_twin(w, market.sectors(list(w.index)))
         _trade_to(state["shadows"]["twin"], twin, etf_px, _cost(book, cfg))
-    how = "committee rank {r:.1f}" if avg_rank else "conviction {c}/5"
+    how = ("rank {r:.0f} in the universe's order" if ranked_only else
+           "committee rank {r:.1f}" if avg_rank else "conviction {c}/5")
     trades = [{"ticker": t, "action": "SELL", "reason": r} for t, r in exits.items()] + \
-             [{"ticker": t, "action": "BUY", "reason": f"Replacement from this month's memos (overweight, "
+             [{"ticker": t, "action": "BUY", "reason": f"Replacement from this month's candidates ({'' if ranked_only else 'overweight, '}"
                f"{how.format(r=avg_rank.get(t, 0), c=memos[t]['conviction'])}): {memos[t]['thesis'].split('. ')[0]}."}
               for t in picks]
     _journal(book, day, "exit", exits=list(exits), replacements=picks, trades=trades)

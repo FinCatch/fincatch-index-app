@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-from . import SIGNALS
+from . import SIGNALS, write_atomic
 from .fincatch import Client, FinCatchError
 
 WIDE = SIGNALS / "wide"
@@ -58,8 +58,8 @@ def snapshot(month: str, min_events: int, limit: int, client: Client) -> tuple[p
 
 def _write(df: pd.DataFrame, meta: dict, folder, month: str) -> None:
     folder.mkdir(parents=True, exist_ok=True)
-    df.drop(columns=["name"]).to_csv(folder / f"{month}.csv", index=False)
-    (folder / f"{month}.meta.json").write_text(json.dumps(meta, indent=1))
+    write_atomic(folder / f"{month}.csv", frame=df.drop(columns=["name"]), fmt="csv")
+    write_atomic(folder / f"{month}.meta.json", json.dumps(meta, indent=1))
 
 
 def capture(month: str, cfg: dict, client: Client | None = None, overwrite: bool = False) -> pd.DataFrame:
