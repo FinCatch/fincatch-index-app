@@ -11,9 +11,13 @@ UNIVERSES = ("bigcap", "lenses", "screen", "watchlist")
 CADENCES = ("weekly", "monthly", "quarterly")
 # what a backtest depends on (fcsl.simulate); the app marks a backtest out of date when any of these changes
 BACKTEST_INPUTS = ("universe", "tickers", "target_n", "max_weight", "max_sector_weight", "risk_controlled",
-                   "hold_buffer", "instructions", "rebalance", "cost_bps", "start_nav")
+                   "hold_buffer", "instructions", "rebalance", "cost_bps", "start_nav", "research")
 BACKTEST_MONTHS = 6
-SHORTLIST = {"bigcap": 40, "lenses": 45, "screen": 40}      # candidates the analyst reads per month (fcsl.universe)
+SHORTLIST = {"bigcap": 40, "lenses": 45, "screen": 40}      # candidates the analyst reads per month (fcsl.universe;
+                                                              # lenses: up to 45, fewer when the lenses overlap)
+LIGHT_SHORTLIST = 20                                          # ... at Light research depth (fcsl.daily)
+CALLS_PER_NAME = {"full": 4, "light": 2}                      # FinCatch calls per candidate's evidence (fcsl.evidence)
+RESEARCH = ("full", "light")
 
 
 def backtest_inputs(b: dict) -> dict:
@@ -23,8 +27,12 @@ def backtest_inputs(b: dict) -> dict:
 def backtest_estimate(b: dict) -> dict:
     """Roughly what a backtest costs: one analyst memo (and one FinCatch evidence pack) per candidate per rebalance."""
     rebalances = 2 if b.get("rebalance") == "quarterly" else BACKTEST_MONTHS
+    depth = b.get("research") if b.get("research") in RESEARCH else "full"
     per = len(b.get("tickers") or []) if b.get("universe") == "watchlist" else SHORTLIST.get(b.get("universe"), 40)
-    return {"months": BACKTEST_MONTHS, "rebalances": rebalances, "memos": per * rebalances}
+    if depth == "light" and b.get("universe") != "watchlist":
+        per = min(per, LIGHT_SHORTLIST)
+    return {"months": BACKTEST_MONTHS, "rebalances": rebalances, "memos": per * rebalances,
+            "calls_per_name": CALLS_PER_NAME[depth], "per_rebuild": per}
 TUNABLE = ("target_n", "shortlist_n", "max_weight", "min_weight", "max_sector_weight", "risk_controlled",
            "hold_buffer", "instructions", "tickers", "rebalance")   # plus start_nav and cost_bps, read by fcsl.daily
 _TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,9}$")
@@ -32,43 +40,50 @@ _ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 
 
 def validate(books: list[dict]) -> None:
-    """Raise ValueError on anything the engine would reject or silently misread."""
+    """Raise ValueError on anything the engine would reject or silently misread. The message is shown as is in
+    the app's save bar: one plain sentence that names the index (never its internal id) and says what to change."""
     seen, names = set(), set()
     for b in books:
-        nm = " ".join(str(b.get("name") or "").split()).casefold()
+        nm = " ".join(str(b.get("name") or "").split())
+        who = f'"{nm}"' if nm else "This index"
         if not nm:
-            raise ValueError("every index needs a name")
-        if nm in names:
-            raise ValueError(f"two indices are named \"{b.get('name')}\"; names must be unique")
-        names.add(nm)
+            raise ValueError("Every index needs a name.")
+        if nm.casefold() in names:
+            raise ValueError(f"Two indices are named {who}. Give each one a different name.")
+        names.add(nm.casefold())
         bid = str(b.get("id", ""))
-        if not _ID.match(bid):
-            raise ValueError(f"index id {bid!r}: use 1-32 lowercase letters, digits, - or _")
-        if bid in seen:
-            raise ValueError("index ids must be unique")
+        if not _ID.match(bid) or bid in seen:           # ids are made by the app, never typed
+            raise ValueError(f"{who} has a damaged internal id. Delete it and create it again.")
         seen.add(bid)
         if b.get("universe", "bigcap") not in UNIVERSES:
-            raise ValueError(f"{bid}: universe must be one of {', '.join(UNIVERSES)}")
+            raise ValueError(f"Choose where {who} gets its candidates.")
         n, w, sec = b.get("target_n", 15), b.get("max_weight", 0.1), b.get("max_sector_weight", 0.35)
         if b.get("universe") == "watchlist":
-            tk = [str(t).strip().upper() for t in b.get("tickers") or [] if str(t).strip()]
+            tk = sorted({str(t).strip().upper() for t in b.get("tickers") or [] if str(t).strip()})
             bad = [t for t in tk if not _TICKER.match(t)]
             if bad:
-                raise ValueError(f"{bid}: not a ticker: {', '.join(bad[:5])}")
-            if not 2 <= len(set(tk)) <= 100:
-                raise ValueError(f"{bid}: a watchlist needs 2 to 100 tickers")
-            if n > len(set(tk)):
-                raise ValueError(f"{bid}: holdings ({n}) can't exceed the watchlist ({len(set(tk))} tickers)")
+                raise ValueError(f"{who}: {', '.join(bad[:5])} {'is not a valid ticker' if len(bad) == 1 else 'are not valid tickers'}. "
+                                 "Use symbols like AAPL or BRK-B.")
+            if len(tk) < 2:
+                raise ValueError(f"{who} needs at least 2 tickers in its watchlist"
+                                 + (f"; it has {len(tk)}." if tk else "."))
+            if len(tk) > 100:
+                raise ValueError(f"{who} has {len(tk)} tickers in its watchlist. The most it can take is 100.")
+            if n > len(tk):
+                raise ValueError(f"{who} can't hold more names than its watchlist has ({len(tk)}). Lower Max holdings.")
+        if b.get("research", "full") not in RESEARCH:
+            raise ValueError(f"Choose Full or Light research for {who}.")
         if b.get("rebalance", "monthly") not in CADENCES:
-            raise ValueError(f"{bid}: rebalance must be one of {', '.join(CADENCES)}")
+            raise ValueError(f"Choose weekly, monthly or quarterly rebalancing for {who}.")
         if not 0 <= float(b.get("cost_bps", 0) or 0) <= 200:
-            raise ValueError(f"{bid}: trading cost must be between 0% and 2% per trade")
+            raise ValueError(f"{who}: trading cost must be between 0% and 2% a trade.")
         if not 1 <= n <= 60:
-            raise ValueError(f"{bid}: holdings must be between 1 and 60")
-        if not 0.01 <= w <= 1 or not 0.05 <= sec <= 1:
-            raise ValueError(f"{bid}: caps must be fractions: per name 0.01-1, per sector 0.05-1")
-        if n * w < 1:
-            raise ValueError(f"{bid}: {n} names at most {w:.0%} each can't be fully invested")
+            raise ValueError(f"{who}: Max holdings must be between 1 and 60.")
+        if not 0.01 <= w <= 1:
+            raise ValueError(f"{who}: Max per name must be between 1% and 100%.")
+        if not 0.05 <= sec <= 1:
+            raise ValueError(f"{who}: Max per sector must be between 5% and 100%.")
+        # caps that can't add up to 100% are allowed: the rest stays in cash, and Config says so before saving
 
 
 def memos_path(state: dict, portfolio: Path = PORTFOLIO) -> Path | None:

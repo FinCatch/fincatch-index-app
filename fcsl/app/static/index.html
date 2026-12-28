@@ -49,6 +49,7 @@
   .ev .ev-note, .ev .ev-warn { display: block; font-size: 12px; margin-top: 3px; }
   .ev .ev-note { color: var(--muted); } .ev .ev-warn { color: var(--neg); font-weight: 500; }
   .ev .ev-warn::before { content: "⚠ "; }
+  .tag.rec { margin: 0; line-height: 18px; padding: 0 8px; background: color-mix(in srgb, var(--pos) 16%, transparent); color: var(--pos); font-weight: 600; vertical-align: middle; }
   .tag.warn { background: color-mix(in srgb, var(--neg) 22%, transparent); color: var(--neg); }
   body:has(.savebar:not(.clean)) .ver { opacity: 0; }   /* the save bar takes that corner while there are changes */
   .ver { position: fixed; right: 14px; bottom: 10px; z-index: 5; pointer-events: none; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; transition: opacity .2s; }
@@ -118,12 +119,25 @@
   .view { animation: rise .4s var(--ease) both; }
 
   /* indices: sidebar + pane */
-  .shell { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 16px; align-items: start; }
-  .side { position: sticky; top: 72px; padding: 12px; display: grid; gap: 4px; }
+  .shell { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 16px; align-items: start;
+    transition: grid-template-columns .42s var(--ease), gap .42s var(--ease); }
+  .side { position: sticky; top: 72px; padding: 12px; display: grid; gap: 4px; width: 268px;
+    transition: transform .42s var(--ease), opacity .3s ease, visibility 0s; }
   .side-h { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
   .icon-btn { all: unset; cursor: pointer; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; line-height: 1;
     color: var(--text-2); transition: background .2s, color .2s, transform .25s var(--ease); }
   .icon-btn:hover { background: var(--glass-strong); color: var(--text-1); transform: rotate(90deg); }
+  .icon-btn.plain:hover { transform: none; } .side-btns { display: flex; gap: 2px; }
+  .ph-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  #expand { position: relative; flex: none; }
+  #expand.busy::after { content: ""; position: absolute; right: -1px; top: -1px; width: 8px; height: 8px; border-radius: 50%;
+    border: 1.5px solid var(--track); border-top-color: var(--accent); animation: turn .8s linear infinite; }
+  /* hide: the sidebar column narrows to nothing while the sidebar slides out left and fades; the pane grows into it */
+  body.side-off .shell { grid-template-columns: 0px minmax(0, 1fr); gap: 0px; }
+  body.noanim .shell, body.noanim .side, body.noanim #expand { transition: none !important; }
+  body.side-off .side { transform: translateX(calc(-100% - 24px)); opacity: 0; visibility: hidden; pointer-events: none;
+    transition: transform .42s var(--ease), opacity .3s ease, visibility 0s linear .42s; }
+  #expand { transition: opacity .3s ease .12s; } #expand[hidden] { display: grid !important; opacity: 0; width: 0; margin-right: -12px; pointer-events: none; transition: none; }
   .list { position: relative; display: grid; gap: 2px; }
   .list-ind { position: absolute; left: 0; right: 0; top: 0; height: 0; border-radius: 14px; background: var(--glass-strong);
     box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: transform .42s var(--ease), height .42s var(--ease); pointer-events: none; }
@@ -156,6 +170,7 @@
   .logdlg-h { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--hair); } .logdlg-h span { display: flex; gap: 8px; }
   .logdlg pre { outline: none; margin: 0; padding: 14px 18px; overflow: auto; font: 11.5px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: var(--text-2); }
   .run-err { font-size: 12.5px; color: var(--neg); }
+  .run .eta { font-size: 12px; margin-top: -4px; font-variant-numeric: tabular-nums; }
 
   .pane { min-height: 520px; overflow: clip; }   /* clip, not hidden: hidden would make the pane the scroller and break the sticky Config rail */
   .pane-h { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
@@ -167,6 +182,7 @@
   .section { padding: 22px 0; border-top: 1px solid var(--hair); } .section:first-child { padding-top: 0; border-top: 0; }
   .section h4 { margin: 0 0 12px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
   .cfg .section { scroll-margin-top: 84px; }
+  .h4row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; } .h4row h4 { margin: 0; }
   .section h4 .count { color: var(--muted); font-weight: 500; margin-left: 6px; }
 
   /* overview */
@@ -259,10 +275,13 @@
   .opt { all: unset; cursor: pointer; display: grid; gap: 3px; padding: 13px 15px; border-radius: 14px; background: var(--glass-strong);
     border: 1.5px solid transparent; transition: border-color .3s ease, background .3s ease, transform .25s var(--ease), box-shadow .25s ease; }
   .opt:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
-  .opt b { font-size: 13.5px; font-weight: 600; display: flex; justify-content: space-between; } .opt small { font-size: 12px; color: var(--muted); line-height: 1.4; }
-  .opt b::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--hair); transition: all .3s var(--ease); }
+  .opt b { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; } .opt small { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  /* the selected card gets a tick on the right; the others show nothing */
+  .opt b::after { content: ""; flex: none; margin-left: auto; width: 16px; height: 16px; background: var(--accent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.4l3 3 6.6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.4l3 3 6.6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0; transform: scale(.6); transition: opacity .2s ease, transform .3s var(--ease); }
   .opt[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--glass-strong)); }
-  .opt[aria-pressed="true"] b::after { border: 5px solid var(--accent); }
+  .opt[aria-pressed="true"] b::after { opacity: 1; transform: scale(1); }
   .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .collapse { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s var(--ease), opacity .3s ease; }
   .collapse > div { overflow: hidden; } .collapse.open { grid-template-rows: 1fr; opacity: 1; }
@@ -276,7 +295,9 @@
   .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .ex { all: unset; cursor: pointer; font-size: 12px; padding: 5px 11px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--edge);
     color: var(--text-2); transition: background .2s, color .2s, transform .2s var(--ease); }
-  .ex:hover { color: var(--text-1); transform: translateY(-1px); } .ex.used { color: var(--pos); } .ex[disabled] { opacity: .4; pointer-events: none; }
+  .ex:hover { color: var(--text-1); transform: translateY(-1px); } .ex[disabled] { opacity: .4; pointer-events: none; }
+  .ex i { font-style: normal; } .ex i::before { content: "+ "; } .ex.used i::before { content: "✓ "; }
+  .ex.used { color: var(--pos); border-color: color-mix(in srgb, var(--pos) 35%, transparent); background: color-mix(in srgb, var(--pos) 8%, var(--glass-strong)); }
   .hint-box { padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 13px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
   .hint-box a { color: var(--accent); font-weight: 500; text-decoration: none; cursor: pointer; }
   .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; align-items: start; }
@@ -285,8 +306,10 @@
   .sld { display: grid; gap: 6px; font-size: 12.5px; color: var(--text-2); } .sld small { font-size: 11.5px; color: var(--muted); margin-top: -4px; line-height: 1.4; }
   .sld .lab label { display: inline; }
   .numv { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 600; color: var(--text-1); }
-  .numv input { width: 56px; padding: 3px 6px; text-align: right; font: inherit; font-weight: 600; border-radius: 8px; border: 1px solid transparent; background: transparent; -moz-appearance: textfield; }
-  .numv input:hover { border-color: var(--hair); } .numv input:focus { border-color: var(--accent); background: var(--glass-strong); outline: none; }
+  /* typed values look like the value label: no box; the caret and the accent colour show it is being edited */
+  .numv input[type=number], .numv input[type=number]:hover, .numv input[type=number]:focus { width: 4.5ch; min-width: 0; padding: 0; margin: 0; text-align: right; font: inherit; font-weight: 600;
+    color: var(--text-1); border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none; -moz-appearance: textfield; cursor: text; }
+  .numv input[type=number]:focus { color: var(--accent); caret-color: var(--accent); }
   .numv input::-webkit-inner-spin-button, .numv input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   .cashwarn { grid-column: 1 / -1; margin: 0; }
   label small { font-size: 11.5px; color: var(--muted); margin-top: -4px; }
@@ -310,7 +333,8 @@
   .switch input:checked { background: var(--pos); } .switch input:checked::after { transform: translateX(16px); }
   .switch input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .wide { grid-column: 1 / -1; }
-  .savebar { position: sticky; bottom: 0; margin: 4px -24px -24px; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  /* spans the whole pane, rail column included (168px rail + 28px gap + 24px pane padding) */
+  .savebar { position: sticky; bottom: 0; margin: 4px -24px -24px -220px; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     border-top: 1px solid var(--hair); background: var(--glass-strong); -webkit-backdrop-filter: blur(40px) saturate(180%); backdrop-filter: blur(40px) saturate(180%);
     transition: transform .35s var(--ease), opacity .35s ease; }
   .savebar.clean { opacity: .0; transform: translateY(100%); pointer-events: none; }
@@ -351,8 +375,15 @@
   .pseg { flex-wrap: wrap; } .pseg button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; }
   .pi { width: 16px; height: 16px; display: inline-grid; place-items: center; } .pi svg, .pi img { width: 16px; height: 16px; }
   .pdesc { margin: 8px 2px 0; font-size: 12.5px; color: var(--muted); }
-  .sfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 26px; border-top: 1px solid var(--hair);
-    background: color-mix(in srgb, var(--glass-strong) 60%, transparent); }
+  .sfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 26px; border-top: 1px solid var(--hair); }
+  .usage { margin-top: 18px; padding: 18px 26px 20px; }
+  .uh { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; } .uh b { font-size: 13.5px; }
+  .ucols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+  .ubig { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; } .ubig b { font-size: 26px; font-weight: 600; letter-spacing: -.02em; } .ubig span { color: var(--text-2); font-size: 13px; }
+  .usage .bar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; } .usage .bar.hot > span { background: var(--neg); }
+  .usage small { display: block; margin-top: 8px; font-size: 12px; }
+  .uroutes { display: grid; gap: 6px; font-size: 12.5px; } .uroutes div { display: flex; justify-content: space-between; color: var(--text-2); } .uroutes b { color: var(--text-1); font-weight: 600; }
+  .uchart-h { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-2); margin-bottom: 8px; }
   .results { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; min-height: 26px; }
   .res { display: flex; align-items: center; gap: 8px; font-size: 13px; animation: rise .35s var(--ease) both; }
   .res:nth-child(2) { animation-delay: .06s; }
@@ -385,7 +416,9 @@
     background: var(--muted); margin: 0 3px 1px 6px; } .legend-s i:first-child { margin-left: 0; } .legend-s i.pos { background: var(--pos); } .legend-s i.neg { background: var(--neg); }
   .more-row { display: block !important; border: 0 !important; }
   @media (max-width: 880px) {
-    .shell, .cfg, .cols, .settings, .fields, .cards, .srow { grid-template-columns: 1fr; } .srow { gap: 8px; } .side { position: static; } .rail { display: none; }
+    .savebar { margin-left: -24px; }
+    body.side-off .side { display: none; } .side { width: auto; }
+    .shell, .cfg, .cols, .settings, .fields, .cards, .srow, .ucols { grid-template-columns: 1fr; } .srow { gap: 8px; } .side { position: static; } .rail { display: none; }
     .cols > .rule, .settings > .rule { display: none; } .topbar { grid-template-columns: 1fr auto; } .status { display: none; }
     .hold > button { grid-template-columns: 52px minmax(0, 1fr) 46px; } .hold .bar { display: none; } .why > div { padding-left: 0; }
   }
@@ -405,12 +438,12 @@
   <div class="view" id="v-indices">
     <div class="shell">
       <aside class="glass side">
-        <div class="side-h"><span>Indices</span><button class="icon-btn" id="new" title="New index" aria-label="New index">+</button></div>
+        <div class="side-h"><span>Indices</span><span class="side-btns"><button class="icon-btn plain" id="collapse" title="Hide sidebar" aria-label="Hide sidebar"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M6 2.75v10.5"/></svg></button><button class="icon-btn" id="new" title="New index" aria-label="New index">+</button></span></div>
         <div class="list" id="list"><span class="list-ind"></span></div>
         <div class="run" id="run"></div>
       </aside>
       <section class="glass pane">
-        <div class="pane-h"><div class="fade" id="head"></div>
+        <div class="pane-h"><div class="ph-l"><button class="icon-btn plain" id="expand" title="Show sidebar" aria-label="Show sidebar" hidden><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M6 2.75v10.5"/></svg></button><div class="fade" id="head"></div></div>
           <div class="hctl"><span id="act"></span>
           <div class="seg" id="mode"><button data-mode="overview" aria-selected="true">Overview</button><button data-mode="configure" aria-selected="false">Config</button></div></div></div>
         <div class="pane-b fade" id="body"></div>
@@ -433,14 +466,18 @@ const clone = x => JSON.parse(JSON.stringify(x));
 const norm = s => String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-const UNIV = {
-  bigcap: { t: "US large caps", d: "The 40 largest US companies, ranked on FinCatch evidence" },
-  lenses: { t: "News catalysts", d: "Companies in focus across FinCatch's three news lenses" },
-  screen: { t: "Sentiment leaders", d: "Strongest FinCatch event sentiment this month" },
-  watchlist: { t: "Your watchlist", d: "Your own tickers, ranked and sized by the agent" },
+const UNIV = {        // d(n): the description with this index's candidate count (see candN: depth and watchlist size)
+  bigcap: { t: "US large caps", d: n => `The ${n} largest US companies, ranked on FinCatch evidence` },
+  lenses: { t: "News catalysts", d: n => `Up to ${n} companies in focus across FinCatch's three news lenses` },
+  screen: { t: "Sentiment leaders", d: n => `The ${n} companies with the strongest FinCatch event sentiment this month` },
+  watchlist: { t: "Your watchlist", d: () => "Your own tickers, ranked and sized by the agent" },
 };
-const NAMES = { bigcap: "Large-Cap Catalyst", lenses: "News Catalyst", screen: "Sentiment Leaders", watchlist: "Watchlist Select" };
-const ROMAN = ["", " II", " III", " IV", " V", " VI", " VII", " VIII"];
+// candidates an index researches each rebuild: the universe's shortlist (Light: at most 20), or the watchlist itself
+// (kept in step with fcsl.books SHORTLIST / LIGHT_SHORTLIST)
+const SHORTLIST = { bigcap: 40, lenses: 45, screen: 40 }, LIGHT_N = 20;
+const candN = (b, u = b.universe, depth = b.research) => u === "watchlist" ? (b.tickers || []).length
+  : depth === "light" ? Math.min(SHORTLIST[u] || 40, LIGHT_N) : SHORTLIST[u] || 40;
+const univDesc = (b, u = b.universe) => UNIV[u] ? UNIV[u].d(candN(b, u)) : "";
 const PROV = { none: { t: "None", d: "FinCatch data only" }, gemini: { t: "Google Gemini", d: "Fast and low cost" },
   anthropic: { t: "Anthropic Claude", d: "Careful reasoning" }, openai: { t: "OpenAI-compatible", d: "OpenAI, OpenRouter, DeepSeek, Ollama" } };
 const MODEL_KEY = { gemini: "GEMINI_MODEL", anthropic: "ANTHROPIC_MODEL", openai: "OPENAI_MODEL" };
@@ -454,7 +491,10 @@ const SLIDERS = [
   { k: "max_sector_weight", label: "Max per sector", hint: "Cap on any one sector", min: 5, max: 100, step: 1, scale: 100, unit: "%" },
   { k: "hold_buffer", label: "Keep current names", hint: "A name you hold stays while it ranks within Max holdings + this many, so small rank changes don't force a trade", min: 0, max: 40, step: 1, unit: "" },
 ];
-const DEFAULTS = { target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10, rebalance: "monthly" };
+const COST = { k: "cost_bps", label: "Trading cost per trade", hint: "Charged on the amount bought and sold at each rebalance or exit. 0 for none; 0.05% is 5 basis points", min: 0, max: 1, step: 0.01, scale: 0.01, unit: "%" };
+const ALL_SLIDERS = [...SLIDERS, COST];
+const DEFAULTS = { target_n: 15, max_weight: .1, max_sector_weight: .35, hold_buffer: 10, cost_bps: 0, rebalance: "monthly", risk_controlled: true };
+const places = s => (String(s.step).split(".")[1] || "").length;      // 0.01 -> 2, so 0.05% survives rounding
 const CADENCE = { weekly: "Rebuilt on the first trading day of each week. About four times the analyst cost of monthly.",
   monthly: "Rebuilt on the first trading day of each month, when the new FinCatch signal arrives.",
   quarterly: "Rebuilt on the first trading day of each quarter. Fewer trades; slower to follow the signal." };
@@ -469,7 +509,7 @@ async function api(path, body) {
   return j;
 }
 const llmOn = () => (S.settings.LLM_PROVIDER || "none") !== "none";
-const nameFor = (u, others) => { const base = NAMES[u]; for (const r of ROMAN) if (!others.some(b => norm(b.name) === norm(base + r))) return base + r; return base + " " + Date.now() % 1000; };
+const untitled = others => { for (let k = 1; ; k++) { const n = "Untitled index" + (k > 1 ? ` ${k}` : ""); if (!others.some(b => norm(b.name) === norm(n))) return n; } };
 
 /* ---------- motion helpers ---------- */
 async function swap(el, html, after) {          // crossfade one region; never the whole page
@@ -511,9 +551,26 @@ addEventListener("resize", () => { $$(".seg").forEach(seg); listInd(); });
   new ResizeObserver(draw).observe(document.body); draw();
 })();
 
+/* ---------- collapsible sidebar (remembered on this computer) ---------- */
+function setSide(off) {
+  document.body.classList.toggle("side-off", off); $("#expand").hidden = !off;
+  try { localStorage.setItem("fci.sideOff", off ? "1" : ""); } catch {}
+  dispatchEvent(new Event("resize"));            // tabs, list marker and charts re-measure, now and once the slide ends
+  setTimeout(() => dispatchEvent(new Event("resize")), 460);
+}
+$("#collapse").onclick = () => setSide(true);
+$("#expand").onclick = () => setSide(false);
+try { if (localStorage.getItem("fci.sideOff")) {          // opened hidden: no slide on load
+  document.body.classList.add("noanim"); setSide(true);
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove("noanim"))); } } catch {}
+
 /* ---------- boot ---------- */
 async function load() {
   S = await api("/api/state"); drafts = clone(S.books); statusBar();
+  if (S.keys.FINCATCH_API_KEY) api("/api/usage").then(u => {              // the plan behind the Recommended tag
+    plan = u.tier || null;
+    if ($("#depth") && rewireDepth) { rewireDepth(); $("#depth-note").textContent = depthNote(); }
+  }).catch(() => {});
   $("#ver").textContent = S.version ? `FinCatch Index v${S.version}` : "";
   cur = drafts[0]?.id ?? null;
   if (!S.keys.FINCATCH_API_KEY) view = "settings";
@@ -527,6 +584,7 @@ function statusBar() {
 }
 async function showView(v, first) {
   view = v; $$("#nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === v)); seg($("#nav"));
+  if (v === "settings") loadUsage();
   const show = $("#v-" + v), hide = $("#v-" + (v === "indices" ? "settings" : "indices"));
   if (!first) { hide.style.transition = "opacity .14s"; hide.style.opacity = 0; await wait(140); }
   hide.hidden = true; hide.style.opacity = ""; show.hidden = false; show.style.animation = "none"; void show.offsetWidth; show.style.animation = "";
@@ -562,15 +620,15 @@ function select(id) {
   renderHead(true); renderBody();
 }
 $("#new").onclick = () => {
-  const u = "bigcap", b = { id: `index${Date.now().toString(36)}`, name: nameFor(u, drafts), universe: u, ...DEFAULTS,
-    start_nav: 1000000, cost_bps: 0, risk_controlled: true, enabled: true, instructions: "", tickers: [] };
+  const u = "bigcap", b = { id: `index${Date.now().toString(36)}`, name: untitled(drafts), universe: u, ...DEFAULTS,
+    start_nav: 1000000, cost_bps: 0, risk_controlled: true, enabled: true, instructions: "", tickers: [], research: recDepth() || "full" };
   drafts.push(b); markDirty(); renderList(); cur = null; select(b.id); setMode("configure");
 };
 const curBook = () => drafts.find(b => b.id === cur);
 
 /* ---------- pane header + mode ---------- */
 function renderHead(animate) {
-  const b = curBook(), html = b ? `<h1>${esc(b.name || "Untitled")}</h1><div class="sub">${esc(UNIV[b.universe]?.d || "")}</div>` : `<h1>No indices</h1>`;
+  const b = curBook(), html = b ? `<h1>${esc(b.name || "Untitled")}</h1><div class="sub">${esc(univDesc(b))}</div>` : `<h1>No indices</h1>`;
   animate ? swap($("#head"), html) : ($("#head").innerHTML = html);
   $("#act").innerHTML = b ? `<button class="btn ghost sm" id="upd">Update</button>
     <label class="switch act" title="Active indices are included in every update">Active<input type="checkbox" id="en" ${b.enabled !== false ? "checked" : ""}></label>` : "";
@@ -579,7 +637,7 @@ function renderHead(animate) {
 }
 // Update (one index) and Run backtest: enabled only when they can run now; the reason goes in the tooltip
 function headCtl() {
-  const b = curBook(), busy = !!S.job?.running, key = !!S.keys.FINCATCH_API_KEY;
+  const b = curBook(), busy = !!S.job?.running || starting, key = !!S.keys.FINCATCH_API_KEY;
   const saved = b && S.books.some(x => x.id === b.id), active = b && b.enabled !== false;
   const u = $("#upd");
   if (u) {
@@ -628,9 +686,9 @@ async function renderBody(first) {
 const plural = (n, w, many) => `${n} ${n === 1 ? w : many || w + "s"}`;
 const rebalCost = b => {           // one rebuild: one memo per candidate with an LLM; FinCatch screen calls only without
   const e = S.estimates?.[b.id], per = e && e.rebalances ? Math.round(e.memos / e.rebalances) : 0;
-  return llmOn() ? (per ? `It uses about ${per} analyst memos and ${per * 4} FinCatch calls.` : "") : "Without an LLM it only uses FinCatch calls and takes a minute or two.";
+  return llmOn() ? (per ? `It uses about ${per} analyst memos and ${per * (e.calls_per_name || 4)} FinCatch calls.` : "") : "Without an LLM it only uses FinCatch calls and takes a minute or two.";
 };
-const btCost = id => { const e = S.estimates?.[id]; return e ? `${plural(e.rebalances, "rebuild")}, about ${e.memos} analyst memos and ${e.memos * 4} FinCatch calls` : ""; };
+const btCost = id => { const e = S.estimates?.[id]; return e ? `${plural(e.rebalances, "rebuild")}, about ${e.memos} analyst memos and ${e.memos * (e.calls_per_name || 4)} FinCatch calls` : ""; };
 const btMinutes = id => Math.max(2, Math.round((S.estimates?.[id]?.memos || 0) / 15));   // ~1.5 min per 12 memos measured, months run in sequence
 const BT_NOTE = "Simulated: each rebuild ran this index's AI analyst on FinCatch evidence as of that date. Exits on news between rebuilds aren't simulated, and the model may already know how some of these months turned out. Not a track record.";
 function btOffer(b) {
@@ -689,23 +747,25 @@ function wireOverview(b, d) {
   days.forEach(g => {
     g.reb = g.items.filter(j => j.kind === "rebalance"); g.ex = g.items.filter(j => j.kind === "exit");
     g.rev = g.items.filter(j => j.kind === "review"); g.watch = g.items.filter(j => j.kind === "chain_watch");
-    g.cu = g.items.filter(j => j.kind === "catch_up");
-    g.adj = g.reb.length + g.ex.length > 0;
+    g.cu = g.items.filter(j => j.kind === "catch_up"); g.def = g.items.filter(j => j.kind === "deferred");
+    g.adj = g.reb.length + g.ex.length + g.def.length > 0;
   });
   const STANCE = { overweight: "pos", neutral: "", avoid: "neg" };
   const cap1 = t => t ? t[0].toUpperCase() + t.slice(1) : t;
   const dayHtml = (g, open) => {
     const mix = Object.entries(g.rev.reduce((m, x) => (m[x.stance || "reviewed"] = (m[x.stance || "reviewed"] || 0) + 1, m), {}))
       .sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`).join(" · ");
-    const head = g.ex.length ? g.ex.map(x => x.title).join(" · ") : g.reb.length ? g.reb[0].title
+    const head = g.ex.length ? g.ex.map(x => x.title).join(" · ") : g.reb.length ? g.reb[0].title : g.def.length ? g.def[0].title
       : g.cu.length ? `${g.cu[0].title} · no trades` : `No trades · ${plural(g.rev.length || g.watch.length, "holding")} reviewed`;
     const tag = (g.reb.some(x => x.warnings?.length) ? `<span class="tag warn" title="A risk limit could not be met">Limit missed</span>` : "") +
-      (g.ex.length ? `<span class="tag trade">Trade</span>` : g.reb.length ? `<span class="tag rebalance">Rebalance</span>` : `<span class="tag">Review</span>`);
+      (g.ex.length ? `<span class="tag trade">Trade</span>` : g.reb.length ? `<span class="tag rebalance">Rebalance</span>`
+        : g.def.length ? `<span class="tag" title="Waiting for tomorrow's FinCatch allowance">Waiting</span>` : `<span class="tag">Review</span>`);
     const counts = g.adj ? [g.reb.length && g.ex.length ? "rebalance" : "", g.ex.length > 1 ? plural(g.ex.length, "trade") : "",
         g.rev.length ? plural(g.rev.length, "review") : "", g.watch.length ? plural(g.watch.length, "supply-chain note") : ""].filter(Boolean).join(" · ")
       : [mix, g.watch.length ? plural(g.watch.length, "supply-chain note") : ""].filter(Boolean).join(" · ");
     const body = [
       ...g.cu.map(x => `<div class="ev"><b>${esc(x.title)}</b><span>${esc(x.detail)}</span></div>`),
+      ...g.def.map(x => `<div class="ev"><b>${esc(x.title)}</b><span>${esc(x.detail)}</span></div>`),
       ...g.reb.map(x => `<div class="ev"><b>${esc(x.title)}</b><span>${esc(x.detail)}</span>${
         (x.warnings || []).map(w => `<span class="ev-warn">${esc(cap1(w))}</span>`).join("")}${
         (x.notes || []).map(n => `<span class="ev-note">${esc(cap1(n))}</span>`).join("")}</div>`),
@@ -911,15 +971,34 @@ function holdings(d) {
 
 /* ---------- configure ---------- */
 const RAIL = [{ id: "s-name", t: "Name and status" }, { id: "s-cand", t: "Candidates", d: "Where names come from" },
+  { id: "s-depth", t: "Research depth", d: "FinCatch data per name" },
   { id: "s-agent", t: "Agent analyst", d: "Memo and rank per name" }, { id: "s-size", t: "Sizing and risk", d: "Optimizer within your limits" }];
-function sliderFor(s, b) {
-  if (s.k !== "target_n" || b.universe !== "watchlist") return s;
-  return { ...s, max: Math.max(2, (b.tickers || []).length) };
+/* research depth: Full reads more FinCatch data per name; Light fits small API plans. The recommendation follows the
+   key's FinCatch plan (read from /api/usage): Free and Starter -> Light, Builder and Pro -> Full */
+const CALLS = { full: 4, light: 2 };
+const PLAN_NAME = { free: "Free", starter: "Starter", builder: "Builder", pro: "Pro" };
+let plan = null, rewireDepth = null;          // rewireDepth: re-renders the open index's cards (set by wireConfigure)
+const recDepth = () => plan ? (["free", "starter"].includes(plan) ? "light" : "full") : null;
+function depthCalls(b, d) { const per = candN(b, b.universe, d); return { per, calls: per * CALLS[d] }; }
+const depthNote = () => `${plan ? `Your FinCatch key is on the ${PLAN_NAME[plan] || plan} plan. ` : ""}Light suits plans with about 100 calls a day; Full needs about 1,000 a day for two indices.`;
+function depthCards(b) {
+  const cur = b.research || "full", rec = recDepth(), llm = llmOn();
+  const card = (d, title, body) => `<button class="opt" data-d="${d}" aria-pressed="${cur === d}"><b>${title}${rec === d ? `<span class="tag rec" title="Suits your FinCatch ${PLAN_NAME[plan] || plan} plan">Recommended</span>` : ""}</b><small>${body}</small></button>`;
+  const f = depthCalls(b, "full"), l = depthCalls(b, "light");
+  const plus = b.universe === "watchlist" ? "" : " (plus any current holdings outside them)";
+  return card("full", "Full", llm ? `News, earnings calls and operating updates for ${f.per} candidates${plus}, about ${f.calls} FinCatch calls a rebuild. Daily updates also watch news at customers and suppliers.`
+      : `Daily updates watch news at the companies you hold and at their customers and suppliers.`)
+    + card("light", "Light", llm ? `News and operating updates for ${l.per} candidates${plus}, about ${l.calls} FinCatch calls a rebuild. Daily updates check only the companies you hold.`
+      : `Daily updates check only the companies you hold, which uses about half the FinCatch calls.`);
+}
+function sliderFor(s, b) {                      // Max holdings can't exceed the candidates researched
+  if (s.k !== "target_n") return s;
+  return { ...s, max: Math.max(2, candN(b)) };
 }
 function setSlider(b, k, v) {                   // one value, three places: the slider, the typed box and the index
-  const s = sliderFor(SLIDERS.find(x => x.k === k), b), r = $(`input[data-k="${k}"]`), n = $(`input[data-num="${k}"]`);
+  const s = sliderFor(ALL_SLIDERS.find(x => x.k === k), b), r = $(`input[data-k="${k}"]`), n = $(`input[data-num="${k}"]`);
   if (!Number.isFinite(v)) v = (b[k] ?? DEFAULTS[k]) * (s.scale || 1);
-  v = Math.min(s.max, Math.max(s.min, Math.round(v / s.step) * s.step)); v = +v.toFixed(1);
+  v = Math.min(s.max, Math.max(s.min, Math.round(v / s.step) * s.step)); v = +v.toFixed(places(s));
   if (r) { r.max = s.max; r.value = v; r.style.setProperty("--p", `${(v - s.min) / Math.max(1, s.max - s.min) * 100}%`); }
   if (n) { n.max = s.max; n.value = v; }
   b[k] = v / (s.scale || 1); cashNote(b);
@@ -929,6 +1008,11 @@ function cashNote(b) {                          // caps that can't add up to 100
   const n = b.target_n ?? DEFAULTS.target_n, w = b.max_weight ?? DEFAULTS.max_weight, room = n * w;
   el.hidden = room >= 0.999;
   el.textContent = el.hidden ? "" : `${n} ${n === 1 ? "name" : "names"} at most ${+(w * 100).toFixed(1)}% each adds up to ${Math.round(room * 100)}%, so at least ${100 - Math.round(room * 100)}% stays in cash. Raise Max holdings or Max per name to invest it all.`;
+}
+function sliderHtml(s0, b) {
+  const s = sliderFor(s0, b), v = +Math.min((b[s.k] ?? DEFAULTS[s.k]) * (s.scale || 1), s.max).toFixed(places(s));
+  return `<div class="sld"><span class="lab"><label for="sl-${s.k}">${s.label}</label><span class="numv"><input type="number" data-num="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" aria-label="${s.label}">${s.unit}</span></span>
+    <input type="range" id="sl-${s.k}" data-k="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" style="--p:${(v - s.min) / Math.max(1e-9, s.max - s.min) * 100}%"><small>${s.hint}</small></div>`;
 }
 function configureHtml(b) {
   const llm = llmOn(), saved = !!S.summaries[b.id];
@@ -940,22 +1024,22 @@ function configureHtml(b) {
             : `<label>Starting capital (USD)<input type="number" id="cap" min="1000" step="1000" value="${b.start_nav ?? 1000000}"></label>`}
           </div></div>
       <div class="section" id="s-cand"><h4>Candidates</h4>
-        <div class="cards">${Object.entries(UNIV).map(([k, u]) => `<button class="opt" data-u="${k}" aria-pressed="${b.universe === k}"><b>${u.t}</b><small>${u.d}</small></button>`).join("")}</div>
+        <div class="cards">${Object.entries(UNIV).map(([k, u]) => `<button class="opt" data-u="${k}" aria-pressed="${b.universe === k}"><b>${u.t}</b><small>${esc(univDesc(b, k))}</small></button>`).join("")}</div>
         <div class="collapse ${b.universe === "watchlist" ? "open" : ""}" id="wl"><div>
           <div class="chips-in" id="chips">${(b.tickers || []).map(chip).join("")}<input id="tkin" placeholder="Type or paste tickers, e.g. AAPL, MSFT" autocomplete="off" spellcheck="false"></div>
           <div class="muted" style="margin-top:6px"><span id="tkn">${(b.tickers || []).length}</span> tickers · Enter or comma to add · 2 to 100</div></div></div></div>
+      <div class="section" id="s-depth"><h4>Research depth</h4>
+        <div class="cards" id="depth">${depthCards(b)}</div>
+        <div class="muted" style="margin-top:8px" id="depth-note">${depthNote()}</div></div>
       <div class="section" id="s-agent"><h4>Agent analyst</h4>
         ${llm ? "" : `<div class="hint-box">No LLM is set, so candidates keep their universe order and instructions aren't used. <a data-goto="settings">Add one in Settings</a>.</div>`}
         <p class="muted" style="margin:0 0 10px">For every candidate the agent reads FinCatch evidence and writes a memo with a stance and a conviction, which set its rank. Instructions shape that judgement: what to favour and what to distrust. They can't change the universe, your limits, or the rule to cite evidence.</p>
         <textarea id="ins" maxlength="2000" placeholder="e.g. Favour net cash balance sheets. Be sceptical of guidance that depends on one customer." ${llm ? "" : "disabled"}>${esc(b.instructions || "")}</textarea>
-        <div class="examples">${EXAMPLES.map(x => `<button class="ex ${(b.instructions || "").includes(x) ? "used" : ""}" ${llm ? "" : "disabled"}>+ ${esc(x)}</button>`).join("")}</div></div>
-      <div class="section" id="s-size"><h4>Sizing and risk</h4>
-        <div class="fields">${SLIDERS.map(s0 => { const s = sliderFor(s0, b), v = Math.min((b[s.k] ?? DEFAULTS[s.k]) * (s.scale || 1), s.max);
-          return `<div class="sld"><span class="lab"><label for="sl-${s.k}">${s.label}</label><span class="numv"><input type="number" data-num="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${+v.toFixed(1)}" aria-label="${s.label}">${s.unit}</span></span>
-            <input type="range" id="sl-${s.k}" data-k="${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}" style="--p:${(v - s.min) / Math.max(1, s.max - s.min) * 100}%"><small>${s.hint}</small></div>`; }).join("")}
+        <div class="examples">${EXAMPLES.map((x, i) => `<button class="ex" data-ex="${i}" ${llm ? "" : "disabled"}><i></i>${esc(x)}</button>`).join("")}</div></div>
+      <div class="section" id="s-size"><div class="h4row"><h4>Sizing and risk</h4><button class="btn text sm" id="defaults" title="Reset sizing, cost, rebalance and limits to the defaults">Use default</button></div>
+        <div class="fields">${SLIDERS.map(s0 => sliderHtml(s0, b)).join("")}
           <div class="hint-box cashwarn" id="cashwarn" hidden></div>
-          <label>Trading cost per trade (%)<input type="number" id="fee" min="0" max="2" step="0.01" value="${+((b.cost_bps || 0) / 100).toFixed(2)}">
-            <small>Charged on the amount bought and sold at each rebalance or exit. 0 for none; 0.05 is 5 basis points.</small></label>
+          ${sliderHtml(COST, b)}
           <div class="lab-wrap"><span class="lab">Rebalance</span><div class="seg" id="cad">${Object.keys(CADENCE).map(k =>
             `<button data-c="${k}" aria-selected="${(b.rebalance || "monthly") === k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div>
             <small id="cad-why">${CADENCE[b.rebalance || "monthly"]} Holdings are still reviewed against new events at every update.</small></div>
@@ -1005,8 +1089,18 @@ function wireConfigure(b) {
     const u = o.dataset.u; if (u === b.universe) return;           // the name is the user's: never changed here
     b.universe = u; $$(".opt[data-u]").forEach(x => x.setAttribute("aria-pressed", x.dataset.u === u));
     $("#wl").classList.toggle("open", u === "watchlist");
-    $("#head .sub").textContent = UNIV[u].d; capHoldings(); touch();
+    $("#head .sub").textContent = univDesc(b); capHoldings(); touch(); wireDepth();
   });
+  function wireDepth() {                     // cards re-render when the candidate count they quote changes
+    $("#depth").innerHTML = depthCards(b);
+    $$(".opt[data-d]").forEach(o => o.onclick = () => {
+      if (o.dataset.d === (b.research || "full")) return;
+      b.research = o.dataset.d;                 // the candidate count changes: cards, subtitle and Max holdings follow
+      $$(".opt[data-u]").forEach(x => $("small", x).textContent = univDesc(b, x.dataset.u));
+      $("#head .sub").textContent = univDesc(b); capHoldings(); touch(); wireDepth();
+    });
+  }
+  wireDepth(); rewireDepth = wireDepth;
   // tickers: chips added and removed individually
   b.tickers = b.tickers || [];
   const tk = $("#tkin");
@@ -1014,11 +1108,11 @@ function wireConfigure(b) {
     raw.split(/[\s,;]+/).map(x => x.trim().toUpperCase()).filter(x => /^[A-Z0-9][A-Z0-9.\-]{0,9}$/.test(x) && !b.tickers.includes(x)).forEach(x => {
       b.tickers.push(x); tk.insertAdjacentHTML("beforebegin", chip(x)); wireChip(tk.previousElementSibling);
     });
-    tk.value = ""; $("#tkn").textContent = b.tickers.length; capHoldings(); touch();
+    tk.value = ""; $("#tkn").textContent = b.tickers.length; capHoldings(); touch(); wireDepth();
   };
   const wireChip = c => $("button", c).onclick = async () => {
     b.tickers = b.tickers.filter(t => t !== c.dataset.t); c.classList.add("bye"); await wait(180); c.remove();
-    $("#tkn").textContent = b.tickers.length; capHoldings(); touch();
+    $("#tkn").textContent = b.tickers.length; capHoldings(); touch(); wireDepth();
   };
   $$("#chips .chip").forEach(wireChip);
   tk.onkeydown = e => {
@@ -1028,11 +1122,24 @@ function wireConfigure(b) {
   tk.onpaste = e => { e.preventDefault(); add(e.clipboardData.getData("text")); };
   tk.onblur = () => tk.value.trim() && add(tk.value);
   // instructions + example chips
-  $("#ins").oninput = () => { b.instructions = $("#ins").value; touch(); };
-  $$(".ex").forEach(x => x.onclick = () => {
-    const t = x.textContent.replace(/^\+ /, ""), cur0 = $("#ins").value.trim(); if (cur0.includes(t)) return;
-    $("#ins").value = (cur0 ? cur0.replace(/\.?$/, ". ") : "") + t + "."; b.instructions = $("#ins").value; x.classList.add("used"); touch();
+  // suggestions mirror the text: green with a tick while their sentence is in it; a click adds or removes it
+  const exHas = (text, t) => text.toLowerCase().includes(t.toLowerCase());
+  const syncEx = () => $$(".ex").forEach(x => {
+    const on = exHas($("#ins").value, EXAMPLES[+x.dataset.ex]);
+    x.classList.toggle("used", on); x.setAttribute("aria-pressed", on);
+    x.title = on ? "In your instructions · click to remove" : "Add to your instructions";
   });
+  $("#ins").oninput = () => { b.instructions = $("#ins").value; syncEx(); touch(); };
+  $$(".ex").forEach(x => x.onclick = () => {
+    const t = EXAMPLES[+x.dataset.ex], cur0 = $("#ins").value.trim();
+    let next;
+    if (exHas(cur0, t)) {                       // remove the sentence, its full stop, and the space it leaves
+      const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\.?\\s*", "i");
+      next = cur0.replace(re, "").replace(/\s{2,}/g, " ").trim();
+    } else next = (cur0 ? cur0.replace(/\.?$/, ". ") : "") + t + ".";
+    $("#ins").value = next; b.instructions = next; syncEx(); touch();
+  });
+  syncEx();
   $$("[data-goto]").forEach(a => a.onclick = () => showView(a.dataset.goto));
   // sliders
   $$("input[type=range]").forEach(r => r.oninput = () => { setSlider(b, r.dataset.k, +r.value); touch(); });
@@ -1041,14 +1148,20 @@ function wireConfigure(b) {
     n.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); n.blur(); } };
   });
   cashNote(b);
-  function capHoldings() {                      // a watchlist can't hold more names than it lists
+  function capHoldings() {                      // never more holdings than candidates (watchlist size, or the shortlist)
     const r = $("input[data-k=target_n]"), s = sliderFor(SLIDERS[0], b);
     r.max = s.max; if ((b.target_n ?? 15) > s.max) b.target_n = s.max;
     setSlider(b, "target_n", b.target_n ?? 15);
     if ((b.max_weight ?? DEFAULTS.max_weight) * (b.target_n ?? 15) < 1) setSlider(b, "max_weight", Math.min(50, Math.ceil(100 / b.target_n)));
   }
   $("#rc").onchange = () => { b.risk_controlled = $("#rc").checked; touch(); };
-  $("#fee").oninput = () => { b.cost_bps = Math.max(0, Math.min(200, Math.round((+$("#fee").value || 0) * 10000) / 100)); touch(); };
+  $("#defaults").onclick = () => {          // the form only: nothing changes until Save
+    ALL_SLIDERS.forEach(x => setSlider(b, x.k, DEFAULTS[x.k] * (x.scale || 1)));
+    if (b.universe === "watchlist") capHoldings();
+    b.rebalance = DEFAULTS.rebalance; $$("#cad button").forEach(y => y.setAttribute("aria-selected", y.dataset.c === b.rebalance)); seg($("#cad"));
+    $("#cad-why").textContent = `${CADENCE[b.rebalance]} Holdings are still reviewed against new events at every update.`;
+    b.risk_controlled = DEFAULTS.risk_controlled; $("#rc").checked = true; touch();
+  };
   $("#save").onclick = save;
   requestAnimationFrame(() => seg($("#cad")));
   $$("#cad button").forEach(x => x.onclick = () => {
@@ -1104,14 +1217,16 @@ function runBox() {
       <button class="btn primary" id="go" ${S.keys.FINCATCH_API_KEY && active ? "" : "disabled"}>Update all</button>
       <div class="muted" style="text-align:center">${!active && S.books.length ? "Every index is paused" : last ? `Last updated ${fmtDate(last)}` : "Not run yet"}</div>`;
     $("#go").onclick = runDaily; $("#log") && ($("#log").onclick = () => showLog());
-    return;
+    lockRunButtons(); return;
   }
   if (!$("#run .steps")) {
-    el.innerHTML = `<div class="run-h"><b id="rt"></b><span class="muted" id="rc2"></span></div><span class="bar"><span id="rb"></span></span><ol class="steps" id="rs"></ol>
+    el.innerHTML = `<div class="run-h"><b id="rt"></b><span class="muted" id="rc2"></span></div><span class="bar"><span id="rb"></span></span>
+      <div class="muted eta" id="reta"></div><ol class="steps" id="rs"></ol>
       <button class="btn ghost sm" id="stop">Stop</button>`;
     $("#stop").onclick = async () => {        // first press: stop after this index; second: stop now
       try { S.job = await api("/api/stop", S.job.stopping ? { now: true } : {}); runBox(); } catch (e) { alert(e.message); } };
   }
+  lockRunButtons();
   const st = $("#stop"); st.textContent = j.stopping ? "Stop now" : "Stop";
   st.title = j.stopping ? "End the run immediately; the index it is on is redone at the next update" : "Stop after the index it is on";
   let sn = $("#stopnote"); if (!sn) { st.insertAdjacentHTML("beforebegin", `<div class="muted" id="stopnote" style="text-align:center"></div>`); sn = $("#stopnote"); }
@@ -1120,6 +1235,7 @@ function runBox() {
   $("#rt").textContent = (who ? `${who} · ` : "") + (sess ? sess.label.replace(/Trading day (\S+)/, (_, d) => `Updating ${fmtDate(d)}`) : "Starting…");
   $("#rc2").textContent = sess && sess.n > 1 ? `${sess.i} of ${sess.n}` : "";
   $("#rb").style.width = `${Math.round((p.fraction ?? 0.03) * 100)}%`;
+  $("#reta").textContent = eta(j, p);
   const steps = (p.steps || []).slice(-5), list = $("#rs");
   steps.forEach((s, i) => {
     const key = s.label;
@@ -1128,6 +1244,43 @@ function runBox() {
     li.className = s.state; $(".l", li).textContent = key.replace(/:\s*/, " · "); $(".c", li).textContent = s.n ? `${s.i}/${s.n}` : "";
   });
   $$("li", list).forEach(li => { if (!steps.some(s => s.label === li.dataset.k)) li.remove(); });
+}
+/* time left: live from counted progress (backtest months, catch-up days, evidence and memo counters), else the
+   usual time for this kind of run; never a countdown past zero */
+let stepT = { key: null, at: 0 };
+// first-build defaults until this computer has timed one (then run-times.jsonl rules). Measured Dec 2026 after the
+// batched downloads: a large-cap rebuild 2.5 min, mostly Yahoo prices for ~900 names; evidence and 40 memos under a minute
+const BUILD_BASE = { bigcap: 4, lenses: 3, screen: 3, watchlist: 1 }, MEMO_SEC = 1;
+const mins = sec => sec < 60 ? "under a minute" : `about ${Math.round(sec / 60)} min`;
+function usualMinutes(j, steps) {             // measured on this computer when it can be (see server.timings)
+  const kind = j.action === "simulate" ? "backtest"
+    : j.action === "rebalance" || steps.some(s => /^Building /.test(s.label)) ? "build" : "review";
+  const t = S.timings?.[kind], sec = t && ((j.book && t.by_book?.[j.book]) || t.all);
+  if (sec) return Math.max(1, Math.round(sec / 60));
+  if (kind === "backtest") return btMinutes(j.book);
+  if (kind === "build") {                        // first build here: universe screen + evidence + memos
+    const e = j.book && S.estimates?.[j.book], per = e && e.rebalances ? e.memos / e.rebalances : 40;
+    const uni = S.books.find(x => x.id === j.book)?.universe;
+    return (BUILD_BASE[uni] || 5) + (llmOn() ? Math.round(per * MEMO_SEC / 60) : 0);
+  }
+  return 0;
+}
+function eta(j, p) {
+  if (!j.started) return "";
+  const now = Date.now() / 1000, el = Math.max(0, now - j.started), steps = p.steps || [], last = steps[steps.length - 1], ses = p.session;
+  const clock = `${Math.floor(el / 60)}:${String(Math.floor(el % 60)).padStart(2, "0")}`;
+  if (last && last.label !== stepT.key) stepT = { key: last.label, at: now };
+  let msg = "";
+  if (ses && ses.n > 1 && ses.i > 1 && j.action === "simulate") {                  // whole months done: steady pace
+    const m = mins(el / (ses.i - 1) * (ses.n - ses.i + 1)); msg = `${m[0].toUpperCase()}${m.slice(1)} left`;
+  } else if (last && last.n > 1 && last.i >= 2 && last.i < last.n && now - stepT.at > 8 && last.state === "active") {   // a counted step under way
+    const left = (now - stepT.at) * (last.n - last.i) / last.i;
+    msg = `${last.label.replace(/^.*:\s*/, "")}: ${mins(left)} left`;
+  } else {
+    const usual = usualMinutes(j, steps);
+    if (usual) msg = el / 60 < usual * 1.5 ? `Usually takes about ${usual} min` : "Taking longer than usual…";
+  }
+  return msg ? `${msg} · ${clock}` : clock;
 }
 function showLog() {
   let d = $("#logdlg");
@@ -1142,8 +1295,22 @@ function showLog() {
   $("pre", d).textContent = S.job.log || "The log is empty."; $("#logcopy").textContent = "Copy";
   d.showModal(); $("pre", d).scrollTop = 1e9;                                // newest lines, where the error is
 }
+/* every button that starts a run is off from the first click until that run ends: no double starts */
+const RUN_BTNS = "#go, #golive, .runbt, #rebal";     // #upd is handled by headCtl
+let starting = false;
+function lockRunButtons() {
+  const busy = starting || !!S.job?.running;
+  $("#expand")?.classList.toggle("busy", busy); if ($("#expand")) $("#expand").title = busy ? "Show sidebar · a run is in progress" : "Show sidebar";
+  $$(RUN_BTNS).forEach(x => {
+    if (busy && !x.disabled) { x.disabled = true; x.dataset.busy = "1"; }
+    else if (!busy && x.dataset.busy) { x.disabled = false; delete x.dataset.busy; }
+  });
+}
 async function startRun(action, book) {
-  try { S.job = await api("/api/run", { action, ...(book ? { book } : {}) }); runBox(); watchJob(); } catch (e) { alert(e.message); }
+  if (starting || S.job?.running) return;
+  starting = true; lockRunButtons(); headCtl();
+  try { S.job = await api("/api/run", { action, ...(book ? { book } : {}) }); watchJob(); } catch (e) { alert(e.message); }
+  finally { starting = false; runBox(); }
 }
 const runDaily = () => startRun("daily");
 function watchJob() {
@@ -1182,6 +1349,30 @@ function provRows() {
     <div class="srow"><div class="sl">Model</div><div class="sc"><input id="model" type="text" value="${esc(S.settings[MODEL_KEY[prov]] || DEFAULT_MODEL[prov])}"></div></div>
     ${prov === "openai" ? `<div class="srow"><div class="sl">Base URL</div><div class="sc"><input id="url" type="text" value="${esc(S.settings.OPENAI_BASE_URL || "")}" placeholder="https://api.openai.com/v1"></div></div>` : ""}`;
 }
+/* FinCatch usage: plan, today's calls against the daily limit, the last 30 days, and today's calls by type */
+const ROUTE_NAMES = { "/v1/events": "News events", "/v1/graph/query": "Relationship graph", "/v1/companies/{ticker}/relationships": "Customers and suppliers",
+  "/v1/companies/{ticker}/operating-updates": "Operating updates", "/v1/companies/{ticker}/transcripts": "Earnings calls",
+  "/v1/companies/{ticker}/filings": "Filings", "/v1/companies/{ticker}": "Company profiles", "/v1/screen": "Screens" };
+const routeName = r => ROUTE_NAMES[r] || r.replace(/^\/v1\//, "").replace(/\{ticker\}\/?/, "").replace(/[-_/]+/g, " ").trim().replace(/^./, c => c.toUpperCase());
+const num = n => Number(n || 0).toLocaleString("en-US");
+async function loadUsage() {
+  const el = $("#usage"); if (!el) return;
+  if (!S.keys.FINCATCH_API_KEY) { el.innerHTML = `<div class="muted">Add your FinCatch API key to see usage.</div>`; return; }
+  let u; try { u = await api("/api/usage"); } catch (e) { u = { error: e.message }; }
+  if (u.error) { el.innerHTML = `<div class="uh"><b>FinCatch usage</b></div><div class="muted">${esc(u.error)}</div>`; return; }
+  const lim = u.limits || {}, t = u.today || {}, used = t.used || 0, cap = lim.per_day || 0, share = cap ? Math.min(1, used / cap) : 0;
+  const routes = Object.entries(t.by_route || {}).sort((a, b) => b[1] - a[1]);
+  el.innerHTML = `<div class="uh"><b>FinCatch usage</b>${u.tier ? `<span class="tag">${esc(u.tier[0].toUpperCase() + u.tier.slice(1))} plan</span>` : ""}</div>
+    <div class="ucols"><div>
+      <div class="ubig"><b>${num(used)}</b><span>of ${num(cap)} calls today</span></div>
+      <span class="bar ${share > .9 ? "hot" : ""}"><span style="width:${(share * 100).toFixed(1)}%"></span></span>
+      <small class="muted">${num(t.remaining ?? Math.max(0, cap - used))} left today${lim.per_minute ? ` · up to ${num(lim.per_minute)} a minute` : ""} · resets daily</small>
+    </div><div>
+      <div class="uchart-h"><span>Today by type</span></div>
+      ${routes.length ? `<div class="uroutes">${routes.map(([r, n]) => `<div><span>${esc(routeName(r))}</span><b>${num(n)}</b></div>`).join("")}</div>`
+        : `<div class="muted" style="font-size:12.5px">No calls yet today.</div>`}
+    </div></div>`;
+}
 function renderSettings() {
   prov = S.settings.LLM_PROVIDER || "none";
   $("#v-settings").innerHTML = `<section class="glass sp">
@@ -1196,15 +1387,16 @@ function renderSettings() {
         <div class="fade" id="prows">${provRows()}</div>
       </div>
       <div class="sfoot"><button class="btn ghost" id="check">Test connection</button>
-        <div style="display:flex;gap:8px;align-items:center"><span class="msg" id="smsg"></span><button class="btn ghost" id="sdiscard" hidden>Discard</button><button class="btn primary" id="ssave" disabled>Save</button></div></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="msg" id="smsg"></span><button class="btn ghost" id="sdiscard" hidden>Discard</button><button class="btn primary" id="ssave" hidden>Save</button></div></div>
     </section>
-    <div class="results" id="results"></div>`;
+    <div class="results" id="results"></div>
+    <section class="glass usage" id="usage"><div class="muted">Loading FinCatch usage…</div></section>`;
   requestAnimationFrame(() => seg($("#provseg")));
   wireSettings();
 }
 function wireSettings() {
   const v = $("#v-settings");
-  const dirtyS = () => { $("#ssave").disabled = false; $("#sdiscard").hidden = false; $("#smsg").className = "msg"; $("#smsg").textContent = "Unsaved changes"; };
+  const dirtyS = () => { $("#ssave").hidden = false; $("#sdiscard").hidden = false; $("#smsg").className = "msg"; $("#smsg").textContent = "Unsaved changes"; };
   const wireKeys = () => {
     $$("[data-replace]", v).forEach(b => b.onclick = () => { const inp = $("#" + b.dataset.replace), kc = b.closest(".kc");
       $$(".ok-badge, [data-replace]", kc).forEach(x => x.hidden = true); inp.hidden = false; inp.focus(); });

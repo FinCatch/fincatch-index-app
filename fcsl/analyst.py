@@ -49,6 +49,8 @@ class Settings:
     graph_cap: float | None = None    # rank sizing: max exposure to any one customer/supplier hub (fcsl.graph)
     instructions: str = ""            # extra guidance for the agent analyst, set by the index owner (fci app)
     tickers: tuple = ()               # universe "watchlist": the owner's own candidates (fci app)
+    light: bool = False               # Light research depth (fci app, small API plans): 2 FinCatch calls a candidate,
+                                      # 20 candidates, no supply-chain news in daily reviews
     rebalance: str = "monthly"        # how often the live index is rebuilt: weekly | monthly | quarterly (fci app)
     workers: int = 8
 
@@ -340,7 +342,10 @@ def rank_weights(avg_rank: pd.Series, memos: dict[str, dict], px, asof, sector_o
 
 # ------------------------------------------------------------------ pipeline
 def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] | None = None,
-        asof: pd.Timestamp | None = None, out: Path | None = None, prev_weights: pd.Series | None = None) -> dict:
+        asof: pd.Timestamp | None = None, out: Path | None = None, prev_weights: pd.Series | None = None,
+        reuse_days: int = 0) -> dict:
+    """reuse_days: live rebuilds reuse evidence packs up to this many days old (a rebuild resumed after the FinCatch
+    quota ran out); backtests leave it at 0."""
     """`out` defaults to output/llm/<version>/<month>/ (backtest record); live runs pass their own folder."""
     out = out or OUTPUT / "llm" / s.version / month
     out.mkdir(parents=True, exist_ok=True)
@@ -355,7 +360,8 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
         removed = {t: "Removed from your watchlist." for t in incumbents or [] if t not in set(s.tickers)}
         incumbents = [t for t in incumbents or [] if t not in removed]
     fc = Client()
-    table = universe.build(s.universe, month, cfg, asof, incumbents, s.shortlist_n, fc, tickers=s.tickers)
+    table = universe.build(s.universe, month, cfg, asof, incumbents, s.shortlist_n, fc, tickers=s.tickers,
+                           lens_n=s.shortlist_n if s.light else None)
     px, _ = universe._prices(list(table.index) + incumbents + ["SPY", "SMH"], asof)   # SMH: semis exposure limit
     px = px.ffill()
     # Holdings that dropped off the shortlist still get a memo: absence from this month's list is
@@ -374,7 +380,7 @@ def run(month: str, cfg: dict, s: Settings = Settings(), incumbents: list[str] |
 
         def pack(t):
             try:
-                return gather(t, asof, px, fc, extended=s.extended_evidence)
+                return gather(t, asof, px, fc, extended=s.extended_evidence, light=s.light, reuse_days=reuse_days)
             finally:
                 bar.tick()
         packs = list(ex.map(pack, shortlist))

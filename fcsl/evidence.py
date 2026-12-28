@@ -27,11 +27,12 @@ def _iso(ts: pd.Timestamp) -> str:
     return ts.tz_localize("UTC").isoformat() if ts.tzinfo is None else ts.isoformat()
 
 
-def _events(c: Client, ticker: str, asof: pd.Timestamp) -> list[dict]:
+def _events(c: Client, ticker: str, asof: pd.Timestamp, light: bool = False) -> list[dict]:
+    """Two half-windows (more events per name), or one whole window when light (half the calls)."""
     start, mid = asof - pd.Timedelta(days=EVENT_DAYS), asof - pd.Timedelta(days=EVENT_DAYS // 2)
     rows, seen = [], set()
-    for a, b in [(start, mid), (mid, asof)]:
-        for e in c.events(ticker, _iso(a), _iso(b), limit=150).get("data", []):
+    for a, b in ([(start, asof)] if light else [(start, mid), (mid, asof)]):
+        for e in c.events(ticker, _iso(a), _iso(b), limit=200 if light else 150).get("data", []):
             imp = next((x for x in e.get("companies", []) if x.get("ticker") == ticker), {})
             key = e.get("summary", "")[:120]
             if key in seen:
@@ -171,8 +172,10 @@ def gather_extended(ticker: str, asof: pd.Timestamp, client: Client, refresh: bo
 
 
 def gather(ticker: str, asof: pd.Timestamp, px: pd.DataFrame, client: Client, refresh: bool = False,
-           extended: bool = False) -> dict:
-    pack = _gather_core(ticker, asof, px, client, refresh)
+           extended: bool = False, light: bool = False, reuse_days: int = 0) -> dict:
+    """light: news in one window and operating updates, no earnings calls: 2 FinCatch calls a name instead of 4
+    (the app's Light research depth, for small API plans)."""
+    pack = _gather_core(ticker, asof, px, client, refresh, light and not extended, reuse_days)
     if extended:
         ext = gather_extended(ticker, asof, client, refresh)
         pack = {**pack, **{k: v for k, v in ext.items() if k != "errors"},
@@ -180,12 +183,23 @@ def gather(ticker: str, asof: pd.Timestamp, px: pd.DataFrame, client: Client, re
     return pack
 
 
-def _gather_core(ticker: str, asof: pd.Timestamp, px: pd.DataFrame, client: Client, refresh: bool = False) -> dict:
-    path = EVIDENCE / str(asof.date()) / f"{ticker}.json"
-    if path.exists() and not refresh:
-        return json.loads(path.read_text())
-    pack = {"ticker": ticker, "as_of": str(asof.date()), "errors": []}
-    for key, fn in [("events", _events), ("transcripts", _transcripts), ("kpis", _kpis)]:
+def _gather_core(ticker: str, asof: pd.Timestamp, px: pd.DataFrame, client: Client, refresh: bool = False,
+                 light: bool = False, reuse_days: int = 0) -> dict:
+    full = EVIDENCE / str(asof.date()) / f"{ticker}.json"
+    path = EVIDENCE / str(asof.date()) / f"{ticker}.light.json" if light else full
+    names = [f"{ticker}.light.json", f"{ticker}.json"] if light else [f"{ticker}.json"]   # light reuses a full pack too
+    if not refresh:
+        # a live rebuild that ran out of FinCatch quota resumes the next day: packs from the last few days are
+        # reused (earlier evidence only, so nothing from after asof). Backtests pass 0: one pack per date.
+        for k in range(reuse_days + 1):
+            for nm in names:
+                p = EVIDENCE / str((asof - pd.Timedelta(days=k)).date()) / nm
+                if p.exists():
+                    pack = json.loads(p.read_text())
+                    return {**pack, "market": _market(px, ticker, asof)} if k else pack
+    pack = {"ticker": ticker, "as_of": str(asof.date()), "errors": [], **({"light": True} if light else {})}
+    steps = [("events", lambda c, t, a: _events(c, t, a, light)), ("kpis", _kpis)] + ([] if light else [("transcripts", _transcripts)])
+    for key, fn in steps:
         try:
             pack[key] = fn(client, ticker, asof)
         except FinCatchError as e:

@@ -36,7 +36,21 @@ def prices_volumes(tickers: list[str], start: str, end: str, refresh: bool = Fal
     stale = px.empty or px.index.max() < pd.Timestamp(end) - pd.Timedelta(days=4)
     need = tickers if (refresh or stale) else [t for t in tickers if t not in px.columns]
     if need:
-        raw = yf.download(need, start=start, end=end, auto_adjust=True, progress=False, threads=False)
+        # in batches, so a long download reports i of n; 8 threads within a batch (about 6x faster than one at a
+        # time), one batch at a time, since yfinance's threads share state across concurrent download calls
+        step, bar, parts = 80, None, []
+        if len(need) > step:
+            from .progress import Counter
+            bar = Counter("Downloading prices", len(need))
+        for k in range(0, len(need), step):
+            batch = need[k:k + step]
+            raw = yf.download(batch, start=start, end=end, auto_adjust=True, progress=False, threads=8)
+            if len(batch) == 1 and not isinstance(raw.columns, pd.MultiIndex):    # one ticker: flat columns
+                raw.columns = pd.MultiIndex.from_product([raw.columns, batch])
+            parts.append(raw)
+            for _ in batch:
+                bar and bar.tick()
+        raw = pd.concat(parts, axis=1) if len(parts) > 1 else parts[0]
         new_px = raw["Close"].dropna(how="all", axis=1)
         new_vol = raw["Volume"][new_px.columns]
         missing = sorted(set(need) - set(new_px.columns))
@@ -50,11 +64,22 @@ def prices_volumes(tickers: list[str], start: str, end: str, refresh: bool = Fal
     return px[cols], vol[cols]
 
 
-def _each(fn, todo: list[str]) -> dict:
+def _each(fn, todo: list[str], label: str = "") -> dict:
     """fn(ticker) for every ticker, 8 at a time: Yahoo answers one company per request, and a whole universe
-    one by one took half an hour when the monthly caches expired together."""
+    one by one took half an hour when the monthly caches expired together. A long refresh reports i of n,
+    so the app can show it and estimate the time left."""
+    bar = None
+    if label and len(todo) > 20:
+        from .progress import Counter
+        bar = Counter(label, len(todo))
+
+    def one(t):
+        try:
+            return fn(t)
+        finally:
+            bar and bar.tick()
     with ThreadPoolExecutor(8) as ex:
-        return dict(zip(todo, ex.map(fn, todo)))
+        return dict(zip(todo, ex.map(one, todo)))
 
 
 def sectors(tickers: list[str]) -> dict[str, str]:
@@ -66,7 +91,7 @@ def sectors(tickers: list[str]) -> dict[str, str]:
             return info.get("sector") or info.get("quoteType") or "Unknown"
         except Exception:
             return "Unknown"
-    cache |= _each(one, todo)
+    cache |= _each(one, todo, "Refreshing sectors")
     if todo:
         write_atomic(SECTOR_CACHE, json.dumps(dict(sorted(cache.items())), indent=1))
     return {t: cache.get(t, "Unknown") for t in tickers}
@@ -82,7 +107,7 @@ def shares(tickers: list[str]) -> dict[str, float]:
             return float(yf.Ticker(t).fast_info["shares"])
         except Exception:
             return None
-    cache |= _each(one, todo)
+    cache |= _each(one, todo, "Refreshing share counts")
     if todo:
         write_atomic(SHARES_CACHE, json.dumps(dict(sorted(cache.items())), indent=1))
     return {t: cache[t] for t in tickers if cache.get(t)}
@@ -102,7 +127,7 @@ def shares_history(tickers: list[str]) -> dict[str, pd.Series]:
             print(f"[market] shares history {t}: {e}", file=sys.stderr)
             s = pd.Series(dtype=float)
         return {"fetched": str(today.date()), "shares": {str(d.date()): float(v) for d, v in s.items()}}
-    cache |= _each(one, todo)
+    cache |= _each(one, todo, "Refreshing share history")
     if todo:
         write_atomic(SHARES_HISTORY, json.dumps(dict(sorted(cache.items()))))
     return {t: pd.Series(cache[t]["shares"], dtype=float).rename(index=pd.Timestamp).sort_index()
@@ -129,7 +154,7 @@ def company_info(tickers: list[str]) -> dict[str, dict]:
         except Exception as e:
             print(f"[market] info {t}: {e}", file=sys.stderr)
             return {"fetched": str(today.date())}
-    cache |= _each(one, todo)
+    cache |= _each(one, todo, "Refreshing company details")
     if todo:
         write_atomic(COMPANY_INFO, json.dumps(dict(sorted(cache.items())), indent=1))
     return {t: cache[t] for t in tickers if t in cache}

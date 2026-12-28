@@ -30,7 +30,7 @@ import pandas as pd
 from dataclasses import replace
 
 from . import APP_MODE, HOME, PORTFOLIO, chain, market, signals, write_atomic
-from .books import TUNABLE, memos_path, validate
+from .books import LIGHT_SHORTLIST, TUNABLE, memos_path, validate
 from .analyst import ANALYST_SYSTEM, LIVE, RISK_CTL, Settings, StockMemo, _memo_prompt, run as llm_select
 from .capture import capture
 from .evidence import gather
@@ -58,6 +58,9 @@ def user_books(spec: dict) -> dict[str, Settings]:
         if base is None or not bid.replace("-", "").replace("_", "").isalnum():
             raise ValueError(f"book {bid!r}: universe must be one of {', '.join(BASES)} and id alphanumeric")
         over = {k: b[k] for k in TUNABLE if k in b}
+        if b.get("research") == "light":            # Light: fewer candidates and half the calls per candidate
+            over["light"] = True
+            over["shortlist_n"] = min(over.get("shortlist_n", base.shortlist_n), LIGHT_SHORTLIST)
         if "tickers" in over:
             over["tickers"] = tuple(str(t).strip().upper() for t in over["tickers"] if str(t).strip())
         out[bid] = replace(base, version=f"user-{bid}", **over)
@@ -166,7 +169,9 @@ def _prices(tickers, day: pd.Timestamp, refresh: bool = False) -> pd.DataFrame:
 class Reviewer:
     """New FinCatch events and supply-chain news per holding since `since`, re-analysed once per name per day."""
 
-    def __init__(self, fc: Client, held: list[str], since: pd.Timestamp, day: pd.Timestamp, px: pd.DataFrame):
+    def __init__(self, fc: Client, held: list[str], since: pd.Timestamp, day: pd.Timestamp, px: pd.DataFrame,
+                 chain_held: list[str] | None = None):
+        """chain_held: the holdings whose customers' and suppliers' news is watched (Full research depth only)."""
         self.fc, self.since, self.day, self.px = fc, since, day, px
         try:
             self.llm = LLM()
@@ -175,7 +180,8 @@ class Reviewer:
         self.until = (day + pd.Timedelta(days=1)).tz_localize("UTC").isoformat()
         self.sessions = px.index[(px.index > since.tz_localize(None)) & (px.index <= day)]
         self.decay = len(self.sessions) > FULL_WEIGHT_SESSIONS      # a long gap: older news counts for less
-        self.chain, self.problems = chain.watch(fc, held, since, day)
+        self.full = set(held if chain_held is None else chain_held)
+        self.chain, self.problems = chain.watch(fc, sorted(self.full), since, day) if self.full else ({}, [])
         self.chain = {t: self._weigh(hs) for t, hs in self.chain.items()}
         self.cache: dict[str, dict | None] = {}
 
@@ -221,7 +227,7 @@ class Reviewer:
                                         cited_event_ids=[str(h["id"]) for h in bad[:3]])
                 return out
             return out if ch else None
-        pack = gather(t, self.day, self.px, self.fc, refresh=True)
+        pack = gather(t, self.day, self.px, self.fc, refresh=True, light=t not in self.full)
         if ch:
             pack = {**pack, "supply_chain_news": ch[:8]}
         try:
@@ -231,6 +237,48 @@ class Reviewer:
             self.problems.append(f"{t}: re-analysis failed ({e}); holding")
             return None
         return out
+
+
+# FinCatch budget (the app): rebuilds that don't fit today's remaining allowance wait for the next update, so a small
+# plan (Starter: 100 calls a day) rebuilds one index a day instead of running out halfway through two
+REUSE_DAYS = 3            # a rebuild resumed on a later day reuses research packs up to this many days old
+REVIEW_CALLS = {False: 8, True: 1}        # calls a holding's daily review takes: Full (with partner news) / Light
+MAX_DEFERRALS = 3         # after this many waits a rebuild runs anyway (and resumes on later days if it runs out)
+
+
+def _rebuild_calls(s: Settings, state: dict, llm: bool) -> int:
+    """FinCatch calls a rebuild needs: research for each candidate (only with an AI analyst) plus the screen."""
+    per = len(s.tickers) if s.universe == "watchlist" else s.shortlist_n + len(state.get("positions", {})) // 2
+    return (per * (2 if s.light else 4) if llm else 0) + 15
+
+
+def _fit_budget(fc: Client, rebuild: dict, books: list[str], states: dict) -> dict[str, dict]:
+    """The rebuilds to put off until the next update, with why: today's remaining FinCatch calls, after the daily
+    reviews, can't cover them. Manual rebuilds go first, then settings changes, then scheduled ones."""
+    try:
+        u = fc.usage().get("data") or {}
+        left, per_day = int(u["today"]["remaining"]), int(u["limits"]["per_day"])
+    except Exception:  # noqa: BLE001 — no usage figures: run as before
+        return {}
+    try:
+        LLM()
+        llm = True
+    except LLMError:
+        llm = False
+    left -= sum(len(states[b]["positions"]) * REVIEW_CALLS[BOOKS[b].light] for b in books if b not in rebuild)
+    order = sorted(rebuild, key=lambda b: {"manual": 0, "settings": 1}.get(rebuild[b], 2))
+    out = {}
+    for b in order:
+        need = _rebuild_calls(BOOKS[b], states[b], llm)
+        # one that can never fit a day (or has waited enough) runs anyway and resumes on later days
+        if need <= left or need > per_day * 0.9 or states[b].get("deferred", 0) >= MAX_DEFERRALS:
+            left -= need
+            states[b].pop("deferred", None)
+        else:
+            out[b] = {"reason": rebuild[b], "need": need, "left": max(0, left)}
+            states[b]["deferred"] = states[b].get("deferred", 0) + 1
+            left -= len(states[b]["positions"]) * REVIEW_CALLS[BOOKS[b].light]    # reviewed instead
+    return out
 
 
 def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = None, force: set[str] = frozenset()) -> str:
@@ -260,13 +308,17 @@ def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = No
     rebuild = {b: BOOKS[b].rebalance for b in books if _due(states[b], BOOKS[b], day, signal_month)}
     rebuild |= {b: "settings" for b in books if b not in rebuild and _spec_changed(states[b], BOOKS[b])}
     rebuild |= {b: "manual" for b in books if b not in rebuild and b in force}
+    deferred = _fit_budget(fc, rebuild, books, states) if APP_MODE and rebuild else {}
+    for b in deferred:
+        rebuild.pop(b)
 
     reviewing = [b for b in books if b not in rebuild]
     reviewer = None
     if reviewing:
         last = min(states[b].get("last_review") or states[b]["last_run"] for b in reviewing)
         since = pd.Timestamp(last).tz_localize("UTC")
-        reviewer = Reviewer(fc, sorted({t for b in reviewing for t in states[b]["positions"]}), since, day, px)
+        reviewer = Reviewer(fc, sorted({t for b in reviewing for t in states[b]["positions"]}), since, day, px,
+                            chain_held=sorted({t for b in reviewing if not BOOKS[b].light for t in states[b]["positions"]}))
 
     from .progress import stop_requested
     for b in books:
@@ -281,6 +333,11 @@ def run(cfg: dict, day: pd.Timestamp | None = None, books: list[str] | None = No
             lines += _rebalance(book, state, s, signal_month, day, cfg, fc, reason=rebuild[b])
         else:
             lines += _review_book(book, state, reviewer, day, cfg, s)
+            if b in deferred:                   # its rebuild waits for the next update (see _fit_budget)
+                d = deferred[b]
+                _journal(book, day, "deferred", reason=d["reason"], need=d["need"], left=d["left"])
+                lines.append(f"{d['reason']} rebalance moved to the next update: it needs about {d['need']} FinCatch "
+                             f"calls and {d['left']} are left today")
         shadows = state.get("shadows", {})
         p = _prices(list(state["positions"]) + [t for sh in shadows.values() for t in sh["positions"]]
                     + list(cfg["benchmarks"]), day).loc[:day].iloc[-1]
@@ -394,7 +451,7 @@ def _rebalance(book: Path, state: dict, s: Settings, signal_month: str, day, cfg
     prev = pd.Series({k: sh * prices[k] / nav0 for k, sh in state["positions"].items()}) if held else None
     live_ic = _live_ic(state, day)               # how last month's ranking did, before it is replaced
     out = book / "decisions" / str(day.date())
-    r = llm_select(signal_month, cfg, s, incumbents=held, asof=day, out=out, prev_weights=prev)
+    r = llm_select(signal_month, cfg, s, incumbents=held, asof=day, out=out, prev_weights=prev, reuse_days=REUSE_DAYS)
     state["memos"] = str((out / "memos.json").relative_to(PORTFOLIO))   # relative: the books move (CI, app folder)
     w = pd.Series(r["weights"], dtype=float)
     pool = list(r["sources"] or r["shortlist"])

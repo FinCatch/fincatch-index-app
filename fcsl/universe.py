@@ -48,15 +48,18 @@ def _eligible_wide(month: str, cfg: dict, asof: pd.Timestamp, client: Client) ->
     return eligibility(df.reset_index(drop=True), px.ffill(), vol, asof, cfg).query("eligible")
 
 
-def lenses(month: str, cfg: dict, asof: pd.Timestamp, client: Client) -> pd.DataFrame:
+def lenses(month: str, cfg: dict, asof: pd.Timestamp, client: Client, n: int | None = None) -> pd.DataFrame:
+    """Up to 45 names from three lenses (20 leaders, 15 improvers, 10 most covered); n scales each lens down
+    proportionally (the app's Light research depth) so all three stay represented."""
+    k = {lens: max(1, round(m * n / sum(LENS_N.values()))) for lens, m in LENS_N.items()} if n else LENS_N
     cur = _eligible_wide(month, cfg, asof, client).set_index("ticker")
     prev = signals.prepare(capture_wide(str(pd.Period(month, "M") - 1), cfg, client), cfg)
     prev_tone = prev.drop_duplicates("ticker").set_index("ticker").polarity.astype(float)
     rise = (cur.polarity.astype(float) - prev_tone).dropna()     # empty when last month has no screen
     picks = {
-        "leader": cur[cur.polarity > 0].score.nlargest(LENS_N["leader"]).index,
-        "improver": rise[rise >= MIN_TONE_RISE].nlargest(LENS_N["improver"]).index,
-        "covered": cur.events.nlargest(LENS_N["covered"]).index,
+        "leader": cur[cur.polarity > 0].score.nlargest(k["leader"]).index,
+        "improver": rise[rise >= MIN_TONE_RISE].nlargest(k["improver"]).index,
+        "covered": cur.events.nlargest(k["covered"]).index,
     }
     notes: dict[str, list[str]] = {}
     for lens, names in picks.items():
@@ -100,10 +103,16 @@ def bigcap(month: str, asof: pd.Timestamp, n: int) -> pd.DataFrame:
     us = [t for t in liquid if info.get(t, {}).get("country") == "United States" and info[t].get("market_cap")
           and info[t].get("type") == "EQUITY"]
     hist = market.shares_history(us)
+    # each cap was fetched on its own date: one download to the latest of them (not one per name, which re-read
+    # and rewrote the whole price cache ~300 times and took minutes)
+    fetched = {t: pd.Timestamp(info[t]["fetched"]) for t in us}
+    ref = _prices(us, max(fetched.values()))[0].ffill() if us else pd.DataFrame()
     caps = {}
     for t in us:   # today's total cap (all share classes) scaled back by the change in shares and price
-        then = pd.Timestamp(info[t]["fetched"])
-        ref_px = _prices([t], then)[0].ffill().loc[:then, t].iloc[-1]
+        then = fetched[t]
+        if t not in ref.columns or ref.loc[:then, t].dropna().empty:
+            continue                               # no price on its fetch date: can't scale its cap
+        ref_px = ref.loc[:then, t].dropna().iloc[-1]
         ratio = (market.shares_asof(hist[t], asof) / market.shares_asof(hist[t], then)) if t in hist else 1.0
         caps[t] = info[t]["market_cap"] * ratio * px[t].iloc[-1] / ref_px
     # one share class per company: the seed's class if listed there (GOOGL, BRK-B), else the most traded
@@ -124,13 +133,14 @@ def watchlist(tickers: list[str]) -> pd.DataFrame:
 
 
 def build(kind: str, month: str, cfg: dict, asof: pd.Timestamp, incumbents: list[str], n: int,
-          client: Client, tickers: list[str] | tuple = ()) -> pd.DataFrame:
+          client: Client, tickers: list[str] | tuple = (), lens_n: int | None = None) -> pd.DataFrame:
+    """lens_n: shrink the news lenses to about this many names (Light depth; the house lenses index keeps 45)."""
     if kind == "watchlist":
         return watchlist(list(tickers))
     if kind == "screen":
         return screen(month, cfg, asof, incumbents, n)
     if kind == "lenses":
-        return lenses(month, cfg, asof, client)
+        return lenses(month, cfg, asof, client, lens_n)
     if kind == "bigcap":
         return bigcap(month, asof, n)
     raise ValueError(f"unknown universe {kind!r}")

@@ -42,6 +42,33 @@ def _version() -> str:
 VERSION = _version()
 JOB_LOG = HOME / "logs" / "app-job.log"
 STOP_FILE = HOME / "logs" / "stop-request"        # see fcsl/progress.stop_requested
+TIMINGS = HOME / "logs" / "run-times.jsonl"       # how long finished runs took, for the app's time estimates
+
+
+def _run_kind(action: str, text: str) -> str:
+    """build (an index rebuilt), backtest, or review (updates that only checked holdings)."""
+    if action == "simulate":
+        return "backtest"
+    return "build" if action == "rebalance" or "\"label\": \"Building " in text else "review"
+
+
+def timings() -> dict:
+    """Median seconds of the last 5 finished runs of each kind, per index and overall."""
+    rows = []
+    if TIMINGS.exists():
+        for line in TIMINGS.read_text().splitlines()[-300:]:
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                pass
+    med = lambda xs: sorted(xs)[len(xs) // 2] if xs else None         # noqa: E731
+    out = {}
+    for kind in ("build", "backtest", "review"):
+        mine = [r for r in rows if r.get("kind") == kind]
+        out[kind] = {"all": med([r["seconds"] for r in mine[-5:]]),
+                     "by_book": {b: med([r["seconds"] for r in mine if r.get("book") == b][-5:])
+                                 for b in {r.get("book") for r in mine if r.get("book")}}}
+    return out
 ACTIONS = {"daily": ["daily", "--catch-up"], "usage": ["usage"], "simulate": ["simulate"],
            "rebalance": ["daily", "--catch-up", "--rebalance"]}      # Rebalance now: catch up, then rebuild one index
 
@@ -63,6 +90,7 @@ class Job:
     stopping = False
     book: str | None = None                       # the one index this run is for (None: every active index)
     killed = False                                # ended by Stop now, not by a failure
+    timed = False                                 # this run's duration already recorded
 
     @classmethod
     def stop(cls) -> None:
@@ -85,7 +113,7 @@ class Job:
         args = ACTIONS[action] + ([book] if action == "simulate" else ["--book", book] if book else [])
         with cls.lock:
             if cls.proc and cls.proc.poll() is None:
-                return f"{cls.action} is already running"
+                return "Another run is in progress. Wait for it to finish, or stop it first."
             JOB_LOG.parent.mkdir(parents=True, exist_ok=True)
             log = JOB_LOG.open("w")
             STOP_FILE.unlink(missing_ok=True)
@@ -93,6 +121,7 @@ class Job:
                                         stderr=subprocess.STDOUT, env={**_child_env(), "FCI_STOP_FILE": str(STOP_FILE)},
                                         cwd=HOME, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             cls.action, cls.started, cls.code, cls.stopping, cls.book, cls.killed = action, time.time(), None, False, book, False
+            cls.timed = False
         return None
 
     @classmethod
@@ -101,6 +130,13 @@ class Job:
         if cls.proc and not running:
             cls.code = cls.proc.returncode
         text = JOB_LOG.read_text() if JOB_LOG.exists() else ""
+        if cls.proc and not running and cls.code == 0 and not cls.stopping and not cls.timed and cls.started:
+            cls.timed = True                          # a whole run, start to finish: worth learning from
+            books = [cls.book] if cls.book else re.findall(r'"label": "Building ([\w-]+):', text)
+            with TIMINGS.open("a") as f:
+                f.write(json.dumps({"kind": _run_kind(cls.action, text), "action": cls.action, "book": cls.book,
+                                    "built": books, "seconds": round(JOB_LOG.stat().st_mtime - cls.started),   # last log write = the end
+                                    "date": time.strftime("%Y-%m-%d")}) + "\n")
         names = {b["id"]: b.get("name") or b["id"] for b in _books_spec()["books"]}
         label = lambda t: re.sub(r"^(Reviewing|Building) ([\w-]+):",                     # noqa: E731
                                  lambda m: f"{m.group(1)} {names.get(m.group(2), m.group(2))}:", t)
@@ -146,8 +182,7 @@ class Job:
             error = (f"the run was stopped from outside the app ({_signame(cls.code)}) before it finished; "
                      "days already finished are kept, and the next update picks up from there")
         elif failed:
-            err = [l for l in text.splitlines() if re.match(r"^[A-Za-z_.]*(Error|Exception|Exit)\b.*:", l)]
-            error = _plain(err[-1].split(":", 1)[1].strip() if err else "the run stopped unexpectedly", "FinCatch")
+            error = _run_error(text)
         log = "\n".join(l for l in text.splitlines() if not l.startswith(("@@progress ", "@@quota "))
                         and "possibly delisted" not in l and not l.startswith("$"))[-6000:]
         if failed:                                      # never an empty log: say how the run ended and where
@@ -176,6 +211,7 @@ def state() -> dict:
             "books": _books_spec()["books"],
             "summaries": {b["id"]: _summary(b["id"]) for b in _books_spec()["books"]},
             "estimates": {b["id"]: backtest_estimate(b) for b in _books_spec()["books"]},
+            "timings": timings(),
             "job": Job.status()}
 
 
@@ -236,6 +272,11 @@ def _journal(bid: str) -> list[dict]:
             since = f"{d:%b} {d.day}" if d else "the last update"     # (%-d is not portable to Windows)
             detail = (f"Prices marked to market from {since} with no trades, then one review of all news since then"
                       + ("; older news counted for less" if j.get("weighted") else ""))
+        elif k == "deferred":
+            what = {"manual": "Rebalance now", "settings": "Rebalance for new settings"}.get(j.get("reason"), "Rebalance")
+            title = f"{what} moved to the next update"
+            detail = (f"It needs about {j.get('need')} FinCatch calls and {j.get('left')} were left today. "
+                      "It runs at the next update, after your daily allowance resets (00:00 UTC).")
         elif k == "chain_watch":
             title = f"{j.get('ticker')} · news at customers or suppliers"
             detail = "Logged; no change needed"
@@ -369,6 +410,64 @@ def _plain(detail: str, service: str) -> str:
     return detail.split(";")[0][:140]
 
 
+# why a run failed, in the app's words: (pattern in the engine's last error line, sentence). The technical line
+# stays in the log behind View log. Each sentence follows "Couldn't finish:" in the sidebar.
+_RUN_ERRORS = [
+    (r"FINCATCH_API_KEY not found", "add your FinCatch API key in Settings"),
+    (r"FinCatchError.*\b(401|403)\b|\b(401|403)\b.*fincatch", "FinCatch didn't accept your API key; check it in Settings"),
+    (r"FinCatchError.*network|fincatch.*(timed out|connection)", "couldn't reach FinCatch; check your internet connection and try again"),
+    (r"FinCatchError.*\b429\b", "FinCatch is rate-limiting this key; try again in a few minutes"),
+    (r"FinCatchError", "FinCatch returned an error; try again in a few minutes"),
+    (r"analyst memos failed", "the AI analyst couldn't write enough memos, so the index was left as it was; "
+                              "check the LLM in Settings and try again"),
+    (r"a backtest needs the AI analyst", "a backtest needs an AI analyst; add an LLM key in Settings"),
+    (r"no LLM configured|must be set|LLM_PROVIDER=", "the AI analyst isn't set up; add or fix its key and model in Settings"),
+    (r"finish_reason|refused|returned no (text|parsed output)", "the AI analyst declined or returned nothing for some companies; "
+                                                             "try again, or pick another model in Settings"),
+    (r"no FinCatch signal months", "there's no FinCatch history to backtest on yet"),
+    (r"stopped before the first backtest month", "stopped before the first backtest month finished"),
+    (r"all windows failed", "FinCatch's monthly signal couldn't be fetched; try again later"),
+    (r"missing prices for|no price data|exposure limits need SPY", "Yahoo Finance didn't return the prices needed; try again later"),
+    (r"YFRateLimit|Too Many Requests", "Yahoo Finance is rate-limiting requests; try again in a few minutes"),
+    (r"unknown book|no index .* in books\.json|universe must be one of", "this index's settings couldn't be read; open its Config, save it and try again"),
+    (r"(ConnectionError|NameResolution|timed out|Max retries)", "lost the internet connection; check it and try again"),
+    (r"No space left|Permission denied|Errno 28|Errno 13", "the app couldn't write to its folder; check free disk space"),
+]
+
+
+def _run_error(text: str) -> str:
+    """The failed run's reason in plain words, from the last error line it printed: a traceback's last line, or a
+    bare SystemExit message (Python prints those without a prefix)."""
+    lines = [l.strip() for l in text.splitlines() if l.strip() and not l.startswith(("@@", "$", "["))
+             and "possibly delisted" not in l and "Failed download" not in l]
+    tb = [l for l in lines if re.match(r"^[A-Za-z_.]*(Error|Exception|Exit)\b.*:", l)]
+    last = tb[-1] if tb else (lines[-1] if lines else "")
+    for pat, msg in _RUN_ERRORS:
+        if re.search(pat, last, re.I):
+            return msg
+    return "something went wrong during the run"
+
+
+_USAGE: dict = {"at": 0.0, "data": None}
+
+
+def usage() -> dict:
+    """FinCatch plan, limits and calls (today, by route, last 30 days), cached for a minute."""
+    if time.time() - _USAGE["at"] < 60 and _USAGE["data"]:
+        return _USAGE["data"]
+    try:
+        from .. import env as fenv
+        from ..fincatch import Client
+        fenv._dotenv.cache_clear()
+        if not fenv.get("FINCATCH_API_KEY"):
+            return {"error": "Add your FinCatch API key to see usage."}
+        data = Client().usage().get("data") or {}
+    except Exception as e:  # noqa: BLE001 — shown on the page
+        return {"error": _plain(str(e), "FinCatch")}
+    _USAGE.update(at=time.time(), data=data)
+    return data
+
+
 def check_keys(form: dict | None = None) -> dict:
     """Cheap live checks: FinCatch health + quota, and one tiny structured call to the chosen LLM."""
     import os
@@ -443,6 +542,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(state())
         if p == "/api/job":
             return self._json(Job.status())
+        if p == "/api/usage":
+            return self._json(usage())
         if p.startswith("/api/book/"):
             b = book(p.rsplit("/", 1)[1])
             return self._json(b) if b else self._json({"error": "this index has not run yet"}, 404)
@@ -465,14 +566,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(state())
             if p == "/api/run":
                 if body.get("action") not in ACTIONS:
-                    return self._json({"error": "unknown action"}, 400)
+                    return self._json({"error": "The app doesn't know that action. Reopen the app and try again."}, 400)
                 bid, books = body.get("book"), {b["id"]: b for b in _books_spec()["books"]}
                 if bid is not None and bid not in books:
-                    return self._json({"error": "unknown index"}, 400)
+                    return self._json({"error": "This index no longer exists. Reopen the app to refresh the list."}, 400)
                 if body["action"] in ("simulate", "rebalance") and not bid:
-                    return self._json({"error": f"which index to {'backtest' if body['action'] == 'simulate' else 'rebalance'}?"}, 400)
+                    return self._json({"error": f"Choose an index to {'backtest' if body['action'] == 'simulate' else 'rebalance'} first."}, 400)
                 if body["action"] in ("daily", "rebalance") and bid and books[bid].get("enabled") is False:
-                    return self._json({"error": "this index is paused; turn on Active to update it"}, 400)
+                    return self._json({"error": "This index is paused. Turn on Active to update it."}, 400)
                 err = Job.start(body["action"], bid)
                 return self._json({"error": err} if err else Job.status(), 409 if err else 200)
             if p == "/api/stop":
