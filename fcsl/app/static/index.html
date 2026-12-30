@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FinCatch Index</title>
+<title>FinCatch Portfolio Builder</title>
 <link rel="icon" href="/logo.png">
 <script>if (new URLSearchParams(location.search).has("native")) document.documentElement.classList.add("native");</script>
 <style>
@@ -222,11 +222,16 @@
   .mix { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 5px 18px; margin: 0 0 12px; font-size: 12.5px; color: var(--text-2); }
   .mix span { display: flex; align-items: center; gap: 7px; white-space: nowrap; min-width: 0; }
   .mix i { width: 8px; height: 8px; border-radius: 50%; flex: none; } .mix b { margin-left: auto; font-weight: 500; color: var(--text-1); }
-  .hold > button { all: unset; box-sizing: border-box; width: calc(100% + 16px); cursor: pointer; display: grid; grid-template-columns: 56px minmax(0, 1fr) 84px 46px;
+  .hold > button, .hold-h { all: unset; box-sizing: border-box; width: calc(100% + 16px); cursor: pointer; display: grid; grid-template-columns: 56px minmax(0, 1fr) 72px 46px 54px;
     gap: 12px; align-items: center; padding: 8px; margin: 0 -8px; border-radius: 12px; transition: background .2s ease; }
   .hold > button:hover { background: var(--glass-hover); } .hold > button:focus-visible { outline: 2px solid var(--accent); }
   .hold .t { font-size: 13px; font-weight: 600; } .hold .n { color: var(--text-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hold .w { font-size: 13px; font-weight: 500; text-align: right; }
+  .hold .w { font-size: 13px; font-weight: 500; text-align: right; } .hold .r { font-size: 12.5px; text-align: right; font-variant-numeric: tabular-nums; }
+  /* the sortable header over the holdings list */
+  .hold-h { cursor: default; padding: 0 8px 4px; margin: 0 -8px; font-size: 11.5px; color: var(--muted); }
+  .hold-h button { all: unset; cursor: pointer; border-radius: 6px; white-space: nowrap; } .hold-h button:hover { color: var(--text-1); }
+  .hold-h button[aria-sort="ascending"]::after { content: " \2191"; } .hold-h button[aria-sort="descending"]::after { content: " \2193"; }
+  .hold-h button[aria-sort="ascending"], .hold-h button[aria-sort="descending"] { color: var(--text-1); font-weight: 600; } .hold-h .rt { text-align: right; }
   .hold .bar > span { transition: width .7s var(--ease); }
   .why { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
   .why > div { overflow: hidden; padding-left: 68px; font-size: 13px; color: var(--text-2); }
@@ -253,7 +258,19 @@
   .gloss .disc, .gloss .ring { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; } .gloss .ring { border: 1.4px dashed var(--text-2); box-sizing: border-box; } .gloss .wide { grid-column: 1 / -1; }
   @media (max-width: 860px) { .gloss { grid-template-columns: 1fr; } }
   .tl { list-style: none; margin: 0; padding: 0; }
-  .act-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .act-h h4 { margin: 0; }
+  .act-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .act-h h4 { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+  .jbtn { padding: 0 2px; font-size: 12px; color: var(--accent); }
+  .nothd { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hair); } .nothd > b { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+  .nothd .count { color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .nh { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 5px 0; font-size: 12.5px; line-height: 1.45; } .nh .t { font-weight: 600; font-size: 13px; }
+  .jdlg { width: min(880px, calc(100vw - 48px)); max-height: 84vh; } .jdlg[open] { grid-template-rows: auto auto minmax(0, 1fr); }
+  .jbar { display: flex; gap: 12px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--hair); }
+  .jbar input { flex: 1; font: 14px var(--num); color: var(--text-1); background: var(--glass-strong); border: 1px solid var(--edge); border-radius: 12px; padding: 8px 12px; }
+  .jlist { overflow: auto; padding: 4px 18px 14px; outline: none; }
+  .jrow { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--hair); font-size: 13px; }
+  .jrow:first-child { border-top: 0; } .jrow time { color: var(--muted); font-size: 12px; padding-top: 1px; }
+  .jrow b { display: block; font-weight: 600; } .jrow .muted { font-size: 12.5px; } .jrow ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+  .jrow li { font-size: 12.5px; } .jrow li .tag { margin-right: 6px; } .jrow li b { display: inline; margin-right: 4px; }
   .mini-seg button { padding: 3px 11px; font-size: 12px; }
   .tl li { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
   .tl li:last-child { border-bottom: 0; }
@@ -414,6 +431,8 @@
   .ibt td { padding: 6px 8px 6px 0; border-top: 1px solid var(--hair); } .ibt .r { text-align: right; } .ibt .tag { margin: 0; }
   .ibsend { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; } .ibsend .btn { flex: none; }
   #ibsent { margin-top: 10px; }
+  .iblast { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--hair); } .iblast > b { display: block; font-size: 12.5px; color: var(--text-2); margin-bottom: 6px; }
+  .ibl { display: grid; grid-template-columns: minmax(0, 1fr) auto 110px; gap: 10px; align-items: center; font-size: 12.5px; padding: 3px 0; } .ibl .tag { margin: 0; } .ibl .muted { text-align: right; }
   .uh { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; } .uh b { font-size: 13.5px; }
   .ucols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
   .ubig { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; } .ubig b { font-size: 26px; font-weight: 600; letter-spacing: -.02em; } .ubig span { color: var(--text-2); font-size: 13px; }
@@ -458,16 +477,16 @@
     .iblinkf, .ibstats { grid-template-columns: 1fr 1fr; } .ibempty, .ibsend { flex-direction: column; align-items: stretch; }
     .shell, .cfg, .cols, .settings, .fields, .cards, .srow, .ucols { grid-template-columns: 1fr; } .srow { gap: 8px; } .side { position: static; } .rail { display: none; }
     .cols > .rule, .settings > .rule { display: none; } .topbar { grid-template-columns: 1fr auto; } .status { display: none; }
-    .hold > button { grid-template-columns: 52px minmax(0, 1fr) 46px; } .hold .bar { display: none; } .why > div { padding-left: 0; }
+    .hold > button, .hold-h { grid-template-columns: 52px minmax(0, 1fr) 46px 54px; } .hold .bar, .hold-h .hb { display: none; } .why > div { padding-left: 0; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <header class="topbar pywebview-drag-region">
-  <div class="brand pywebview-drag-region"><img src="/logo.png" alt="">FinCatch Index</div>
+  <div class="brand pywebview-drag-region"><img src="/logo.png" alt="">FinCatch Portfolio Builder</div>
   <nav class="seg glass" id="nav" role="tablist">
-    <button role="tab" data-view="indices" aria-selected="true">Indices</button>
+    <button role="tab" data-view="indices" aria-selected="true">Portfolios</button>
     <button role="tab" data-view="settings" aria-selected="false">Settings</button>
   </nav>
   <div class="status" id="status"></div>
@@ -476,7 +495,7 @@
   <div class="view" id="v-indices">
     <div class="shell">
       <aside class="glass side">
-        <div class="side-h"><span>Indices</span><span class="side-btns"><button class="icon-btn plain" id="collapse" title="Hide sidebar" aria-label="Hide sidebar"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M6 2.75v10.5"/></svg></button><button class="icon-btn" id="new" title="New index" aria-label="New index">+</button></span></div>
+        <div class="side-h"><span>Portfolios</span><span class="side-btns"><button class="icon-btn plain" id="collapse" title="Hide sidebar" aria-label="Hide sidebar"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M6 2.75v10.5"/></svg></button><button class="icon-btn" id="new" title="New portfolio" aria-label="New portfolio">+</button></span></div>
         <div class="list" id="list"><span class="list-ind"></span></div>
         <div class="run" id="run"></div>
       </aside>
@@ -532,13 +551,13 @@ const SLIDERS = [
 const COST = { k: "cost_bps", label: "Trading cost per trade", hint: "Charged on the amount bought and sold at each rebalance or exit. 0 for none; 0.05% is 5 basis points", min: 0, max: 1, step: 0.01, scale: 0.01, unit: "%" };
 // Advanced (fcsl.analyst.Settings): the numbers behind Market and semis limits, and sizing
 const ADV_LIMITS = [
-  { k: "beta_low", label: "Lowest market beta", hint: "The index moves at least this much with the S&P 500 (1 = in step)", min: 0.5, max: 1.2, step: 0.05, unit: "" },
+  { k: "beta_low", label: "Lowest market beta", hint: "The portfolio moves at least this much with the S&P 500 (1 = in step)", min: 0.5, max: 1.2, step: 0.05, unit: "" },
   { k: "beta_high", label: "Highest market beta", hint: "…and at most this much", min: 0.8, max: 1.6, step: 0.05, unit: "" },
-  { k: "semis_cap", label: "Semiconductor beta cap", hint: "How far the index may lean on chip stocks beyond the market; 0 for none", min: 0, max: 1, step: 0.05, unit: "" },
+  { k: "semis_cap", label: "Semiconductor beta cap", hint: "How far the portfolio may lean on chip stocks beyond the market; 0 for none", min: 0, max: 1, step: 0.05, unit: "" },
 ];
 const ADV_SIZING = [
   { k: "min_position", label: "Smallest position", hint: "Holdings the optimizer sizes below this are dropped", min: 0.1, max: 3, step: 0.1, scale: 100, unit: "%" },
-  { k: "cash_buffer", label: "Cash kept back", hint: "Never invested; the limits above apply to the whole index", min: 0, max: 20, step: 0.5, scale: 100, unit: "%" },
+  { k: "cash_buffer", label: "Cash kept back", hint: "Never invested; the limits above apply to the whole portfolio", min: 0, max: 20, step: 0.5, scale: 100, unit: "%" },
 ];
 const TURNOVER = { less: { t: "Trade more", v: 0.0005 }, normal: { t: "Normal", v: null }, more: { t: "Trade less", v: 0.006 } };
 const EXITS = {
@@ -560,11 +579,15 @@ const cache = {};
 async function api(path, body) {
   const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || r.statusText);
+  if (!r.ok) throw Object.assign(new Error(j.error || r.statusText), { status: r.status, damaged: !!j.damaged });
   return j;
 }
+const openLogs = async el => {                     // show the logs folder in Finder / Explorer
+  try { const r = await api("/api/logs/open", {}); if (r.error) throw new Error(r.error); }
+  catch (e) { if (el) el.textContent = e.message; else alert(e.message); }
+};
 const llmOn = () => (S.settings.LLM_PROVIDER || "none") !== "none";
-const untitled = others => { for (let k = 1; ; k++) { const n = "Untitled index" + (k > 1 ? ` ${k}` : ""); if (!others.some(b => norm(b.name) === norm(n))) return n; } };
+const untitled = others => { for (let k = 1; ; k++) { const n = "New portfolio" + (k > 1 ? ` ${k}` : ""); if (!others.some(b => norm(b.name) === norm(n))) return n; } };
 
 /* ---------- motion helpers ---------- */
 async function swap(el, html, after) {          // crossfade one region; never the whole page
@@ -576,7 +599,7 @@ const segAt = {};
 function seg(el) {                               // slide a segmented control's pill to its selected button
   if (!el) return;
   let ind = $(".ind", el); if (!ind) { ind = document.createElement("span"); ind.className = "ind"; el.prepend(ind); }
-  const s = $('button[aria-selected="true"]', el); if (!s) return;
+  const s = $('button[aria-selected="true"]', el); if (!s || !s.offsetWidth) return;   // hidden: measure when shown
   if (!segAt[el.id]) { ind.style.transition = "none"; requestAnimationFrame(() => ind.style.transition = ""); }
   ind.style.transform = `translate(${s.offsetLeft}px, ${s.offsetTop}px)`; ind.style.width = `${s.offsetWidth}px`; ind.style.height = `${s.offsetHeight}px`; segAt[el.id] = 1;
 }
@@ -616,7 +639,7 @@ async function ibLoad() { if (!IB) IB = await api("/api/broker"); return IB; }
 // (fcsl.broker AUTO_PORTS); address, port and client ID sit under Advanced for setups that changed them.
 const IB_GATEWAY_URL = "https://www.interactivebrokers.com/en/trading/ibgateway-stable.php";
 const IB_DESC = {
-  off: "No broker connection. Indices run as paper portfolios inside the app.",
+  off: "No broker connection. Portfolios are tracked on paper inside the app.",
   on: `Connects to IB Gateway on this computer (TWS works too). Start it, log in, and turn on Configure › Settings › API › Settings › Enable ActiveX and Socket Clients. The app never sees your IBKR password. <a href="#" data-open="${IB_GATEWAY_URL}">Get IB Gateway</a>`,
 };
 let ibOn = false, ibAdv = false;
@@ -641,7 +664,7 @@ async function loadIbBook(b) {
   const link = IB?.links?.[b.id];
   if (!link) {
     el.innerHTML = `<div class="ib-h"><h4>Interactive Brokers</h4></div>
-      <div class="ibempty"><span>Trade this index in an IBKR account: the app works out the orders, you review them, and they go to your paper account at the close.</span>
+      <div class="ibempty"><span>Trade this portfolio in an IBKR account: the app works out the orders, you review them, and they go to your paper account at the close.</span>
         <button class="btn ghost sm" id="iblink">Link an account</button></div><div id="iblinkform"></div>`;
     $("#iblink").onclick = () => { $("#iblink").hidden = true; ibLinkForm(b); };
     return;
@@ -657,15 +680,15 @@ async function loadIbBook(b) {
   const pl = r.plan, sm = r.account.summary || {}, paper = ibPaper(link.account), n = pl.orders.length;
   $("#ibbody").innerHTML = `<div class="ibstats"><div><span>Account value</span><b>${money(sm.net_liquidation)}</b></div><div><span>Cash</span><b>${money(sm.cash)}</b></div>
       <div><span>Buys</span><b>${money(pl.buy_value)}</b></div><div><span>Sells</span><b>${money(pl.sell_value)}</b></div></div>
-    ${n ? `<table class="ibt"><thead><tr><th>Order</th><th>Ticker</th><th class="r">Shares</th><th class="r">≈ Value</th><th class="r">Index holds → target</th></tr></thead><tbody>
+    ${n ? `<table class="ibt"><thead><tr><th>Order</th><th>Ticker</th><th class="r">Shares</th><th class="r">≈ Value</th><th class="r">Portfolio holds → target</th></tr></thead><tbody>
       ${pl.orders.map(o => `<tr><td><span class="tag ${o.action === "BUY" ? "rec" : "warn"}">${o.action === "BUY" ? "Buy" : "Sell"}</span></td><td><b>${esc(o.ticker)}</b></td>
         <td class="r">${o.qty}</td><td class="r">${money(o.value)}</td><td class="r muted">${o.index_qty} → ${o.target_qty}</td></tr>`).join("")}</tbody></table>`
-      : `<div class="note">This index's part of the account already matches its weights. Nothing to send.</div>`}
+      : `<div class="note">This portfolio's part of the account already matches its weights. Nothing to send.</div>`}
     ${pl.skipped?.length ? `<small class="muted">No price yet for ${esc(pl.skipped.join(", "))}; left out.</small>` : ""}
-    ${n ? (paper ? `<div class="ibsend"><small class="muted">Market-on-close orders fill at today's closing price if sent before about ${esc(IB.moc_cutoff)} New York time, otherwise at the next close. The index only ever sells shares it bought.</small>
+    ${n ? (paper ? `<div class="ibsend"><small class="muted">Market-on-close orders fill at today's closing price if sent before about ${esc(IB.moc_cutoff)} New York time, otherwise at the next close. The portfolio only ever sells shares it bought.</small>
         <button class="btn primary" id="ibsend">Send ${plural(n, "order")} to paper account</button></div>`
       : `<div class="note">Live accounts are read-only in this version: place these orders yourself in TWS if you want them.</div>`) : ""}
-    <div id="ibsent"></div>`;
+    <div id="ibsent"></div>${ibLastSent(r.last_sent)}`;
   $("#ibsend") && ($("#ibsend").onclick = async () => {
     const lines = pl.orders.map(o => `${o.action === "BUY" ? "Buy" : "Sell"} ${o.qty} ${o.ticker} (≈ ${money(o.value)})`).join("\n");
     if (!confirm(`Send these ${plural(n, "market-on-close order")} to paper account ${link.account}?\n\n${lines}`)) return;
@@ -679,6 +702,18 @@ async function loadIbBook(b) {
     } catch (e) { $("#ibsent").innerHTML = `<div class="ibbad">${esc(e.message)}</div>`; btn.disabled = false; btn.textContent = `Send ${plural(n, "order")} to paper account`; }
   });
 }
+const IB_STATUS = { Filled: "Filled", PreSubmitted: "Waiting for the close", Submitted: "Waiting for the close",
+  PendingSubmit: "Sending", ApiPending: "Sending", Cancelled: "Cancelled", ApiCancelled: "Cancelled", Inactive: "Not accepted",
+  rejected: "Not sent" };
+function ibLastSent(ls) {                         // the last orders the app sent, with IBKR's status for each
+  if (!ls?.orders?.length) return "";
+  const cls = st => st === "Filled" ? "rec" : /Cancel|Inactive|rejected/.test(st) ? "warn" : "";
+  return `<div class="iblast"><b>Last sent · ${esc(ls.at || "")}</b>${ls.orders.map(o => `<div class="ibl">
+      <span>${o.action === "BUY" ? "Buy" : "Sell"} ${o.qty} <b>${esc(o.ticker)}</b></span>
+      <span class="tag ${cls(o.status)}">${esc(IB_STATUS[o.status] || o.status || "Sent")}</span>
+      <span class="muted">${o.status === "Filled" && o.avg_price ? `at ${money2(o.avg_price)}` : o.filled ? `${o.filled} filled` : ""}</span></div>`).join("")}</div>`;
+}
+const money2 = v => "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 async function ibLinkForm(b, link) {
   const f = $("#iblinkform"); f.innerHTML = `<div class="muted">Connecting to IBKR…</div>`;
   let accts = ibAccounts;
@@ -687,9 +722,9 @@ async function ibLinkForm(b, link) {
     catch (e) { f.innerHTML = `<div class="ibbad">${esc(e.message)} <a data-goto="settings">Check the IBKR settings</a>.</div>`; $$("[data-goto]", f).forEach(a => a.onclick = () => showView("settings")); return; }
   }
   f.innerHTML = `<div class="iblinkf"><label>Account<select id="ibacct">${accts.map(a => `<option value="${esc(a.id)}" ${link?.account === a.id ? "selected" : ""}>${esc(a.id)} · ${a.paper ? "Paper" : "Live (read-only)"}</option>`).join("")}</select></label>
-    <label>Amount this index manages (USD)<input type="number" id="iballoc" min="1" step="1000" value="${link?.allocation || b.start_nav || 100000}"></label>
+    <label>Amount this portfolio manages (USD)<input type="number" id="iballoc" min="1" step="1000" value="${link?.allocation || b.start_nav || 100000}"></label>
     <button class="btn primary sm" id="ibsave">Save</button>${link ? `<button class="btn text sm" id="ibunlink">Unlink</button>` : ""}<button class="btn text sm" id="ibcancel">Cancel</button></div>
-    <small class="muted">The index buys and sells within this amount, in whole shares, keeping 1% as cash. Other positions in the account are never touched.</small>`;
+    <small class="muted">The portfolio buys and sells within this amount, in whole shares, keeping 1% as cash. Other positions in the account are never touched.</small>`;
   const save = async acct => {
     try { IB = await api("/api/broker/link", { book: b.id, account: acct, allocation: +$("#iballoc").value }); loadIbBook(b); }
     catch (e) { f.insertAdjacentHTML("beforeend", `<div class="ibbad">${esc(e.message)}</div>`); }
@@ -704,7 +739,7 @@ async function ibLinkForm(b, link) {
 let UPD = null, updPoll = null;
 const DOWNLOAD_URL = "https://www.fincatch.io/findex/download";
 let updAuto = null;                                          // Settings: the choice on screen until Save
-const updDesc = () => (updAuto ?? UPD?.auto) ? "New versions install when the app opens, never during an update. Your indices and settings are kept."
+const updDesc = () => (updAuto ?? UPD?.auto) ? "New versions install when the app opens, never during an update. Your portfolios and settings are kept."
   : `The app tells you when a new version is out, and installs it when you click Update now.${UPD?.available ? ` Version ${esc(UPD.latest)} is ready.` : ""}`;
 async function checkUpdate(force) {
   try { UPD = await api("/api/update" + (force ? "?force=1" : "")); } catch { return; }
@@ -722,7 +757,7 @@ function updHtml() {                              // the update notice, after th
     : ` · <a href="#" id="updgo">Update to ${esc(u.latest)}</a>${u.notes ? ` · <a href="#" class="sub" data-open="${esc(u.notes)}">What's new</a>` : ""}`;
 }
 function renderVer() {
-  $("#ver").innerHTML = S?.version ? `FinCatch Index v${esc(S.version)}${updHtml()}` : "";
+  $("#ver").innerHTML = S?.version ? `FinCatch Portfolio Builder v${esc(S.version)}${updHtml()}` : "";
   $("#ver").classList.toggle("has-upd", !!(UPD && (UPD.available || UPD.state !== "idle"))); wireUpd();
 }
 function wireUpd() {
@@ -788,7 +823,7 @@ async function showView(v, first) {
   const show = $("#v-" + v), hide = $("#v-" + (v === "indices" ? "settings" : "indices"));
   if (!first) { hide.style.transition = "opacity .14s"; hide.style.opacity = 0; await wait(140); }
   hide.hidden = true; hide.style.opacity = ""; show.hidden = false; show.style.animation = "none"; void show.offsetWidth; show.style.animation = "";
-  requestAnimationFrame(() => { listInd(); seg($("#mode")); });
+  requestAnimationFrame(() => { listInd(); $$(".seg", show).forEach(seg); });
 }
 $$("#nav button").forEach(b => b.onclick = () => b.dataset.view !== view && showView(b.dataset.view));
 
@@ -801,17 +836,21 @@ function renderList() {
     const el = document.createElement("button"); el.className = "item"; el.dataset.id = b.id; el.setAttribute("aria-current", b.id === cur);
     el.innerHTML = `<span class="name">${esc(b.name || "Untitled")}</span>
       <span class="ret ${s ? (s.ret < 0 ? "neg" : "pos") : "muted"}">${s ? pct(s.ret) : ""}</span>
-      <span class="sub">${esc(UNIV[b.universe]?.t || b.universe)} · ${b.target_n ?? DEFAULTS.target_n} names</span>
+      <span class="sub">${esc(UNIV[b.universe]?.t || b.universe)} · ${subCount(b)}</span>
       <span class="flag">${!saved ? "Draft" : b.enabled === false ? "Paused" : ""}</span>`;
     el.onclick = () => select(b.id);
     list.append(el);
   });
   requestAnimationFrame(listInd);
 }
+const subCount = b => {                          // a live portfolio's holdings; the target before it starts
+  const n = S.summaries?.[b.id]?.holdings;
+  return n != null ? `${n} ${n === 1 ? "holding" : "holdings"}` : `up to ${b.target_n ?? DEFAULTS.target_n} holdings`;
+};
 function updateItem(b) {
   const el = $(`.item[data-id="${CSS.escape(b.id)}"]`); if (!el) return;
   $(".name", el).textContent = b.name || "Untitled";
-  $(".sub", el).textContent = `${UNIV[b.universe]?.t || b.universe} · ${b.target_n ?? DEFAULTS.target_n} names`;
+  $(".sub", el).textContent = `${UNIV[b.universe]?.t || b.universe} · ${subCount(b)}`;
   $(".flag", el).textContent = !S.books.some(x => x.id === b.id) ? "Draft" : b.enabled === false ? "Paused" : "";
 }
 function select(id) {
@@ -828,10 +867,10 @@ const curBook = () => drafts.find(b => b.id === cur);
 
 /* ---------- pane header + mode ---------- */
 function renderHead(animate) {
-  const b = curBook(), html = b ? `<h1>${esc(b.name || "Untitled")}</h1><div class="sub">${esc(univDesc(b))}</div>` : `<h1>No indices</h1>`;
+  const b = curBook(), html = b ? `<h1>${esc(b.name || "Untitled")}</h1><div class="sub">${esc(univDesc(b))}</div>` : `<h1>No portfolios</h1>`;
   animate ? swap($("#head"), html) : ($("#head").innerHTML = html);
   $("#act").innerHTML = b ? `<button class="btn ghost sm" id="upd">Update</button>
-    <label class="switch act" title="Active indices are included in every update">Active<input type="checkbox" id="en" ${b.enabled !== false ? "checked" : ""}></label>` : "";
+    <label class="switch act" title="Active portfolios are included in every update">Active<input type="checkbox" id="en" ${b.enabled !== false ? "checked" : ""}></label>` : "";
   if (b) { $("#en").onchange = e => setActive(b, e.target.checked); $("#upd").onclick = () => startRun("daily", b.id); }
   headCtl();
 }
@@ -842,9 +881,9 @@ function headCtl() {
   const u = $("#upd");
   if (u) {
     u.disabled = !saved || !active || busy || !key;
-    u.parentElement.title = !saved ? "Save this index first" : !active ? "Paused: turn on Active to update it"
+    u.parentElement.title = !saved ? "Save this portfolio first" : !active ? "Paused: turn on Active to update it"
       : busy ? "Another run is in progress" : !key ? "Add your FinCatch key in Settings" : "";
-    u.title = "Update just this index";
+    u.title = "Update just this portfolio";
   }
   $$(".runbt").forEach(x => { x.disabled = busy || !saved || !llmOn() || !key;
     x.title = busy ? "Another run is in progress" : !llmOn() ? "A backtest needs the AI analyst: add an LLM key in Settings" : ""; });
@@ -865,13 +904,24 @@ $$("#mode button").forEach(x => x.onclick = () => setMode(x.dataset.mode));
 
 async function renderBody(first) {
   const body = $("#body"), b = curBook();
-  if (!b) { swap(body, `<div class="empty">No indices yet.<br><button class="btn primary" onclick="document.getElementById('new').click()">Create an index</button></div>`); return; }
+  if (!b) { swap(body, `<div class="empty">No portfolios yet.<br><button class="btn primary" onclick="document.getElementById('new').click()">Create a portfolio</button></div>`); return; }
   if (mode === "configure") { first ? (body.innerHTML = configureHtml(b), wireConfigure(b)) : swap(body, configureHtml(b), () => wireConfigure(b)); return; }
   const id = b.id;
-  if (!S.books.some(x => x.id === id)) { swap(body, `<div class="empty">This index isn't saved yet.<br><span class="muted">Save it in Config to backtest it or start it live.</span></div>`); return; }
+  if (!S.books.some(x => x.id === id)) { swap(body, `<div class="empty">This portfolio isn't saved yet.<br><span class="muted">Save it in Config to backtest it or start it live.</span></div>`); return; }
   if (!cache[id]) {
     swap(body, `<div class="skel" style="width:30%;height:36px"></div><div class="skel" style="width:55%"></div><div class="skel" style="height:220px;margin-top:20px"></div>`);
-    try { cache[id] = await api(`/api/book/${encodeURIComponent(id)}`); } catch { cache[id] = { missing: true }; }
+    try { cache[id] = await api(`/api/book/${encodeURIComponent(id)}`); }
+    catch (e) {
+      if (cur !== id || mode !== "overview") return;
+      if (e.status !== 404) {                      // damaged files or an app error: say so, never "not live yet"
+        swap(body, `<div class="empty">${esc(e.damaged ? "This portfolio's files couldn't be read." : e.message)}<br>
+          <span class="muted">Nothing was changed. The details are in the app log.</span><br>
+          <button class="btn ghost sm" id="bkretry" style="margin-top:14px">Try again</button> <button class="btn text sm" id="bklogs">Open logs folder</button></div>`,
+          () => { $("#bkretry").onclick = () => renderBody(); $("#bklogs").onclick = () => openLogs(); });
+        return;
+      }
+      cache[id] = { missing: true };
+    }
     if (cur !== id || mode !== "overview") return;
   }
   const d = cache[id];
@@ -890,9 +940,9 @@ const rebalCost = b => {           // one rebuild: one memo per candidate with a
 };
 const btCost = id => { const e = S.estimates?.[id]; return e ? `${plural(e.rebalances, "rebuild")}, about ${e.memos} analyst memos and ${e.memos * (e.calls_per_name || 4)} FinCatch calls` : ""; };
 const btMinutes = id => Math.max(2, Math.round((S.estimates?.[id]?.memos || 0) / 15));   // ~1.5 min per 12 memos measured, months run in sequence
-const BT_NOTE = "Simulated: each rebuild ran this index's AI analyst on FinCatch evidence as of that date. Exits on news between rebuilds aren't simulated, and the model may already know how some of these months turned out. Not a track record.";
+const BT_NOTE = "Simulated: each rebuild ran this portfolio's AI analyst on FinCatch evidence as of that date. Exits on news between rebuilds aren't simulated, and the model may already know how some of these months turned out. Not a track record.";
 function btOffer(b) {
-  return `<div class="btoffer"><div><b>See how it would have done</b><small>Backtest the last 6 months with this index's AI analyst: ${btCost(b.id)}. Takes about ${btMinutes(b.id)} minutes; you can stop it and pick up later.</small></div>
+  return `<div class="btoffer"><div><b>See how it would have done</b><small>Backtest the last 6 months with this portfolio's AI analyst: ${btCost(b.id)}. Takes about ${btMinutes(b.id)} minutes; you can stop it and pick up later.</small></div>
     <button class="btn ghost runbt">Run backtest</button></div>`;
 }
 const showBt = () => { try { return localStorage.getItem("fci.bt") !== "0"; } catch { return true; } };
@@ -930,14 +980,15 @@ function overviewHtml(b, d) {
         <div class="delta">${day1 ? `Started ${fmtDate(s.since)} with ${money(start)}` : `<b class="${s.ret < 0 ? "neg" : "pos"}">${pct(s.ret)}</b> since ${fmtDate(s.since)}${vs("SPY", s.SPY)}${s[BENCH.ticker] == null ? "" : ` · <span class="bm" title="${esc(benchTitle(BENCH))}">${esc(BENCH.ticker)} <b>${pct(s[BENCH.ticker])}</b></span>`}`}</div></div>
         <div class="stats"><div class="stat"><span>Holdings</span><b>${d.positions.length}</b></div>
           <div class="stat"><span>Cash</span><b>${pct(d.cash, 1, false)}</b></div><div class="stat"><span>Updated</span><b>${fmtDate(d.as_of)}</b></div></div></div>
-      ${day1 && !d.backtest?.rows?.length ? `<div class="note" style="margin-top:18px">Performance tracking begins after the next market close.</div>` : `<div class="chart" id="chart"></div>`}
+      ${b.enabled === false ? `<div class="note" style="margin-top:18px">Paused since ${esc(fmtDate(d.as_of))}: it isn't updated or traded. Turn on <b>Active</b> to pick it up again; it catches up from where it stopped.</div>` : ""}
+      ${day1 && !d.backtest?.rows?.length ? (b.enabled === false ? "" : `<div class="note" style="margin-top:18px">Performance tracking begins after the next market close.</div>`) : `<div class="chart" id="chart"></div>`}
       ${d.backtest ? btSummary(d.backtest, d.backtest.rows?.length > 0) : `<div class="btlink">${btOffer(b)}</div>`}
     </div>
     ${d.positions.length ? `<div class="section"><h4>How the holdings connect</h4><div id="gbody"></div></div>` : ""}
     <div class="section"><div class="cols">
       <div><h4>Holdings<span class="count">${d.positions.length}</span></h4><div id="sectors"></div><div id="rows"></div></div>
       <div class="rule"></div>
-      <div><div class="act-h"><h4>Activity</h4><div class="seg mini-seg" id="actseg"><button data-a="adj" aria-selected="true">Adjustments</button><button data-a="all" aria-selected="false">All</button></div></div>
+      <div><div class="act-h"><h4>Activity<button class="btn text sm jbtn" id="fulljournal" title="Everything this portfolio has done, with search and CSV export">Full journal</button></h4><div class="seg mini-seg" id="actseg"><button data-a="adj" aria-selected="true">Adjustments</button><button data-a="all" aria-selected="false">All</button></div></div>
         <ul class="tl fade" id="journal"></ul></div></div></div>
     <div class="section ib" id="ibbook"></div>`;
 }
@@ -946,6 +997,7 @@ function wireOverview(b, d) {
   chart();
   if ($("#btshow")) $("#btshow").onchange = e => { try { localStorage.setItem("fci.bt", e.target.checked ? "1" : "0"); } catch {} chart(); };
   wireBacktest(b);
+  $("#fulljournal") && ($("#fulljournal").onclick = () => showJournal(b, d));
   loadIbBook(b);
   holdings(d);
   if ($("#gbody")) drawNetwork($("#gbody"), d);
@@ -1017,7 +1069,7 @@ function wireOverview(b, d) {
   });
 }
 let BENCH = { ticker: "QQQ", name: "Nasdaq-100" };       // the open index's second benchmark (server: _benchmark)
-const benchTitle = bm => `${bm.name} (${bm.ticker})${bm.reason ? `: ${bm.reason}` : ""}${bm.method === "llm" ? " Chosen by the AI analyst." : bm.method === "rule" ? " Chosen from the index's sector mix." : ""}`;
+const benchTitle = bm => `${bm.name} (${bm.ticker})${bm.reason ? `: ${bm.reason}` : ""}${bm.method === "llm" ? " Chosen by the AI analyst." : bm.method === "rule" ? " Chosen from the portfolio's sector mix." : ""}`;
 function drawChart(el, live, name, bt = []) {
   const rows = [...bt.map(r => ({ ...r, bt: true })), ...live], nb = bt.length, hasLive = live.length > 0;
   if (rows.length < 2) { el.innerHTML = `<div class="note">Performance tracking begins after the next market close.</div>`; return; }
@@ -1046,14 +1098,14 @@ function drawChart(el, live, name, bt = []) {
   svg += `<line id="xh" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>
     <circle id="dot" r="5" fill="var(--accent)" stroke="#fff" stroke-width="2" visibility="hidden"/><rect x="0" y="0" width="${W}" height="${H}" fill="transparent" id="hit"/></svg>`;
   el.innerHTML = svg + `<div class="tip" id="tip"></div><div class="legend">${series.filter(s => s.k !== "nav" || hasLive).map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}${s.k === "nav" && nb ? " (live)" : ""}</span>`).join("")}
-    ${nb ? `<span><i class="btkey"></i>Backtest (simulated)</span>` : ""}<span class="muted">${hasLive ? "Benchmarks rebased to the index's starting value" : "All lines start from the index's starting capital"}</span></div>`;
+    ${nb ? `<span><i class="btkey"></i>Backtest (simulated)</span>` : ""}<span class="muted">${hasLive ? "Benchmarks rebased to the portfolio's starting value" : "All lines start from the portfolio's starting capital"}</span></div>`;
   const sv = $("svg", el), tip = $("#tip", el);
   $("#hit", el).addEventListener("pointermove", e => {
     const p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse());
     const i = Math.max(0, Math.min(rows.length - 1, Math.round((q.x - L) / ((W - L - R) / (rows.length - 1))))), r = rows[i];
     ["x1", "x2"].forEach(a => $("#xh", el).setAttribute(a, X(i))); $("#xh", el).setAttribute("visibility", "visible");
     const dot = $("#dot", el); dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(r.nav)); dot.setAttribute("visibility", "visible");
-    tip.innerHTML = `<div class="muted">${esc(fmtDate(r.date))}${r.bt ? " · backtest" : ""}</div>${series.map(s => `<div>${esc(s.k === "nav" ? (r.bt ? "Simulated" : "Index") : s.label)} ${money(r[s.k])}</div>`).join("")}`;
+    tip.innerHTML = `<div class="muted">${esc(fmtDate(r.date))}${r.bt ? " · backtest" : ""}</div>${series.map(s => `<div>${esc(s.k === "nav" ? (r.bt ? "Simulated" : "Portfolio") : s.label)} ${money(r[s.k])}</div>`).join("")}`;
     const box = el.getBoundingClientRect(), x = e.clientX - box.left;
     tip.style.display = "block"; tip.style.top = "0px"; tip.style.left = `${x > box.width - 180 ? x - tip.offsetWidth - 14 : x + 14}px`;
   });
@@ -1061,10 +1113,10 @@ function drawChart(el, live, name, bt = []) {
 }
 const GLOSS = {
   overweight: "The agent expects this stock to beat the other candidates over the next month, so it wants to own it.",
-  neutral: "No clear edge either way. It stays in the index only while it still ranks among the top candidates.",
-  avoid: "The agent found a company-specific problem, such as a guidance cut, dilution or a legal issue. The index won't buy it and sells it if held.",
+  neutral: "No clear edge either way. It stays in the portfolio only while it still ranks among the top candidates.",
+  avoid: "The agent found a company-specific problem, such as a guidance cut, dilution or a legal issue. The portfolio won't buy it and sells it if held.",
   conviction: "How strongly the evidence backs the agent's view, from 1 (thin or conflicting) to 5 (several confirmed, forward-looking facts such as raised guidance).",
-  weight: "The share of the index's money in this stock.",
+  weight: "The share of the portfolio's money in this stock.",
 };
 function explainer(items) {                       // "How to read this": a toggle that opens a short glossary
   return `<div class="explain"><div><div class="gloss">${items.map(([k, t, wide]) => `<div${wide ? ' class="wide"' : ""}><b>${k}</b>${t}</div>`).join("")}</div></div></div>`;
@@ -1122,7 +1174,7 @@ function drawNetwork(host, d) {
       n.y = Math.max(M, Math.min(H - M - 40, n.y + Math.max(-st, Math.min(st, f[i][1])))); });
   }
   const st = net.story, held = d.positions.length;
-  const story = st ? `<b>${pct(st.indirect, 0, false)}</b> of the index is tied to <b>${esc(st.name || st.id)}</b>, which it doesn't own, through the
+  const story = st ? `<b>${pct(st.indirect, 0, false)}</b> of the portfolio is tied to <b>${esc(st.name || st.id)}</b>, which it doesn't own, through the
       ${[st.buy_from.length ? `${plural(st.buy_from.length, "holding")} that buy from it` : "", st.sell_to.length ? `${plural(st.sell_to.length, "holding")} that sell to it` : ""].filter(Boolean).join(" and ")}.
       Shared customers and suppliers mean these names can move together even across sectors.`
     : `Lines join holdings that FinCatch records as customers or suppliers of each other.`;
@@ -1141,10 +1193,10 @@ function drawNetwork(host, d) {
       <span><i style="background:var(--text-2)"></i>customer or supplier link · thicker = more dependent</span></div>${HOWBTN}</div>
     ${explainer([
       ["What this shows", "Companies in different sectors can still rise and fall together when they sell to, or buy from, the same big company. This map shows those hidden ties so you can see concentration that the sector bar doesn't.", true],
-      ["<i class=\"disc\" style=\"background:var(--s1)\"></i>Holding", "A stock the index owns. Bigger means a larger share of the index; colour is its sector, as in the Holdings bar below."],
-      ["<i class=\"ring\"></i>Company it doesn't hold", "A customer or supplier that two or more holdings depend on. Bigger means more of the index is tied to it."],
+      ["<i class=\"disc\" style=\"background:var(--s1)\"></i>Holding", "A stock the portfolio owns. Bigger means a larger share of the portfolio; colour is its sector, as in the Holdings bar below."],
+      ["<i class=\"ring\"></i>Company it doesn't hold", "A customer or supplier that two or more holdings depend on. Bigger means more of the portfolio is tied to it."],
       ["Link", "FinCatch found the two companies doing business together, repeatedly, across news, filings and earnings calls. A thicker line means that company makes up more of the holding's known business ties."],
-      ["“Tied to” %", "Each holding's weight multiplied by how much it depends on that company, added up. If that company has a bad quarter, roughly this share of the index feels it indirectly."],
+      ["“Tied to” %", "Each holding's weight multiplied by how much it depends on that company, added up. If that company has a bad quarter, roughly this share of the portfolio feels it indirectly."],
     ])}`;
   const g = $(".graph", host), lines = $$("line.e", g), groups = $$(".nd", g);
   const focus = i => { const mine = new Set(edges.map((e, k) => e.s === i || e.t === i ? k : -1).filter(k => k >= 0));
@@ -1156,7 +1208,7 @@ function drawNetwork(host, d) {
       const mine = edges.filter(e => e.s === i || e.t === i).sort((a, b) => b.count - a.count).slice(0, 5);
       graphTip(g, W, n.x, n.y, `<b>${esc(n.held ? n.id : n.name || n.id)}</b>${n.held && n.sector ? `<span class="muted"> · ${esc(n.sector)}</span>` : ""}
         ${n.held ? `<div class="r"><span>Weight</span><span>${pct(n.weight, 1, false)}</span></div>` : ""}
-        ${n.indirect ? `<div class="r"><span>Share of the index tied to it</span><span>${pct(n.indirect, 1, false)}</span></div>` : ""}
+        ${n.indirect ? `<div class="r"><span>Share of the portfolio tied to it</span><span>${pct(n.indirect, 1, false)}</span></div>` : ""}
         ${mine.map(e => `<div class="r"><span>${esc(role(e))}</span><span>${e.count}×</span></div>`).join("")}`); });
     x.addEventListener("pointerleave", () => { focus(null); $(".tip", g).style.display = "none"; });
     if (n.held) x.addEventListener("click", () => openHolding(n.id)); });
@@ -1167,17 +1219,32 @@ function holdings(d) {
   $("#sectors").innerHTML = `<div class="sectors">${keys.map(k => `<span title="${esc(k)}" style="flex:${sec[k]};background:${col(k)}"></span>`).join("")}</div>
     <div class="mix">${keys.map(k => `<span><i style="background:${col(k)}"></i>${esc(k)}<b>${pct(sec[k], 0, false)}</b></span>`).join("")}</div>`;
   const max = Math.max(...d.positions.map(p => p.weight), .01);
-  $("#rows").innerHTML = d.positions.map(p => `<div class="hold"><button aria-expanded="false">
+  const key = { name: p => p.ticker, weight: p => p.weight, ret: p => p.ret ?? -Infinity }[holdSort.by] || (p => p.weight);
+  const rows = [...d.positions].sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * (holdSort.dir === "asc" ? 1 : -1); });
+  const hasRet = d.positions.some(p => p.ret != null);
+  const sortBtn = (by, label, cls = "") => `<button class="${cls}" data-sort="${by}" aria-sort="${holdSort.by === by ? (holdSort.dir === "asc" ? "ascending" : "descending") : "none"}">${label}</button>`;
+  $("#rows").innerHTML = (d.positions.length > 1 ? `<div class="hold-h">${sortBtn("name", "Holding")}<span></span><span class="hb"></span>${sortBtn("weight", "Weight", "rt")}${hasRet ? sortBtn("ret", "Return", "rt") : "<span></span>"}</div>` : "")
+    + rows.map(p => `<div class="hold"><button aria-expanded="false">
       <span class="t">${esc(p.ticker)}</span><span class="n">${esc(p.name || "")}</span>
-      <span class="bar"><span data-w="${p.weight / max * 100}" style="background:${col(p.sector)}"></span></span><span class="w">${pct(p.weight, 1, false)}</span></button>
+      <span class="bar"><span data-w="${p.weight / max * 100}" style="background:${col(p.sector)}"></span></span><span class="w">${pct(p.weight, 1, false)}</span>
+      <span class="r ${p.ret == null ? "muted" : p.ret < 0 ? "neg" : "pos"}" title="${p.since ? `Since it was bought on ${esc(fmtDate(p.since))}, at that day's close` : "No purchase price recorded"}">${p.ret == null ? "\u2013" : pct(p.ret, 1)}</span></button>
       <div class="why"><div>${p.thesis ? `<p>${esc(p.thesis)}</p>` : `<p class="muted">No reasoning recorded.</p>`}
         ${p.stance && !/^No LLM/.test(p.thesis || "") ? `<div class="muted" style="margin-bottom:6px" title="${esc(GLOSS[p.stance] || "")} Conviction: ${esc(GLOSS.conviction)}">Agent view: <b style="text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--text-1)">${esc(p.stance)}</b>${p.conviction ? `, conviction ${p.conviction} of 5` : ""} · ${esc(GLOSS[p.stance] || "")}</div>` : ""}
         ${p.drivers.length ? `<b>Drivers</b><ul>${p.drivers.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${p.risks.length ? `<b>Risks</b><ul>${p.risks.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${p.red_flags.length ? `<b>Red flags</b><ul>${p.red_flags.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></div></div>`).join("") || `<p class="muted">No holdings.</p>`;
+  if ((d.not_held || []).length) $("#rows").insertAdjacentHTML("beforeend", `<div class="nothd"><b>Not held<span class="count">${d.not_held.length}</span></b>
+      ${d.not_held.map(x => `<div class="nh"><span class="t">${esc(x.ticker)}</span><span class="muted">${esc(x.why)}</span></div>`).join("")}</div>`);
   requestAnimationFrame(() => requestAnimationFrame(() => $$("#rows .bar > span").forEach(s => s.style.width = s.dataset.w + "%")));
   $$(".hold > button").forEach(btn => btn.onclick = () => { const h = btn.parentElement, o = !h.classList.contains("open"); h.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); });
+  $$(".hold-h [data-sort]").forEach(btn => btn.onclick = () => {   // same column flips the order; a new one starts on its natural order
+    const by = btn.dataset.sort;
+    holdSort = holdSort.by === by ? { by, dir: holdSort.dir === "asc" ? "desc" : "asc" } : { by, dir: by === "name" ? "asc" : "desc" };
+    try { localStorage.setItem("fci.holdsort", JSON.stringify(holdSort)); } catch {}
+    holdings(d);
+  });
 }
+let holdSort = (() => { try { return JSON.parse(localStorage.getItem("fci.holdsort")) || { by: "weight", dir: "desc" }; } catch { return { by: "weight", dir: "desc" }; } })();
 
 /* ---------- configure ---------- */
 const RAIL = [{ id: "s-name", t: "Name and status" }, { id: "s-cand", t: "Candidates", d: "Where names come from" },
@@ -1190,7 +1257,7 @@ const PLAN_NAME = { free: "Free", starter: "Starter", builder: "Builder", pro: "
 let plan = null, planLimits = null, rewireDepth = null;          // rewireDepth: re-renders the open index's cards (set by wireConfigure)
 const recDepth = () => plan ? (["free", "starter"].includes(plan) ? "light" : "full") : null;
 function depthCalls(b, d) { const per = candN(b, b.universe, d); return { per, calls: per * CALLS[d] }; }
-const depthNote = () => `${plan ? `Your FinCatch key is on the ${PLAN_NAME[plan] || plan} plan. ` : ""}Light suits plans with about 100 calls a day; Full needs about 1,000 a day for two indices.`;
+const depthNote = () => `${plan ? `Your FinCatch key is on the ${PLAN_NAME[plan] || plan} plan. ` : ""}Light suits plans with about 100 calls a day; Full needs about 1,000 a day for two portfolios.`;
 function depthCards(b) {
   const cur = b.research || "full", rec = recDepth(), llm = llmOn();
   const card = (d, title, body) => `<button class="opt" data-d="${d}" aria-pressed="${cur === d}"><b>${title}${rec === d ? `<span class="tag rec" title="Suits your FinCatch ${PLAN_NAME[plan] || plan} plan">Recommended</span>` : ""}</b><small>${body}</small></button>`;
@@ -1234,7 +1301,7 @@ function advHtml(b) {
       <div class="fields ${rc ? "" : "dim"}">${ADV_LIMITS.map(x => sliderHtml(x, b)).join("")}</div></div>
     <div class="advg"><div class="advh"><b>Trading and sizing</b><button class="btn text sm" data-advreset="sizing">Use default</button></div>
       <div class="fields">${ADV_SIZING.map(x => sliderHtml(x, b)).join("")}
-        <div class="lab-wrap wide"><span class="lab">Turnover</span>${advSeg("turnseg", TURNOVER, turnKey(b))}<small>How strongly the optimizer avoids trades that barely change the index</small></div></div></div>
+        <div class="lab-wrap wide"><span class="lab">Turnover</span>${advSeg("turnseg", TURNOVER, turnKey(b))}<small>How strongly the optimizer avoids trades that barely change the portfolio</small></div></div></div>
     <div class="advg"><div class="advh"><b>Selling on bad news</b><button class="btn text sm" data-advreset="exits">Use default</button></div>
       ${advSeg("exitseg", EXITS, b.exit_sensitivity || "normal")}<p class="pdesc" id="exitdesc">${EXITS[b.exit_sensitivity || "normal"].d}</p></div>`;
 }
@@ -1244,7 +1311,7 @@ function configureHtml(b) {
     <div>
       <div class="section" id="s-name"><h4>Name and status</h4>
         <div class="fields"><label>Name<input type="text" id="nm" value="${esc(b.name || "")}" maxlength="60"><span class="err" id="nm-err"></span></label>
-          ${saved ? `<label class="locked" title="Locked: this index has run">Starting capital (USD)<span class="lockin"><input type="text" value="${money(b.start_nav ?? 1000000)}" disabled aria-describedby="cap-why">${LOCK}</span><small id="cap-why">Locked once the index has run: its performance is measured from this amount</small></label>`
+          ${saved ? `<label class="locked" title="Locked: this portfolio has run">Starting capital (USD)<span class="lockin"><input type="text" value="${money(b.start_nav ?? 1000000)}" disabled aria-describedby="cap-why">${LOCK}</span><small id="cap-why">Locked once the portfolio has run: its performance is measured from this amount</small></label>`
             : `<label>Starting capital (USD)<input type="number" id="cap" min="1000" step="1000" value="${b.start_nav ?? 1000000}"></label>`}
           </div></div>
       <div class="section" id="s-cand"><h4>Candidates</h4>
@@ -1268,15 +1335,15 @@ function configureHtml(b) {
           <div class="lab-wrap"><span class="lab">Rebalance</span><div class="seg" id="cad">${Object.keys(CADENCE).map(k =>
             `<button data-c="${k}" aria-selected="${(b.rebalance || "monthly") === k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div>
             <small id="cad-why">${CADENCE[b.rebalance || "monthly"]} Holdings are still reviewed against new events at every update.</small></div>
-          <label class="switch wide"><span class="sw-t"><span>Market and semis limits</span><small>Keeps the index's beta to the S&amp;P 500 between 0.9 and 1.1, and its semiconductor beta at most 0.3</small></span><input type="checkbox" id="rc" ${b.risk_controlled !== false ? "checked" : ""}></label></div></div>
+          <label class="switch wide"><span class="sw-t"><span>Market and semis limits</span><small>Keeps the portfolio's beta to the S&amp;P 500 between 0.9 and 1.1, and its semiconductor beta at most 0.3</small></span><input type="checkbox" id="rc" ${b.risk_controlled !== false ? "checked" : ""}></label></div></div>
       <div class="section advsec" id="s-adv"><button class="advtog" id="advtog" aria-expanded="${advOpen()}"><span>Advanced</span><small>Market and semis limits, sizing, and selling on bad news</small><i></i></button>
         <div class="collapse ${advOpen() ? "open" : ""}" id="advbody"><div>${advHtml(b)}</div></div></div>
       ${saved ? `<div class="section rbnow" id="s-rebal"><div><b>Rebalance now</b>
-        <small>Rebuilds this index on the latest close instead of waiting for its ${esc(b.rebalance || "monthly")} rebalance: fresh candidates, ${llm ? "new analyst memos," : "ranked in the universe's order,"} and new weights under your limits. ${rebalCost(b)} Your regular schedule stays the same.</small></div>
+        <small>Rebuilds this portfolio on the latest close instead of waiting for its ${esc(b.rebalance || "monthly")} rebalance: fresh candidates, ${llm ? "new analyst memos," : "ranked in the universe's order,"} and new weights under your limits. ${rebalCost(b)} Your regular schedule stays the same.</small></div>
         <button class="btn ghost" id="rebal">Rebalance now</button></div>` : ""}
       <div class="section dz"><div><b>Danger zone</b>
-        <small>Deleting this index stops it running and removes it from your list. Its history stays on disk, but you can't bring it back from the app.</small></div>
-        <button class="btn destroy" id="del">Delete index</button></div>
+        <small>Deleting this portfolio stops it running and removes it from your list. Its history stays on disk, but you can't bring it back from the app.</small></div>
+        <button class="btn destroy" id="del">Delete portfolio</button></div>
       <div class="savebar ${dirty ? "" : "clean"}" id="savebar"><span class="msg" id="msg">Unsaved changes</span>
         <div style="display:flex;gap:8px"><button class="btn ghost" id="discard">Discard</button><button class="btn primary" id="save">Save</button></div></div>
     </div></div>`;
@@ -1292,7 +1359,7 @@ function wireConfigure(b) {
   const nm = $("#nm"), err = $("#nm-err");
   const checkName = () => {
     const clash = drafts.some(x => x !== b && norm(x.name) === norm(nm.value));
-    const msg = !nm.value.trim() ? "Give the index a name" : clash ? "Another index already uses this name" : "";
+    const msg = !nm.value.trim() ? "Give the portfolio a name" : clash ? "Another portfolio already uses this name" : "";
     nm.classList.toggle("invalid", !!msg); err.textContent = msg; $("#save").disabled = !!msg; return !msg;
   };
   nm.oninput = () => { b.name = nm.value; checkName(); touch(); $("#head h1").textContent = b.name || "Untitled"; };
@@ -1301,7 +1368,7 @@ function wireConfigure(b) {
   $("#rebal") && ($("#rebal").onclick = () => {
     if (dirty) return alert("Save or discard your changes first: the rebalance uses the saved settings.");
     if (S.job.running) return alert("Wait for the current run to finish.");
-    if (b.enabled === false) return alert("This index is paused; turn on Active to rebalance it.");
+    if (b.enabled === false) return alert("This portfolio is paused; turn on Active to rebalance it.");
     if (!confirm(`Rebalance "${b.name}" now? It catches up to the latest close, then rebuilds the holdings. ${rebalCost(b)}`)) return;
     startRun("rebalance", b.id);
   });
@@ -1483,10 +1550,10 @@ function runBox() {
     const failed = j.action && j.exit_code, active = S.books.some(b => b.enabled !== false);
     el.innerHTML = `${failed ? `<div class="run-err">Couldn't finish: ${esc(j.error || "see the log")}. <a class="btn text" id="log" style="padding:0">View log</a></div>` : ""}
       ${j.stopped ? `<div class="muted" style="text-align:center">${j.action === "simulate" ? "Backtest stopped. Run it again to continue where it left off."
-        : j.stopped_now ? "Stopped. The index it was on stays as of its last update; the next update redoes it."
+        : j.stopped_now ? "Stopped. The portfolio it was on stays as of its last update; the next update redoes it."
         : "Stopped. The next update picks up where it left off."}</div>` : ""}
       <button class="btn primary" id="go" ${S.keys.FINCATCH_API_KEY && active ? "" : "disabled"}>Update all</button>
-      <div class="muted" style="text-align:center">${!active && S.books.length ? "Every index is paused" : last ? `Last updated ${fmtDate(last)}` : "Not run yet"}</div>`;
+      <div class="muted" style="text-align:center">${!active && S.books.length ? "Every portfolio is paused" : last ? `Last updated ${fmtDate(last)}` : "Not run yet"}</div>`;
     $("#go").onclick = runDaily; $("#log") && ($("#log").onclick = () => showLog());
     lockRunButtons(); return;
   }
@@ -1499,9 +1566,9 @@ function runBox() {
   }
   lockRunButtons();
   const st = $("#stop"); st.textContent = j.stopping ? "Stop now" : "Stop";
-  st.title = j.stopping ? "End the run immediately; the index it is on is redone at the next update" : "Stop after the index it is on";
+  st.title = j.stopping ? "End the run immediately; the portfolio it is on is redone at the next update" : "Stop after the portfolio it is on";
   let sn = $("#stopnote"); if (!sn) { st.insertAdjacentHTML("beforebegin", `<div class="muted" id="stopnote" style="text-align:center"></div>`); sn = $("#stopnote"); }
-  sn.textContent = j.stopping ? (j.action === "simulate" ? "Stopping after this month…" : "Stopping after this index…") : "";
+  sn.textContent = j.stopping ? (j.action === "simulate" ? "Stopping after this month…" : "Stopping after this portfolio…") : "";
   const sess = p.session;
   $("#rt").textContent = (who ? `${who} · ` : "") + (sess ? sess.label.replace(/Trading day (\S+)/, (_, d) => `Updating ${fmtDate(d)}`) : "Starting…");
   $("#rc2").textContent = sess && sess.n > 1 ? `${sess.i} of ${sess.n}` : "";
@@ -1567,13 +1634,53 @@ function eta(j, p) {
   }
   return msg ? `${msg} · ${clock}` : clock;
 }
+/* the full decision journal: every entry, searchable and filterable, exportable as CSV */
+const JKIND = { all: "All", trades: "Trades", rebalance: "Rebalances", review: "Reviews" };
+function showJournal(b, d) {
+  let dlg = $("#jdlg");
+  if (!dlg) {
+    document.body.insertAdjacentHTML("beforeend", `<dialog id="jdlg" class="glass logdlg jdlg"><div class="logdlg-h"><b id="jtitle"></b>
+      <span><button class="btn text" id="jexport">Export CSV</button><button class="btn ghost sm" id="jx">Close</button></span></div>
+      <div class="jbar"><input type="search" id="jq" placeholder="Search tickers or reasons" autocomplete="off" spellcheck="false">
+        <div class="seg mini-seg" id="jkind">${Object.entries(JKIND).map(([k, t]) => `<button data-k="${k}" aria-selected="${k === "all"}">${t}</button>`).join("")}</div></div>
+      <div class="jlist" id="jlist" tabindex="-1"></div></dialog>`);
+    dlg = $("#jdlg");
+    $("#jx").onclick = () => dlg.close();
+    dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  }
+  let kind = "all";
+  const draw = () => {
+    const q = $("#jq").value.trim().toLowerCase();
+    const hit = j => (kind === "all" || (kind === "trades" ? (j.trades || []).length > 0 : j.kind === kind))
+      && (!q || [j.title, j.detail, j.ticker, ...(j.trades || []).flatMap(t => [t.ticker, t.reason]), ...(j.notes || []), ...(j.warnings || [])]
+        .some(x => String(x || "").toLowerCase().includes(q)));
+    const rows = d.journal.filter(hit);
+    $("#jlist").innerHTML = rows.length ? rows.map(j => `<div class="jrow"><time>${esc(fmtDate(j.date))}</time><div>
+        <b>${esc(j.title)}</b>${j.detail ? `<span class="muted">${esc(j.detail)}</span>` : ""}
+        ${(j.warnings || []).map(w => `<span class="ev-warn">${esc(w)}</span>`).join("")}
+        ${(j.trades || []).length ? `<ul>${j.trades.map(t => `<li><span class="tag ${t.action === "BUY" ? "rec" : "warn"}">${t.action === "BUY" ? "Buy" : "Sell"}</span><b>${esc(t.ticker)}</b>${t.reason ? ` <span class="muted">${esc(t.reason)}</span>` : ""}</li>`).join("")}</ul>` : ""}
+      </div></div>`).join("") : `<div class="muted" style="padding:18px">Nothing matches.</div>`;
+  };
+  $("#jtitle").textContent = `Decision journal · ${b.name}`;
+  $("#jq").value = ""; $("#jq").oninput = draw;
+  $$("#jkind button").forEach(x => { x.setAttribute("aria-selected", x.dataset.k === "all"); x.onclick = () => {
+    kind = x.dataset.k; $$("#jkind button").forEach(y => y.setAttribute("aria-selected", y === x)); seg($("#jkind")); draw(); }; });
+  $("#jexport").textContent = "Export CSV";
+  $("#jexport").onclick = async () => {
+    try { const r = await api("/api/journal/export", { book: b.id }); if (r.error) throw new Error(r.error);
+      $("#jexport").textContent = `Saved ${r.rows} rows to ${r.path.split(/[\\/]/).slice(-2).join("/")}`; }
+    catch (e) { $("#jexport").textContent = e.message; }
+  };
+  draw(); dlg.showModal(); requestAnimationFrame(() => seg($("#jkind"))); $("#jq").focus();
+}
 function showLog() {
   let d = $("#logdlg");
   if (!d) {
     document.body.insertAdjacentHTML("beforeend", `<dialog id="logdlg" class="glass logdlg"><div class="logdlg-h"><b>Run log</b>
-      <span><button class="btn text" id="logcopy">Copy</button><button class="btn ghost sm" id="logx">Close</button></span></div><pre tabindex="-1" autofocus></pre></dialog>`);
+      <span><button class="btn text" id="logfolder" title="Earlier runs' logs and the app log are kept there">Open logs folder</button><button class="btn text" id="logcopy">Copy</button><button class="btn ghost sm" id="logx">Close</button></span></div><pre tabindex="-1" autofocus></pre></dialog>`);
     d = $("#logdlg");
     $("#logx").onclick = () => d.close();
+    $("#logfolder").onclick = () => openLogs();
     d.onclick = e => { if (e.target === d) d.close(); };                    // click outside the sheet
     $("#logcopy").onclick = async () => { try { await navigator.clipboard.writeText($("pre", d).textContent); $("#logcopy").textContent = "Copied"; } catch { $("#logcopy").textContent = "Select and copy"; } };
   }
@@ -1620,7 +1727,7 @@ const ICONS = {
   ibkr: `<svg viewBox="0 0 24 24" role="img" aria-label="Interactive Brokers"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#d71920"/><text x="12" y="16.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="800" fill="#fff" letter-spacing="-.3" aria-hidden="true">IB</text></svg>`,
 };
 const PNAME = { none: "None", gemini: "Gemini", anthropic: "Claude", openai: "OpenAI-compatible" };
-const PDESC = { none: "Indices use their universe's own order: size for large caps, FinCatch's signal for news, your order for a watchlist.",
+const PDESC = { none: "Portfolios use their universe's own order: size for large caps, FinCatch's signal for news, your order for a watchlist.",
   gemini: "Google's models. Fast and low cost for the ~40 memos a monthly rebalance needs.", anthropic: "Anthropic's Claude. Careful, well-reasoned memos.",
   openai: "Any OpenAI-style endpoint: OpenAI, OpenRouter, DeepSeek, Groq, or a local Ollama or LM Studio." };
 function keyCtl(id, saved, placeholder) {
@@ -1673,7 +1780,7 @@ function renderSettings() {
         <div class="fade" id="prows">${provRows()}</div>
       </div>
       <div class="sgroup">
-        <div class="srow"><div class="sl"><span class="sl-i">${ICONS.ibkr}</span>Interactive Brokers<small>Optional · trade an index in your IBKR account</small></div>
+        <div class="srow"><div class="sl"><span class="sl-i">${ICONS.ibkr}</span>Interactive Brokers<small>Optional · trade a portfolio in your IBKR account</small></div>
           <div class="sc"><div class="seg pseg" id="ibseg"><button data-ib="off" aria-selected="${!ibOn}">Off</button><button data-ib="on" aria-selected="${ibOn}">On</button></div>
             <p class="pdesc fade" id="ibdesc">${IB_DESC[ibOn ? "on" : "off"]}</p></div></div>
         <div class="fade" id="ibrows">${ibRows()}</div>
@@ -1683,7 +1790,7 @@ function renderSettings() {
           <div class="sc"><div class="seg pseg" id="updseg"><button data-u="off" aria-selected="${!UPD?.auto}">Ask first</button><button data-u="on" aria-selected="${!!UPD?.auto}">Update automatically</button></div>
             <p class="pdesc" id="upddesc">${updDesc()}</p></div></div>
       </div>
-      <div class="sfoot"><button class="btn ghost" id="check">Test connection</button>
+      <div class="sfoot"><span style="display:flex;gap:8px;align-items:center"><button class="btn ghost" id="check">Test connection</button><button class="btn text" id="slogs" title="The app log and the last few runs' logs, to look at or send to support">Open logs folder</button></span>
         <div style="display:flex;gap:8px;align-items:center"><span class="msg" id="smsg"></span><button class="btn ghost" id="sdiscard" hidden>Discard</button><button class="btn primary" id="ssave" hidden>Save</button></div></div>
     </section>
     <div class="results" id="results"></div>
@@ -1740,6 +1847,7 @@ function wireSettings() {
       if (curBook() && (mode === "configure" || ibChanged)) renderBody();   // the index's IBKR section follows the setting
     } catch (e) { $("#smsg").className = "msg err"; $("#smsg").textContent = e.message; }
   };
+  $("#slogs").onclick = () => openLogs($("#smsg"));
   $("#check").onclick = async () => {
     const saved = prov, box = $("#results");
     const row = (id, icon, name) => `<div class="res" id="${id}"><span class="ico spin"></span><span class="ri">${icon}</span><b>${name}</b><span class="rt">Checking…</span></div>`;

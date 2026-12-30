@@ -1,13 +1,13 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "fincatch-index"
-version = "0.15.3"
+version = "0.16.0"
 description = "Build and run your own stock index on FinCatch data, with an optional LLM agent analyst"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
   "pandas>=2.2", "numpy>=1.26", "scipy>=1.11", "pyarrow>=15", "yfinance>=0.2.50",

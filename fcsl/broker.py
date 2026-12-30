@@ -144,6 +144,19 @@ class Gateway:
         return {"net_liquidation": vals.get("NetLiquidation"), "cash": vals.get("TotalCashValue"),
                 "available": vals.get("AvailableFunds")}
 
+    def orders(self, account: str, ref: str) -> list[dict]:
+        """This portfolio's orders IBKR still knows about (open, and completed today), by their fci-<portfolio> tag."""
+        seen, out = set(), []
+        for t in list(self.ib.reqAllOpenOrders()) + list(self.ib.reqCompletedOrders(True)):
+            o, st = t.order, t.orderStatus
+            key = o.permId or (o.orderId, o.clientId)
+            if o.orderRef != ref or (o.account and o.account != account) or key in seen:
+                continue
+            seen.add(key)
+            out.append({"ticker": app_symbol(t.contract.symbol), "action": o.action, "qty": int(o.totalQuantity),
+                        "status": st.status, "filled": float(st.filled or 0), "avg_price": float(st.avgFillPrice or 0)})
+        return out
+
     def place_moc(self, account: str, orders: list[dict], ref: str) -> list[dict]:
         from ib_async import Order, Stock
         out = []
@@ -186,6 +199,11 @@ class MockGateway(Gateway):
     def summary(self, account):
         s = self.state.get("summary", {}).get(account, {})
         return {"net_liquidation": s.get("net_liquidation"), "cash": s.get("cash"), "available": s.get("cash")}
+
+    def orders(self, account, ref):
+        return [{"ticker": o["ticker"], "action": o["action"], "qty": o["qty"], "status": o.get("status", "Filled"),
+                 "filled": o["qty"] if o.get("status", "Filled") == "Filled" else 0, "avg_price": o.get("price", 0)}
+                for o in self.state.get("orders", []) if o.get("account") == account and o.get("ref") == ref]
 
     def place_moc(self, account, orders, ref):
         out, pos = [], self.state.setdefault("positions", {}).setdefault(account, {})
@@ -256,11 +274,17 @@ def check(s: dict | None = None) -> dict:
             "program": PORTS.get(port, f"port {port}").split(" (")[0]}
 
 
-def account(acct: str, s: dict | None = None) -> dict:
+def account(acct: str, s: dict | None = None, book: str | None = None) -> dict:
     with gateway(s) as g:
         if acct not in g.accounts():
             raise BrokerError(f"Account {acct} isn't available on this IBKR login.")
-        return {"account": acct, "paper": is_paper(acct), "positions": g.positions(acct), "summary": g.summary(acct)}
+        out = {"account": acct, "paper": is_paper(acct), "positions": g.positions(acct), "summary": g.summary(acct)}
+        if book:                                        # what happened to this portfolio's orders
+            try:
+                out["orders"] = g.orders(acct, f"fci-{book}")
+            except Exception:  # noqa: BLE001 — order status is extra; the account view stands without it
+                out["orders"] = None
+        return out
 
 
 def plan(weights: dict[str, float], prices: dict[str, float], allocation: float, managed: dict[str, float],
@@ -306,7 +330,7 @@ def place(book: str, acct: str, orders: list[dict], s: dict | None = None) -> di
         held = {t: p["qty"] for t, p in g.positions(acct).items()}
         for o in clean:                            # re-check sells against the account right before sending
             if o["action"] == "SELL" and o["qty"] > min(led["managed"].get(o["ticker"], 0), held.get(o["ticker"], 0)):
-                raise BrokerError(f"{o['ticker']}: the account no longer holds the {o['qty']} shares this index "
+                raise BrokerError(f"{o['ticker']}: the account no longer holds the {o['qty']} shares this portfolio "
                                   "would sell. Review the orders again.")
         sent = g.place_moc(acct, clean, f"fci-{book}")
     for o in sent:                                  # MOC orders fill at the close; the ledger assumes they do and is
@@ -347,7 +371,7 @@ def main(argv: list[str]) -> int:
         if a.action == "check":
             out = check(s)
         elif a.action == "account":
-            out = account(a.account, s)
+            out = account(a.account, s, a.book)
         else:
             out = place(a.book, a.account, json.loads(Path(a.orders).read_text()), s)
         print("@@json " + json.dumps(out), flush=True)

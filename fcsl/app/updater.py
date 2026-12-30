@@ -24,8 +24,9 @@ from pathlib import Path
 
 from .. import HOME, write_atomic
 
-REPO = "FinCatch/fincatch-index-app"
-ASSET = "FinCatch-Index-Setup.exe"
+REPO = "FinCatch/fincatch-portfolio-builder"   # renamed from fincatch-index-app; GitHub redirects the old name
+ASSET = "FinCatch-Portfolio-Builder-Setup.exe"
+OLD_ASSET = "FinCatch-Index-Setup.exe"         # releases carry both names, so pre-0.16 updaters keep working
 PREFS = HOME / "update.json"
 LOG = HOME / "logs" / "update.log"
 CHECK_EVERY = 3 * 3600
@@ -76,12 +77,13 @@ def latest(force: bool = False) -> dict | None:
         return _CACHE["latest"]
     try:
         req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/releases/latest",
-                                     headers={"Accept": "application/vnd.github+json", "User-Agent": "fincatch-index-app"})
+                                     headers={"Accept": "application/vnd.github+json", "User-Agent": "fincatch-portfolio-builder"})
         with urllib.request.urlopen(req, timeout=10) as r:
             j = json.loads(r.read())
     except Exception:  # noqa: BLE001 — offline or rate-limited: try again later
         return _CACHE["latest"]
-    exe = next((a for a in j.get("assets") or [] if a.get("name") == ASSET), {})
+    assets = {a.get("name"): a for a in j.get("assets") or []}
+    exe = assets.get(ASSET) or assets.get(OLD_ASSET) or {}
     digest = str(exe.get("digest") or "")
     _CACHE.update(at=time.time(), latest={
         "version": str(j.get("tag_name", "")).lstrip("v"), "notes": j.get("html_url"),
@@ -96,10 +98,15 @@ def status(current: str, force: bool = False) -> dict:
             "method": method(), "auto": prefs()["auto"], **State}
 
 
+KEEP_LINES = 200
+
+
 def _log(msg: str) -> None:
+    """Append to logs/update.log, keeping its last KEEP_LINES lines (each Mac update adds Homebrew's output)."""
     LOG.parent.mkdir(parents=True, exist_ok=True)
-    with LOG.open("a") as f:
-        f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
+    old = LOG.read_text(errors="replace").splitlines() if LOG.exists() else []
+    new = (time.strftime("%Y-%m-%d %H:%M:%S ") + msg).splitlines()
+    LOG.write_text("\n".join((old + new)[-KEEP_LINES:]) + "\n")
 
 
 def apply(current: str, on_quit) -> dict:
@@ -142,11 +149,11 @@ def _windows_install(version: str, on_quit) -> None:
     url, want = lt.get("exe_url"), (lt.get("exe_sha256") or "").lower()
     if not url or not want:
         return _fail("The new installer isn't published yet; try again in a few minutes.")
-    dst = Path(tempfile.gettempdir()) / f"FinCatch-Index-Setup-{version}.exe"
+    dst = Path(tempfile.gettempdir()) / f"FinCatch-Portfolio-Builder-Setup-{version}.exe"
     _log(f"download {url}")
     try:
         h = hashlib.sha256()
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "fincatch-index-app"}), timeout=60) as r, \
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "fincatch-portfolio-builder"}), timeout=60) as r, \
                 dst.open("wb") as f:
             while chunk := r.read(1 << 20):
                 h.update(chunk)
@@ -167,6 +174,7 @@ def _windows_install(version: str, on_quit) -> None:
 
 def restart() -> None:
     """After a Homebrew update: start the new version, then close this one."""
-    app = Path.home() / "Applications" / "FinCatch Index.app"
+    apps = Path.home() / "Applications"
+    app = next((a for a in (apps / "FinCatch Portfolio Builder.app", apps / "FinCatch Index.app") if a.exists()), apps / "none")
     cmd = f"sleep 2; open {json.dumps(str(app))}" if app.exists() else "sleep 2; /opt/homebrew/bin/fci app || /usr/local/bin/fci app"
     subprocess.Popen(["/bin/sh", "-c", cmd], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

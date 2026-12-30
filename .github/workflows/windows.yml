@@ -1,5 +1,5 @@
-# Builds FinCatch-Index-Setup.exe on every version tag and attaches it to that GitHub release, so
-# https://github.com/<repo>/releases/latest/download/FinCatch-Index-Setup.exe always serves the newest.
+# Builds FinCatch-Portfolio-Builder-Setup.exe on every version tag and attaches it to that GitHub release (also as
+# FinCatch-Index-Setup.exe, its pre-0.16 name), so .../releases/latest/download/<either name> always serves the newest.
 # (This file lives in the private repo as packaging/windows/windows.yml; build_public.sh copies it to the
 # public repo's .github/workflows/.)
 name: windows
@@ -32,7 +32,7 @@ jobs:
         run: pyinstaller --noconfirm --clean packaging/windows/fci.spec
 
       - name: Self-test the build
-        run: '& "dist/FinCatch Index/fci-engine.exe" --selftest'
+        run: '& "dist/FinCatch Portfolio Builder/fci-engine.exe" --selftest'
 
       - name: Installer
         shell: pwsh
@@ -47,14 +47,16 @@ jobs:
       - name: Install silently and self-test the installed app
         shell: pwsh
         run: |
-          Start-Process packaging/windows/Output/FinCatch-Index-Setup.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
-          & "$env:LOCALAPPDATA\Programs\FinCatch Index\fci-engine.exe" --selftest
+          Start-Process packaging/windows/Output/FinCatch-Portfolio-Builder-Setup.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
+          & "$env:LOCALAPPDATA\Programs\FinCatch Portfolio Builder\fci-engine.exe" --selftest
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # the same installer under its pre-0.16 name: earlier versions' updaters and old download links look for it
+          Copy-Item packaging/windows/Output/FinCatch-Portfolio-Builder-Setup.exe packaging/windows/Output/FinCatch-Index-Setup.exe
 
       - uses: actions/upload-artifact@v7
         with:
-          name: FinCatch-Index-Setup
-          path: packaging/windows/Output/FinCatch-Index-Setup.exe
+          name: FinCatch-Portfolio-Builder-Setup
+          path: packaging/windows/Output/FinCatch-Portfolio-Builder-Setup.exe
 
       - name: Attach to the release
         if: startsWith(github.ref, 'refs/tags/')
@@ -64,5 +66,5 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           gh release view $tag 2>$null
-          if ($LASTEXITCODE -ne 0) { gh release create $tag --title $tag --notes "FinCatch Index $tag" }
-          gh release upload $tag packaging/windows/Output/FinCatch-Index-Setup.exe --clobber
+          if ($LASTEXITCODE -ne 0) { gh release create $tag --title $tag --notes "FinCatch Portfolio Builder $tag" }
+          gh release upload $tag packaging/windows/Output/FinCatch-Portfolio-Builder-Setup.exe packaging/windows/Output/FinCatch-Index-Setup.exe --clobber

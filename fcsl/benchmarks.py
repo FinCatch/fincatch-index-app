@@ -48,8 +48,8 @@ Ticker = Literal["QQQ", "RSP", "IWM", "DIA", "SMH", "XLK", "XLV", "XLF", "XLE", 
 
 
 class BenchmarkChoice(BaseModel):
-    ticker: Ticker = Field(description="the ETF this index should be judged against, from the list")
-    reason: str = Field(description="one plain sentence, under 25 words, on why it fits this index")
+    ticker: Ticker = Field(description="the ETF this portfolio should be judged against, from the list")
+    reason: str = Field(description="one plain sentence, under 25 words, on why it fits this portfolio")
 
 
 def sector_mix(weights: dict[str, float], sector_of: dict[str, str]) -> dict[str, float]:
@@ -69,11 +69,11 @@ def by_rule(weights: dict[str, float], sector_of: dict[str, str]) -> dict:
     top, share = next(iter(mix.items()))
     if share >= SECTOR_SHARE and SECTOR_ETF.get(top) in CHOICES:
         etf = SECTOR_ETF[top]
-        return {"ticker": etf, "reason": f"{share:.0%} of the index is in {top.lower()}, so it is compared with the "
+        return {"ticker": etf, "reason": f"{share:.0%} of the portfolio is in {top.lower()}, so it is compared with the "
                                          f"{SHORT[etf].lower()} sector.", "method": "rule"}
     tech = mix.get("Technology", 0.0) + mix.get("Communication Services", 0.0)
     if tech >= TECH_SHARE:
-        return {"ticker": "QQQ", "reason": f"{tech:.0%} of the index is in technology and communication services, "
+        return {"ticker": "QQQ", "reason": f"{tech:.0%} of the portfolio is in technology and communication services, "
                                            "so it is compared with the Nasdaq-100.", "method": "rule"}
     return {"ticker": "RSP", "reason": f"No sector dominates (the largest, {top.lower()}, is {share:.0%}), so it is "
                                        "compared with the average large US company.", "method": "rule"}
@@ -83,12 +83,12 @@ def by_llm(llm, weights: dict[str, float], sector_of: dict[str, str], about: str
     mix = sector_mix(weights, sector_of)
     holdings = "\n".join(f"- {t}: {w:.1%} ({sector_of.get(t) or 'Unknown'})"
                          for t, w in sorted(weights.items(), key=lambda kv: -kv[1]) if w > 0)
-    prompt = (f"Pick the fairest benchmark ETF to judge this stock index against, alongside the S&P 500 (SPY), which "
-              f"is always shown too.\n\nThe index: {about}\n\nSector mix:\n"
+    prompt = (f"Pick the fairest benchmark ETF to judge this stock portfolio against, alongside the S&P 500 (SPY), which "
+              f"is always shown too.\n\nThe portfolio: {about}\n\nSector mix:\n"
               + "\n".join(f"- {s}: {w:.0%}" for s, w in mix.items())
               + f"\n\nHoldings:\n{holdings}\n\nChoose one ticker from this list:\n"
               + "\n".join(f"- {t}: {d}" for t, d in CHOICES.items())
-              + "\n\nPrefer the ETF whose holdings look most like the index's: a sector ETF when one sector dominates, "
+              + "\n\nPrefer the ETF whose holdings look most like the portfolio's: a sector ETF when one sector dominates, "
                 "the Nasdaq-100 for large tech and growth, the equal-weight S&P 500 for a portfolio spread across sectors, "
                 "the Russell 2000 for small companies.")
     r, _ = llm.generate_json(prompt, BenchmarkChoice, "You choose fair benchmarks for stock portfolios.", max_output_tokens=300)

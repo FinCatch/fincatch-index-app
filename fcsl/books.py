@@ -48,11 +48,11 @@ def validate(books: list[dict]) -> None:
     seen, names = set(), set()
     for b in books:
         nm = " ".join(str(b.get("name") or "").split())
-        who = f'"{nm}"' if nm else "This index"
+        who = f'"{nm}"' if nm else "This portfolio"
         if not nm:
-            raise ValueError("Every index needs a name.")
+            raise ValueError("Every portfolio needs a name.")
         if nm.casefold() in names:
-            raise ValueError(f"Two indices are named {who}. Give each one a different name.")
+            raise ValueError(f"Two portfolios are named {who}. Give each one a different name.")
         names.add(nm.casefold())
         bid = str(b.get("id", ""))
         if not _ID.match(bid) or bid in seen:           # ids are made by the app, never typed

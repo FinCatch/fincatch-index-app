@@ -642,10 +642,10 @@ def _review_book(book: Path, state: dict, reviewer: Reviewer, day, cfg, s: Setti
         hits, ch, bad_chain, memo = r["hits"], r["chain"], r["bad_chain"], r["memo"]
         if memo is not None and not _sells(memo, r.get("rule"), s.exit_sensitivity):
             if memo.stance == "avoid":          # below this index's selling bar: held, and recorded as such
-                memo = memo.model_copy(update={"stance": "neutral", "thesis": memo.thesis + " Below this index's "
+                memo = memo.model_copy(update={"stance": "neutral", "thesis": memo.thesis + " Below this portfolio's "
                                               "selling bar (Advanced: selling on bad news), so it is held."})
         elif memo is not None and memo.stance != "avoid":   # a cautious index also sells a neutral read with red flags
-            memo = memo.model_copy(update={"stance": "avoid", "thesis": memo.thesis + " This index sells on red flags "
+            memo = memo.model_copy(update={"stance": "avoid", "thesis": memo.thesis + " This portfolio sells on red flags "
                                           "alone (Advanced: selling on bad news is Cautious)."})
         if memo is None:
             _journal(book, day, "chain_watch", ticker=t, chain=ch[:5])

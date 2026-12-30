@@ -1,6 +1,6 @@
 """Entry point of the Windows build (packaging/windows/fci.spec), two executables over one set of libraries:
 
-  FinCatch Index.exe       the app window (no console)
+  FinCatch Portfolio Builder.exe  the app window (no console)
   fci-engine.exe ARGS      `python -m fcsl ARGS`: the update jobs the app starts in the background, hidden
                            (cli.engine_cmd); a console program so their progress lines reach the app
   fci-engine.exe --selftest   checks a fresh build (run by the build workflow)

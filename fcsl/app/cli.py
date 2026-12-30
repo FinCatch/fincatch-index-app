@@ -1,8 +1,8 @@
-"""`fci`: the FinCatch Index app.
+"""`fci`: FinCatch Portfolio Builder (formerly the FinCatch Index app).
 
   fci setup              keys: FinCatch (required), an LLM provider (optional)
   fci app                the app in its own window (macOS): build indices, run them, see holdings and reasoning
-  fci install-app        add FinCatch Index.app to ~/Applications (Launchpad, Spotlight, Dock)
+  fci install-app        add FinCatch Portfolio Builder.app to ~/Applications (Launchpad, Spotlight, Dock)
   fci ui [--port 8765]   the same app in your browser
   fci daily [--date D]   bring your indices up to date: every completed US session since the last run
                          (what the scheduled service runs; safe at any hour)
@@ -35,7 +35,7 @@ DEFAULT_MODELS = {"gemini": ("GEMINI_MODEL", "gemini-3.1-flash-lite"), "anthropi
                   "openai": ("OPENAI_MODEL", "gpt-5-mini")}
 SEED_DATA = ["sectors.json", "shares.json", "shares_history.json", "company_info.json", "bigcap_seed.json",
              "signals", "relationships"]
-DEFAULT_BOOKS = {"books": [{"id": "bigcap", "name": "Large-Cap Catalyst", "universe": "bigcap", "target_n": 15,
+DEFAULT_BOOKS = {"books": [{"id": "bigcap", "name": "New portfolio", "universe": "bigcap", "target_n": 15,
                             "max_weight": 0.10, "max_sector_weight": 0.35, "risk_controlled": True,
                             "hold_buffer": 10, "start_nav": 1_000_000, "instructions": "", "enabled": True}]}
 
@@ -86,7 +86,7 @@ def write_env(values: dict[str, str | None]) -> None:
 def cmd_setup(_):
     ensure_home()
     env = read_env()
-    print(f"FinCatch Index app folder: {HOME}\nPress Enter to keep a current value.\n")
+    print(f"FinCatch Portfolio Builder app folder: {HOME}\nPress Enter to keep a current value.\n")
     vals: dict[str, str | None] = {}
     k = getpass.getpass(f"FinCatch API key{' [set]' if env.get('FINCATCH_API_KEY') else ''}: ").strip()
     if k:
@@ -118,7 +118,7 @@ def cmd_status(_):
         if k in env:
             print(f"  {label:<40} {'set' if secret else env[k]}")
     books = json.loads((HOME / "books.json").read_text())["books"]
-    print("indices    ", ", ".join(f"{b['id']} ({b.get('universe')}{'' if b.get('enabled', True) else ', off'})" for b in books))
+    print("portfolios ", ", ".join(f"{b['id']} ({b.get('universe')}{'' if b.get('enabled', True) else ', off'})" for b in books))
 
 
 def _child_env() -> dict:
@@ -168,11 +168,11 @@ def cmd_app(a):
 
 def cmd_install_app(_):
     from .desktop import install_app
-    print(f"installed {install_app()}  (open it from Launchpad or Spotlight: FinCatch Index)")
+    print(f"installed {install_app()}  (open it from Launchpad or Spotlight: FinCatch Portfolio Builder)")
 
 
 def main():
-    p = argparse.ArgumentParser(prog="fci", description="FinCatch Index app")
+    p = argparse.ArgumentParser(prog="fci", description="FinCatch Portfolio Builder")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("setup")
     sub.add_parser("status")

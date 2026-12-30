@@ -7,6 +7,7 @@ never sent back to the browser: the page only learns whether each one is set.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import signal
 import subprocess
@@ -42,6 +43,72 @@ def _version() -> str:
 
 VERSION = _version()
 JOB_LOG = HOME / "logs" / "app-job.log"
+RUN_LOGS = HOME / "logs" / "runs"                 # the last few finished runs' logs, moved here when a new run starts
+KEEP_RUNS = 5
+APP_LOG = HOME / "logs" / "app.log"               # the app's own errors (outside runs), with their full details
+LOGS = HOME / "logs"
+OOPS = "Something went wrong in the app. The details are in the app log (Settings, Open logs folder)."
+log = logging.getLogger("fci.app")
+
+
+def setup_logging() -> None:
+    """Send the app's errors to logs/app.log (1 MB, one older copy kept). Opened from the Dock, Finder or the Start
+    menu the app has no terminal, so anything printed to stderr is lost; this keeps it for when a user reports a
+    problem. Also catches errors in background threads and, on Windows (no console), stray prints."""
+    from logging.handlers import RotatingFileHandler
+    if log.handlers:
+        return
+    try:
+        APP_LOG.parent.mkdir(parents=True, exist_ok=True)
+        h = RotatingFileHandler(APP_LOG, maxBytes=1_000_000, backupCount=1, encoding="utf-8")
+    except OSError:
+        return
+    h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s", "%Y-%m-%d %H:%M:%S"))
+    log.addHandler(h)
+    log.setLevel(logging.INFO)
+    log.propagate = False
+    log.info("app %s started (data: %s)", VERSION, HOME)
+    threading.excepthook = lambda a: log.error("error in a background task", exc_info=(a.exc_type, a.exc_value, a.exc_traceback))
+    if sys.stderr is None:                              # Windows app window: no console to print to
+        sys.stderr = _ToLog()
+
+
+class _ToLog:
+    """A stand-in stderr that writes each line to the app log."""
+    def write(self, s: str) -> int:
+        for line in s.rstrip().splitlines():
+            log.warning("%s", line)
+        return len(s)
+
+    def flush(self) -> None:
+        pass
+
+
+def _keep_run_log() -> None:
+    """Move the finished run's log into logs/runs before the next run starts, keeping the newest KEEP_RUNS."""
+    if not JOB_LOG.exists() or not JOB_LOG.stat().st_size:
+        return
+    try:
+        RUN_LOGS.mkdir(parents=True, exist_ok=True)
+        stamp = time.strftime("%Y-%m-%d %H%M%S", time.localtime(JOB_LOG.stat().st_mtime))
+        JOB_LOG.replace(RUN_LOGS / f"{stamp} {Job.action or 'run'}.log")
+        for old in sorted(RUN_LOGS.glob("*.log"))[:-KEEP_RUNS]:
+            old.unlink(missing_ok=True)
+    except OSError:
+        log.warning("couldn't keep the last run's log", exc_info=True)
+
+
+def open_logs() -> dict:
+    """Show the logs folder in Finder / Explorer, so a user can look at or send the files."""
+    LOGS.mkdir(parents=True, exist_ok=True)
+    try:
+        if sys.platform == "win32":
+            os.startfile(str(LOGS))  # type: ignore[attr-defined]
+        else:
+            subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(LOGS)])
+    except OSError:
+        return {"error": f"Couldn't open the folder. It's at {LOGS}"}
+    return {"ok": True, "path": str(LOGS)}
 STOP_FILE = HOME / "logs" / "stop-request"        # see fcsl/progress.stop_requested
 TIMINGS = HOME / "logs" / "run-times.jsonl"       # how long finished runs took, for the app's time estimates
 
@@ -116,9 +183,10 @@ class Job:
             if cls.proc and cls.proc.poll() is None:
                 return "Another run is in progress. Wait for it to finish, or stop it first."
             JOB_LOG.parent.mkdir(parents=True, exist_ok=True)
-            log = JOB_LOG.open("w")
+            _keep_run_log()
+            out = JOB_LOG.open("w")
             STOP_FILE.unlink(missing_ok=True)
-            cls.proc = subprocess.Popen(engine_cmd(*args), stdout=log,
+            cls.proc = subprocess.Popen(engine_cmd(*args), stdout=out,
                                         stderr=subprocess.STDOUT, env={**_child_env(), "FCI_STOP_FILE": str(STOP_FILE)},
                                         cwd=HOME, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             cls.action, cls.started, cls.code, cls.stopping, cls.book, cls.killed = action, time.time(), None, False, book, False
@@ -184,14 +252,14 @@ class Job:
                      "days already finished are kept, and the next update picks up from there")
         elif failed:
             error = _run_error(text)
-        log = "\n".join(l for l in text.splitlines() if not l.startswith(("@@progress ", "@@quota "))
+        shown = "\n".join(l for l in text.splitlines() if not l.startswith(("@@progress ", "@@quota "))
                         and "possibly delisted" not in l and not l.startswith("$"))[-6000:]
         if failed:                                      # never an empty log: say how the run ended and where
             last = next((f"{p.get('label')}" for p in reversed([session, *steps]) if p), None)
-            log += ("\n\n" if log else "") + (f"The run ended with exit code {cls.code}"
+            shown += ("\n\n" if shown else "") + (f"The run ended with exit code {cls.code}"
                     + (f" ({_signame(cls.code)})" if cls.code < 0 else "")
                     + (f" during: {last}" if last else "") + ".")
-        return {"running": running, "action": cls.action, "book": cls.book, "started": cls.started, "exit_code": cls.code, "log": log,
+        return {"running": running, "action": cls.action, "book": cls.book, "started": cls.started, "exit_code": cls.code, "log": shown,
                 "stopping": running and cls.stopping, "stopped": not running and cls.stopping and not failed, "stopped_now": not running and cls.killed,
                 "quota": quota,
                 "progress": {"session": session, "steps": [{k: v for k, v in st.items() if k != "key"} for st in steps],
@@ -204,14 +272,24 @@ def _books_spec() -> dict:
     return json.loads(f.read_text()) if f.exists() else {"books": []}
 
 
+def _per_book(fn, arg):
+    """One portfolio's part of the app state; a damaged portfolio logs its error and shows as empty, so the
+    others still load (opening it then says its files couldn't be read)."""
+    try:
+        return fn(arg)
+    except Exception:  # noqa: BLE001
+        log.exception("%s failed for portfolio %s", fn.__name__, arg["id"] if isinstance(arg, dict) else arg)
+        return None
+
+
 def state() -> dict:
     env = read_env()
     return {"home": str(HOME), "version": VERSION,
             "keys": {k: bool(env.get(k)) for k, (_, secret) in KEYS.items() if secret},
             "settings": {k: env.get(k, "") for k, (_, secret) in KEYS.items() if not secret},
             "books": _books_spec()["books"],
-            "summaries": {b["id"]: _summary(b["id"]) for b in _books_spec()["books"]},
-            "estimates": {b["id"]: backtest_estimate(b) for b in _books_spec()["books"]},
+            "summaries": {b["id"]: _per_book(_summary, b["id"]) for b in _books_spec()["books"]},
+            "estimates": {b["id"]: _per_book(backtest_estimate, b) for b in _books_spec()["books"]},
             "timings": timings(),
             "job": Job.status()}
 
@@ -267,6 +345,11 @@ def _summary(bid: str) -> dict | None:
     nav = _fill_bench(nav, bm)
     first, last = nav[0], nav[-1]
     out = {"as_of": last["date"], "nav": round(last["nav"], 2), "since": first["date"], "ret": last["nav"] / first["nav"] - 1}
+    f = PORTFOLIO / bid / "paper.json"
+    try:                                                  # how many it holds now (the sidebar shows it)
+        out["holdings"] = len(json.loads(f.read_text()).get("positions") or {}) if f.exists() else None
+    except (OSError, ValueError):
+        out["holdings"] = None
     for b in ("SPY", bm):
         if first.get(b) and last.get(b):
             out[b] = last[b] / first[b] - 1
@@ -373,7 +456,7 @@ def book(bid: str) -> dict | None:
         memos = json.loads(mf.read_text())
     sectors = json.loads((DATA / "sectors.json").read_text()) if (DATA / "sectors.json").exists() else {}
     names = json.loads((DATA / "company_info.json").read_text()) if (DATA / "company_info.json").exists() else {}
-    pos = []
+    pos, since = [], _returns_since(bid, {t: marks[t] for t in vals})
     for t, v in sorted(vals.items(), key=lambda x: -x[1]):
         m = memos.get(t) or {}
         info = names.get(t) or {}
@@ -381,7 +464,8 @@ def book(bid: str) -> dict | None:
                     "sector": sectors.get(t, "Unknown"), "weight": v / total if total else 0,
                     "stance": m.get("stance"), "conviction": m.get("conviction"), "thesis": m.get("thesis"),
                     "drivers": (m.get("drivers") or [])[:3], "risks": (m.get("risks") or [])[:3],
-                    "red_flags": (m.get("red_flags") or [])[:2]})
+                    "red_flags": (m.get("red_flags") or [])[:2],
+                    "since": (since.get(t) or {}).get("since"), "ret": (since.get(t) or {}).get("ret")})
     series, bm = [], _benchmark(bid)
     if nav:
         nav = _fill_bench(nav, bm["ticker"])
@@ -391,13 +475,132 @@ def book(bid: str) -> dict | None:
                            **{b: r[b] / base[b] * base["nav"] for b in ("SPY", bm["ticker"]) if r.get(b) and base.get(b)}})
     out = {"id": bid, "as_of": st.get("last_run"), "cash": st["cash"] / total if total else 1,
            "signal_month": st.get("signal_month"), "positions": pos, "nav": series, "journal": _journal(bid),
-           "summary": _summary(bid), "backtest": _backtest(bid, series), "benchmark": bm}
+           "summary": _summary(bid), "backtest": _backtest(bid, series), "benchmark": bm,
+           "not_held": _not_held(bid, st, memos)}
     try:
         out["network"] = links.network(out, data=DATA)
     except Exception:  # noqa: BLE001 — the network is optional; the rest of the page still works
         out["network"] = None
     return out
 
+
+
+def _not_held(bid: str, st: dict, memos: dict) -> list[dict]:
+    """For a watchlist portfolio: each of the owner's tickers it doesn't hold, and why (from the last rebuild's
+    decision, its memos, and the journal)."""
+    import re as _re
+    spec = next((b for b in _books_spec()["books"] if b["id"] == bid), None)
+    if not spec or spec.get("universe") != "watchlist":
+        return []
+    held = set(st.get("positions") or {})
+    missing = [t for t in dict.fromkeys(str(x).upper() for x in spec.get("tickers") or []) if t not in held]
+    if not missing:
+        return []
+    mf = memos_path(st)
+    dec = {}
+    if mf and (mf.parent / "decision.json").exists():
+        try:
+            dec = json.loads((mf.parent / "decision.json").read_text())
+        except ValueError:
+            dec = {}
+    built = dec.get("as_of") or ""
+    short = {m.group(1): (m.group(2), m.group(3)) for f in dec.get("guardrail_fixes") or []
+             for m in [_re.match(r"(\S+) left out: only (\d+) of the last (\d+) sessions", f)] if m}
+    ranked = sorted((dec.get("committee") or {}).get("avg_rank", {}).items(), key=lambda kv: kv[1])
+    order = [t for t, _ in ranked]
+    sold = {}
+    jf = PORTFOLIO / bid / "journal.jsonl"
+    for line in (jf.read_text().splitlines() if jf.exists() else []):
+        try:
+            j = json.loads(line)
+        except ValueError:
+            continue
+        if j.get("kind") == "exit" and j.get("date", "") >= built:
+            for t in j.get("trades") or []:
+                if isinstance(t, dict) and t.get("action") == "SELL":
+                    sold[t.get("ticker")] = (j["date"], t.get("reason") or "")
+    n_hold = spec.get("target_n") or 15
+    out = []
+    for t in missing:
+        m = memos.get(t) or {}
+        if t in sold:
+            why = f"Sold on {sold[t][0]}: {sold[t][1]}".rstrip(": ")
+        elif m.get("stance") == "avoid":
+            why = "The analyst rated it avoid" + (f": {m['thesis'].split('. ')[0].rstrip('.')}." if m.get("thesis") else ".")
+        elif t in short:
+            why = f"Too little price history: {short[t][0]} of the last {short[t][1]} trading days have prices (80% needed)."
+        elif t not in (dec.get("shortlist") or []):
+            why = "Added after the last rebuild; it's considered at the next one."
+        elif t in order and order.index(t) >= n_hold:
+            why = f"Ranked {order.index(t) + 1} of {len(order)}; the portfolio holds its top {n_hold}."
+        else:
+            why = "The optimizer gave it less than the smallest position, given the caps and the other holdings."
+        out.append({"ticker": t, "why": why})
+    return out
+
+
+def export_journal(bid: str) -> dict:
+    """Every journal entry, one row per trade (or one per entry without trades), as a CSV in the Downloads folder."""
+    import csv
+    import re as _re
+    books = {b["id"]: b for b in _books_spec()["books"]}
+    if bid not in books or not (PORTFOLIO / bid / "journal.jsonl").exists():
+        return {"error": "This portfolio has no journal yet."}
+    rows = []
+    for j in reversed(_journal(bid)):                     # oldest first
+        base = {"date": j["date"], "event": j["kind"].replace("_", " "), "title": j["title"], "detail": j["detail"],
+                "notes": "; ".join(j.get("warnings", []) + j.get("notes", []))}
+        if j.get("trades"):
+            rows += [{**base, "ticker": t.get("ticker"), "action": t.get("action"), "reason": t.get("reason")} for t in j["trades"]]
+        else:
+            rows.append({**base, "ticker": j.get("ticker") or "", "action": j.get("stance") or "", "reason": ""})
+    out_dir = Path.home() / "Downloads"
+    out_dir = out_dir if out_dir.is_dir() else HOME / "exports"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    name = _re.sub(r"[^A-Za-z0-9 ._-]+", "", books[bid].get("name") or bid).strip() or bid
+    f = out_dir / f"{name} journal {time.strftime('%Y-%m-%d')}.csv"
+    with f.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["date", "event", "title", "ticker", "action", "reason", "detail", "notes"])
+        w.writeheader()
+        w.writerows(rows)
+    return {"path": str(f), "rows": len(rows)}
+
+
+def _entries(bid: str, held: list[str]) -> dict[str, str]:
+    """When each holding was last bought from nothing (its latest trade from a 0% weight), from the journal."""
+    f = PORTFOLIO / bid / "journal.jsonl"
+    out: dict[str, str] = {}
+    if not f.exists():
+        return out
+    for line in f.read_text().splitlines():
+        try:
+            j = json.loads(line)
+        except ValueError:
+            continue
+        for t in j.get("trades") or []:
+            if isinstance(t, dict) and t.get("ticker") in held and t.get("action") == "BUY" and not t.get("from"):
+                out[t["ticker"]] = j["date"]           # later entries win: a name sold and bought back restarts
+    return out
+
+
+def _returns_since(bid: str, marks: dict[str, float]) -> dict[str, dict]:
+    """Each holding's return since it was bought, at the close of its entry day (the engine's price cache)."""
+    since = _entries(bid, list(marks))
+    if not since:
+        return {}
+    try:
+        import pandas as pd
+        px = pd.read_parquet(OUTPUT / "prices.parquet", columns=[t for t in since if t])
+    except Exception:  # noqa: BLE001 — no cached prices: the holdings list just leaves the column empty
+        return {}
+    out = {}
+    for t, d in since.items():
+        if t not in px.columns or not marks.get(t):
+            continue
+        before = px[t].loc[:d].dropna()
+        if len(before):
+            out[t] = {"since": d, "ret": round(float(marks[t]) / float(before.iloc[-1]) - 1, 5)}
+    return out
 
 
 def _cached_closes(tickers: list[str], day: str | None) -> dict[str, float]:
@@ -458,7 +661,7 @@ _RUN_ERRORS = [
     (r"FinCatchError.*network|fincatch.*(timed out|connection)", "couldn't reach FinCatch; check your internet connection and try again"),
     (r"FinCatchError.*\b429\b", "FinCatch is rate-limiting this key; try again in a few minutes"),
     (r"FinCatchError", "FinCatch returned an error; try again in a few minutes"),
-    (r"analyst memos failed", "the AI analyst couldn't write enough memos, so the index was left as it was; "
+    (r"analyst memos failed", "the AI analyst couldn't write enough memos, so the portfolio was left as it was; "
                               "check the LLM in Settings and try again"),
     (r"a backtest needs the AI analyst", "a backtest needs an AI analyst; add an LLM key in Settings"),
     (r"no LLM configured|must be set|LLM_PROVIDER=", "the AI analyst isn't set up; add or fix its key and model in Settings"),
@@ -469,7 +672,7 @@ _RUN_ERRORS = [
     (r"all windows failed", "FinCatch's monthly signal couldn't be fetched; try again later"),
     (r"missing prices for|no price data|exposure limits need SPY", "Yahoo Finance didn't return the prices needed; try again later"),
     (r"YFRateLimit|Too Many Requests", "Yahoo Finance is rate-limiting requests; try again in a few minutes"),
-    (r"unknown book|no index .* in books\.json|universe must be one of", "this index's settings couldn't be read; open its Config, save it and try again"),
+    (r"unknown book|no index .* in books\.json|universe must be one of", "this portfolio's settings couldn't be read; open its Config, save it and try again"),
     (r"(ConnectionError|NameResolution|timed out|Max retries)", "lost the internet connection; check it and try again"),
     (r"No space left|Permission denied|Errno 28|Errno 13", "the app couldn't write to its folder; check free disk space"),
 ]
@@ -498,7 +701,11 @@ def _broker(*args: str, timeout: int = 45) -> dict:
     except subprocess.TimeoutExpired:
         return {"error": "TWS or IB Gateway didn't answer in time. Check that it is running and logged in."}
     line = next((l for l in reversed(r.stdout.splitlines()) if l.startswith("@@json ")), None)
-    return json.loads(line[7:]) if line else {"error": "The IBKR connection stopped unexpectedly."}
+    if line:
+        return json.loads(line[7:])
+    log.error("IBKR helper (%s) exited with code %s:\n%s", args[0] if args else "", r.returncode,
+              (r.stdout[-3000:] + "\n" + r.stderr[-6000:]).strip())
+    return {"error": "The IBKR connection stopped unexpectedly. The details are in the app log."}
 
 
 def _index_weights(bid: str) -> tuple[dict, dict]:
@@ -525,16 +732,22 @@ def broker_book(bid: str) -> dict:
     if not link or not link.get("account"):
         return {"link": None}
     if not (PORTFOLIO / bid / "paper.json").exists():
-        return {"link": link, "error": "Start this index live first: there are no holdings to compare yet."}
-    acct = _broker("account", "--account", link["account"])
+        return {"link": link, "error": "Start this portfolio live first: there are no holdings to compare yet."}
+    acct = _broker("account", "--account", link["account"], "--book", bid)
     if acct.get("error"):
         return {"link": link, "error": acct["error"]}
     held = {t: p["qty"] for t, p in acct["positions"].items()}
     led = broker.sync(bid, held)
     weights, marks = _index_weights(bid)
     plan = broker.plan(weights, marks, float(link.get("allocation") or 0), led["managed"], held)
-    return {"link": link, "account": acct, "managed": led["managed"], "plan": plan,
-            "last_sent": (led.get("orders") or [None])[-1]}
+    last = (led.get("orders") or [None])[-1]
+    if last and acct.get("orders"):              # each order the app sent, with IBKR's latest status
+        status = {(o["ticker"], o["action"], o["qty"]): o for o in acct["orders"]}
+        last = {**last, "orders": [{**o, **{k: status[(o["ticker"], o["action"], o["qty"])][k]
+                                            for k in ("status", "filled", "avg_price")}}
+                                   if (o.get("ticker"), o.get("action"), o.get("qty")) in status else o
+                                   for o in last["orders"]]}
+    return {"link": link, "account": acct, "managed": led["managed"], "plan": plan, "last_sent": last}
 
 
 _USAGE: dict = {"at": 0.0, "data": None}
@@ -622,6 +835,24 @@ class Handler(BaseHTTPRequestHandler):
         self._send(code, json.dumps(obj, default=str).encode(), "application/json")
 
     def do_GET(self):
+        self._guard(self._get)
+
+    def do_POST(self):
+        self._guard(self._post)
+
+    def _guard(self, fn) -> None:
+        try:
+            fn()
+        except (BrokenPipeError, ConnectionResetError):  # the page went away mid-answer
+            pass
+        except Exception:  # noqa: BLE001
+            log.exception("%s %s failed", self.command, self.path.split("?")[0])
+            try:
+                self._json({"error": OOPS}, 500)
+            except OSError:
+                pass
+
+    def _get(self):
         if not self._allowed_host():
             return self._send(403, b"forbidden", "text/plain")
         p = self.path.split("?")[0]
@@ -645,11 +876,16 @@ class Handler(BaseHTTPRequestHandler):
         if p.startswith("/api/broker/account/"):     # positions, for importing them as a watchlist
             return self._json(_broker("account", "--account", p.rsplit("/", 1)[1]))
         if p.startswith("/api/book/"):
-            b = book(p.rsplit("/", 1)[1])
-            return self._json(b) if b else self._json({"error": "this index has not run yet"}, 404)
+            bid = p.rsplit("/", 1)[1]
+            try:
+                b = book(bid)
+            except Exception:  # noqa: BLE001 — a damaged or half-written file: say so instead of "not run yet"
+                log.exception("couldn't read portfolio %s", bid)
+                return self._json({"error": "This portfolio's files couldn't be read.", "damaged": True}, 500)
+            return self._json(b) if b else self._json({"error": "this portfolio has not run yet"}, 404)
         self._send(404, b"not found", "text/plain")
 
-    def do_POST(self):
+    def _post(self):
         port = self.server.server_address[1]
         origin = self.headers.get("Origin")
         if (not self._allowed_host() or self.headers.get("Content-Type", "").split(";")[0] != "application/json"
@@ -669,11 +905,11 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"error": "The app doesn't know that action. Reopen the app and try again."}, 400)
                 bid, books = body.get("book"), {b["id"]: b for b in _books_spec()["books"]}
                 if bid is not None and bid not in books:
-                    return self._json({"error": "This index no longer exists. Reopen the app to refresh the list."}, 400)
+                    return self._json({"error": "This portfolio no longer exists. Reopen the app to refresh the list."}, 400)
                 if body["action"] in ("simulate", "rebalance") and not bid:
-                    return self._json({"error": f"Choose an index to {'backtest' if body['action'] == 'simulate' else 'rebalance'} first."}, 400)
+                    return self._json({"error": f"Choose a portfolio to {'backtest' if body['action'] == 'simulate' else 'rebalance'} first."}, 400)
                 if body["action"] in ("daily", "rebalance") and bid and books[bid].get("enabled") is False:
-                    return self._json({"error": "This index is paused. Turn on Active to update it."}, 400)
+                    return self._json({"error": "This portfolio is paused. Turn on Active to update it."}, 400)
                 err = Job.start(body["action"], bid)
                 return self._json({"error": err} if err else Job.status(), 409 if err else 200)
             if p == "/api/stop":
@@ -698,7 +934,7 @@ class Handler(BaseHTTPRequestHandler):
                 from .. import broker
                 bid, acct = str(body.get("book") or ""), str(body.get("account") or "")
                 if bid not in {b["id"] for b in _books_spec()["books"]}:
-                    return self._json({"error": "This index no longer exists."}, 400)
+                    return self._json({"error": "This portfolio no longer exists."}, 400)
                 s = broker.load_settings()
                 links = dict(s.get("links", {}))
                 if not acct:
@@ -709,7 +945,7 @@ class Handler(BaseHTTPRequestHandler):
                     except (TypeError, ValueError):
                         alloc = -1
                     if not alloc > 0:
-                        return self._json({"error": "Enter the amount this index should manage, in USD."}, 400)
+                        return self._json({"error": "Enter the amount this portfolio should manage, in USD."}, 400)
                     links[bid] = {"account": acct, "allocation": round(alloc, 2)}
                 broker.save_settings(s["host"], s["port"], s["client_id"], links)    # keeps enabled as it is
                 return self._json(broker_state())
@@ -718,7 +954,7 @@ class Handler(BaseHTTPRequestHandler):
                 bid = str(body.get("book") or "")
                 link = broker.load_settings().get("links", {}).get(bid)
                 if not link:
-                    return self._json({"error": "Link this index to an IBKR account first."}, 400)
+                    return self._json({"error": "Link this portfolio to an IBKR account first."}, 400)
                 if not broker.is_paper(link["account"]):
                     return self._json({"error": "Orders can only go to a paper account. Live accounts are read-only."}, 400)
                 orders = body.get("orders") or []
@@ -744,6 +980,8 @@ class Handler(BaseHTTPRequestHandler):
                 updater.restart()
                 threading.Timer(0.6, lambda: os._exit(0)).start()
                 return self._json({"ok": True})
+            if p == "/api/journal/export":             # the full decision journal as CSV, saved to Downloads
+                return self._json(export_journal(str(body.get("book") or "")))
             if p == "/api/open":                       # a link out of the app, in the default browser
                 url = str(body.get("url") or "")
                 if not url.startswith(OPEN_OK):
@@ -752,8 +990,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": True})
             if p == "/api/check":
                 return self._json(check_keys(body))
-        except (ValueError, KeyError, TypeError) as e:
+            if p == "/api/logs/open":
+                return self._json(open_logs())
+        except ValueError as e:                        # the app's own checks (e.g. saving a portfolio) speak plainly
+            if isinstance(e, json.JSONDecodeError) or e.__class__ is not ValueError:
+                log.exception("POST %s: unreadable request", self.path)
+                return self._json({"error": "The app couldn't read that request. Reopen the app and try again."}, 400)
             return self._json({"error": str(e)}, 400)
+        except (KeyError, TypeError, AttributeError):
+            log.exception("POST %s: unexpected request", self.path)
+            return self._json({"error": "The app couldn't read that request. Reopen the app and try again."}, 400)
         self._send(404, b"not found", "text/plain")
 
 
@@ -784,6 +1030,7 @@ def bind(port: int = 8765) -> tuple[ThreadingHTTPServer | None, str]:
     """A server on the first free port from `port`, or (None, url) when this app folder is already open
     on one of them (then show that one instead of starting a second)."""
     import errno
+    setup_logging()
     for p in range(port, port + 20):
         try:
             return _Server(("127.0.0.1", p), Handler), f"http://127.0.0.1:{p}/"
@@ -799,11 +1046,11 @@ def bind(port: int = 8765) -> tuple[ThreadingHTTPServer | None, str]:
 def serve(port: int = 8765, open_browser: bool = True) -> None:
     srv, url = bind(port)
     if srv is None:
-        print(f"FinCatch Index app is already running on {url}", flush=True)
+        print(f"FinCatch Portfolio Builder is already running on {url}", flush=True)
         if open_browser:
             webbrowser.open(url)
         return
-    print(f"FinCatch Index app on {url}  (data: {HOME})  Ctrl+C to stop", flush=True)
+    print(f"FinCatch Portfolio Builder on {url}  (data: {HOME})  Ctrl+C to stop", flush=True)
     if open_browser:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:

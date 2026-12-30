@@ -17,8 +17,9 @@ from pathlib import Path
 
 from .server import bind
 
-NAME = "FinCatch Index"
-BUNDLE_ID = "io.fincatch.index"
+NAME = "FinCatch Portfolio Builder"
+OLD_NAME = "FinCatch Index"                # the app's name before 0.16; its bundle is replaced (see _migrate_bundle)
+BUNDLE_ID = "io.fincatch.index"            # unchanged, so macOS keeps treating it as the same app
 ICON = Path(__file__).resolve().parent / "static" / "AppIcon.icns"
 
 
@@ -57,6 +58,7 @@ def run(port: int = 8765) -> None:
             threading.Event().wait()   # keep serving until Ctrl+C
         return
     if sys.platform == "darwin":       # liquid glass under a transparent title bar (macOS only)
+        _migrate_bundle()
         _brand_process()
         win = webview.create_window(NAME, url + "?native=1", width=1240, height=880, min_size=(900, 620),
                                     transparent=True, vibrancy=True, background_color="#000000")
@@ -107,8 +109,28 @@ def _glass(win) -> None:
     AppHelper.callAfter(apply)
 
 
+def _migrate_bundle(apps: Path | None = None) -> None:
+    """The rename to FinCatch Portfolio Builder: write the new ~/Applications bundle next to the old FinCatch Index.app,
+    and remove the old one once the app is running from somewhere else (never the bundle this process runs from)."""
+    apps = apps or Path.home() / "Applications"
+    old, new = apps / f"{OLD_NAME}.app", apps / f"{NAME}.app"
+    if not old.exists():
+        return
+    try:
+        if not new.exists():
+            install_app(apps)
+        elif str(old) not in sys.executable:
+            shutil.rmtree(old)
+            lsregister = ("/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework"
+                          "/Support/lsregister")
+            if Path(lsregister).exists():
+                subprocess.run([lsregister, "-u", str(old)], capture_output=True)
+    except Exception:  # noqa: BLE001 — the app works from either bundle; tidying up can wait for the next launch
+        pass
+
+
 def install_app(dest: Path | None = None) -> Path:
-    """Write ~/Applications/FinCatch Index.app: a small bundle whose launcher runs `fci app`. It points at
+    """Write ~/Applications/FinCatch Portfolio Builder.app: a small bundle whose launcher runs `fci app`. It points at
     the stable `fci` on PATH (e.g. /opt/homebrew/bin/fci), so it keeps working across upgrades."""
     if sys.platform != "darwin":
         raise SystemExit("install-app is for macOS; use `fci ui` here")
